@@ -17,10 +17,9 @@ import { generateStaticParams as townServiceStaticParams } from '@/app/service-a
 
 /**
  * A staged row is in the catalog and nowhere else. These assertions are
- * written against whatever the catalog marks `staged`, so adding the
- * Maryland and Pennsylvania rows makes the same tests prove those URLs 404
- * and stay out of the sitemap. An empty staged list still checks the filter
- * in constants.test.ts; it does not publish anything.
+ * written against whatever the catalog marks `staged`, so the Maryland
+ * rows prove those URLs 404 and stay out of the sitemap. Pennsylvania is
+ * active. An empty staged list still checks the filter in constants.test.ts.
  */
 function isNotFound(error: unknown): boolean {
   if (!error || typeof error !== 'object') return false;
@@ -34,7 +33,7 @@ function isNotFound(error: unknown): boolean {
  * intentionally absent. Frederick, MD is already active and must not appear
  * here.
  */
-const STAGED_MD_PA_SLUGS = [
+const STAGED_MD_SLUGS = [
   'monrovia-md',
   'ijamsville-md',
   'new-market-md',
@@ -47,6 +46,9 @@ const STAGED_MD_PA_SLUGS = [
   'boonsboro-md',
   'sharpsburg-md',
   'williamsport-md',
+] as const;
+
+const ACTIVE_PA_SLUGS = [
   'greencastle-pa',
   'chambersburg-pa',
   'fort-loudon-pa',
@@ -58,16 +60,20 @@ const STAGED_MD_PA_SLUGS = [
 describe('staged service areas stay unpublished', () => {
   const stagedSlugs = STAGED_SERVICE_AREAS.map((area) => area.slug);
 
-  it('holds the Maryland and Pennsylvania gap towns, and only those', () => {
-    expect(stagedSlugs).toEqual([...STAGED_MD_PA_SLUGS]);
+  it('holds the Maryland gap towns, and only those', () => {
+    expect(stagedSlugs).toEqual([...STAGED_MD_SLUGS]);
     for (const area of STAGED_SERVICE_AREAS) {
       expect(area.market, area.slug).toBe('home');
       expect(area.legacyTiers, area.slug).toEqual([]);
       expect(area.parent, area.slug).toBeUndefined();
-      expect(area.state === 'MD' || area.state === 'PA', area.slug).toBe(true);
+      expect(area.state, area.slug).toBe('MD');
     }
     expect(stagedSlugs).not.toContain('frederick-md');
     expect(stagedSlugs).not.toContain('hagerstown-md');
+    for (const slug of ACTIVE_PA_SLUGS) {
+      expect(stagedSlugs, slug).not.toContain(slug);
+      expect(ALL_SERVICE_AREAS.some((area) => area.slug === slug), slug).toBe(true);
+    }
   });
 
   it('excludes staged rows from active lists, luxury CTAs, and child links', () => {
