@@ -29,8 +29,46 @@ function isNotFound(error: unknown): boolean {
   return digest.includes('404') || message.includes('404');
 }
 
+/**
+ * Gap towns from the 2026-09-29 expansion spec. Optional far markets are
+ * intentionally absent. Frederick, MD is already active and must not appear
+ * here.
+ */
+const STAGED_MD_PA_SLUGS = [
+  'monrovia-md',
+  'ijamsville-md',
+  'new-market-md',
+  'urbana-md',
+  'mount-airy-md',
+  'middletown-md',
+  'adamstown-md',
+  'point-of-rocks-md',
+  'brunswick-md',
+  'boonsboro-md',
+  'sharpsburg-md',
+  'williamsport-md',
+  'greencastle-pa',
+  'chambersburg-pa',
+  'fort-loudon-pa',
+  'mercersburg-pa',
+  'waynesboro-pa',
+  'fayetteville-pa',
+] as const;
+
 describe('staged service areas stay unpublished', () => {
   const stagedSlugs = STAGED_SERVICE_AREAS.map((area) => area.slug);
+
+  it('holds the Maryland and Pennsylvania gap towns, and only those', () => {
+    expect(stagedSlugs).toEqual([...STAGED_MD_PA_SLUGS]);
+    for (const area of STAGED_SERVICE_AREAS) {
+      expect(area.market, area.slug).toBe('home');
+      expect(area.legacyTiers, area.slug).toEqual([]);
+      expect(area.parent, area.slug).toBeUndefined();
+      expect(area.state === 'MD' || area.state === 'PA', area.slug).toBe(true);
+    }
+    expect(stagedSlugs).not.toContain('frederick-md');
+    expect(stagedSlugs).not.toContain('hagerstown-md');
+  });
 
   it('excludes staged rows from active lists, luxury CTAs, and child links', () => {
     const active = new Set(ALL_SERVICE_AREAS.map((area) => area.slug));
@@ -80,8 +118,12 @@ describe('staged service areas stay unpublished', () => {
   });
 
   it('keeps staged URLs out of the built sitemap', () => {
+    // next-sitemap writes this in postbuild, and CI runs tests before the
+    // build, so the file is often absent. The static-params test above is
+    // what keeps a staged slug out of that build. When the file is present
+    // (after `npm run build`), this locks the generated XML too.
     const sitemap = join(process.cwd(), 'public', 'sitemap-0.xml');
-    if (!existsSync(sitemap) || stagedSlugs.length === 0) return;
+    if (!existsSync(sitemap)) return;
 
     const xml = readFileSync(sitemap, 'utf8');
     for (const slug of stagedSlugs) {
