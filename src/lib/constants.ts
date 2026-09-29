@@ -495,10 +495,11 @@ export const SERVICE_AREA_CATALOG: readonly ServiceArea[] = [
 
   /* ---------- Pennsylvania, Franklin County, 2026-09-29 ----------
    * Jose confirmed the PA home-improvement registration is already held, so
-   * these rows are active. The registration number is still unpublished:
-   * see PA_HIC_REGISTRATION_NUMBER. Optional later markets (Shippensburg,
-   * Carlisle, Mechanicsburg, Gettysburg) are not in this list. `market: 'home'`
-   * keeps the estimate hero. It does not mean the same-week radius promise —
+   * these rows are active. The public line is PA HIC #PA225060, existing-house
+   * home improvement only. Maryland gap towns stay staged below.
+   * Optional later markets (Shippensburg, Carlisle, Mechanicsburg, Gettysburg)
+   * are not in this list. `market: 'home'` keeps the estimate hero. It does
+   * not mean the same-week radius promise —
    * areaQuotesSameWeek withholds that for Pennsylvania.
    */
   { slug: 'greencastle-pa', city: 'Greencastle', state: 'PA', kind: 'town', market: 'home', status: 'active', legacyTiers: [] },
