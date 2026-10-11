@@ -181,12 +181,15 @@ export const COMBO_CITY_SLUGS = [
   // Round 14, 2026-10-11. Additions, decks, and outdoor living for
   // Clarksville, Ellicott City, North Potomac, and Warrenton, plus
   // Purcellville additions and decks. No new town. No Brambleton.
-  // Round 15, 2026-10-11. Fort Hunt additions, decks, and outdoor living.
-  // No new town. Highland and Dayton stay for a later round. No Brambleton.
+  // Round 15, 2026-10-11. Fort Hunt additions, decks, and outdoor living,
+  // plus Highland and Dayton kitchens and bathrooms. No basements for those
+  // two towns. No Brambleton.
   'silver-spring-md',
   'aspen-hill-md',
   'bluemont-va',
   'myersville-md',
+  'highland-md',
+  'dayton-md',
 ] as const;
 export type ComboCitySlug = (typeof COMBO_CITY_SLUGS)[number];
 
@@ -8687,6 +8690,102 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       'Fort Hunt outdoor living here is a screened porch laid out on the yard we measure behind the house.',
       'Outlet work on this Fort Hunt porch stays with an electrician. The porch footprint is settled on the house before materials are ordered.',
       'Pricing for this Fort Hunt porch waits on a free written estimate after a site walk.',
+    ],
+  },
+  'kitchens-highland-md': {
+    h1: 'Kitchen Remodeling in Highland, MD',
+    metaTitle: 'Kitchen Remodel Highland MD | Real Elite',
+    metaDescription:
+      'Kitchen Remodeling in Highland, MD. The layout is measured on the house, then priced with a free written estimate after a site walk.',
+    townTaggedPhotosOnly: true,
+    faqs: [
+      {
+        question: 'Can a Highland homeowner pull the building permit as the contractor?',
+        answer:
+          "When a Highland house is the owner's primary residence, that owner may act as the general contractor for a one-family or two-family alteration.",
+      },
+      {
+        question: 'Who pulls the plumbing permit for a Highland kitchen water heater?',
+        answer:
+          'A plumbing permit for a Highland kitchen water heater has to be pulled by a master plumber, and the county requires an inspection.',
+      },
+    ],
+    paragraphs: [
+      'Kitchen remodeling in Highland, MD starts from the cabinet run and the walls we measure in the 20777 house.',
+      'We settle the Highland kitchen sequence on the house before any material is ordered. Circuits in this Highland kitchen stay with an electrician.',
+      'The Highland kitchen figure is a free written estimate after a site walk.',
+    ],
+  },
+  'bathrooms-highland-md': {
+    h1: 'Bathroom Remodeling in Highland, MD',
+    metaTitle: 'Bathroom Remodel Highland MD | Real Elite',
+    metaDescription:
+      'Bathroom Remodeling in Highland, MD. The pan and the drain are measured first, then priced with a free written estimate after a site walk.',
+    townTaggedPhotosOnly: true,
+    faqs: [
+      {
+        question: 'Which plumbing code covers a Highland bathroom?',
+        answer:
+          "Howard County's September 7, 2025 plumbing adoption covers a Highland bathroom that changes the plumbing.",
+      },
+      {
+        question: 'What if the Highland bathroom is on a well and septic?',
+        answer:
+          'A Highland bathroom on a private well and septic needs Health Department approval first, and that line is 410-313-6300.',
+      },
+    ],
+    paragraphs: [
+      'Bathroom remodeling in Highland, MD is a bath we measure in the house, including the pan and the drain.',
+      'Tile and waterproofing for this Highland bath are written into the scope. An electrician handles any new circuit in this bath.',
+      'This Highland bathroom is priced with a free written estimate after a site walk.',
+    ],
+  },
+  'kitchens-dayton-md': {
+    h1: 'Kitchen Remodeling in Dayton, MD',
+    metaTitle: 'Kitchen Remodel Dayton MD | Real Elite',
+    metaDescription:
+      'Kitchen Remodeling in Dayton, MD. Appliance locations are measured on the house, then priced with a free written estimate after a site walk.',
+    townTaggedPhotosOnly: true,
+    faqs: [
+      {
+        question: 'Which residential code covers a Dayton kitchen alteration?',
+        answer:
+          "Howard County's September 7, 2025 residential code adoption is what a Dayton kitchen alteration is reviewed under.",
+      },
+      {
+        question: 'Does the same department inspect a Dayton kitchen?',
+        answer:
+          'The department that accepts a Dayton kitchen filing also inspects buildings for code compliance.',
+      },
+    ],
+    paragraphs: [
+      'Kitchen remodeling in Dayton, MD starts from the 21036 house we measure, including how the appliances already sit.',
+      'We lock the Dayton kitchen layout on site before cabinets are ordered. New circuits in this Dayton kitchen stay with an electrician.',
+      'The Dayton kitchen price is a free written estimate after a site walk.',
+    ],
+  },
+  'bathrooms-dayton-md': {
+    h1: 'Bathroom Remodeling in Dayton, MD',
+    metaTitle: 'Bathroom Remodel Dayton MD | Real Elite',
+    metaDescription:
+      'Bathroom Remodeling in Dayton, MD. The shower pan is measured first, then priced with a free written estimate after a site walk.',
+    townTaggedPhotosOnly: true,
+    faqs: [
+      {
+        question: 'Who answers plumbing questions for a Dayton bathroom?',
+        answer:
+          'Plumbing and mechanical questions for a Dayton bathroom go to 410-313-1840. Building questions for that Dayton bathroom can use 410-313-1810.',
+      },
+      {
+        question: 'Can a Dayton bathroom filing go in on an Energy Saving Day?',
+        answer:
+          'Howard County says Energy Saving Days do not stop electronic submissions, so a Dayton bathroom filing can still be sent on those days.',
+      },
+    ],
+    paragraphs: [
+      'Bathroom remodeling in Dayton, MD is scoped from the existing bath we measure, including the shower pan.',
+      'Waterproofing for this Dayton bath is written into the scope before work starts. Circuits in this Dayton bath stay with an electrician.',
+      'A Dayton bathroom is priced with a free written estimate after a site walk.',
     ],
   },
 };

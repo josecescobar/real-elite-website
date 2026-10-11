@@ -196,6 +196,7 @@ describe('SERVICE_AREA_CATALOG derived views', () => {
     const ROUND_12_2026_10_11 = [
       'silver-spring-md', 'aspen-hill-md', 'bluemont-va', 'myersville-md',
     ];
+    const ROUND_15_2026_10_11 = ['highland-md', 'dayton-md'];
     expect(ALL_SERVICE_AREAS.map((a) => a.slug)).toEqual([
       ...PRIMARY_AT_32E6856,
       ...SECONDARY_AT_32E6856,
@@ -211,6 +212,7 @@ describe('SERVICE_AREA_CATALOG derived views', () => {
       ...ROUND_8_2026_10_10,
       ...ROUND_11_2026_10_10,
       ...ROUND_12_2026_10_11,
+      ...ROUND_15_2026_10_11,
     ]);
   });
 
@@ -294,6 +296,8 @@ describe('SERVICE_AREA_CATALOG derived views', () => {
         'aspen-hill-md',
         'bluemont-va',
         'myersville-md',
+        'highland-md',
+        'dayton-md',
       ].sort()
     );
   });
@@ -667,7 +671,7 @@ describe('areaRegionLabel', () => {
     for (const slug of ['garrett-park-md', 'bethesda-md', 'potomac-md', 'cabin-john-md', 'chevy-chase-md', 'brookeville-md', 'kensington-md', 'dickerson-md', 'laytonsville-md', 'barnesville-md', 'olney-md', 'ashton-md', 'north-potomac-md', 'rockville-md', 'derwood-md', 'colesville-md', 'takoma-park-md', 'silver-spring-md', 'aspen-hill-md']) {
       expect(areaRegionLabel(getServiceArea(slug)!), slug).toBe('Montgomery County area');
     }
-    for (const slug of ['west-friendship-md', 'glenwood-md', 'clarksville-md', 'marriottsville-md', 'ellicott-city-md', 'columbia-md']) {
+    for (const slug of ['west-friendship-md', 'glenwood-md', 'clarksville-md', 'marriottsville-md', 'ellicott-city-md', 'columbia-md', 'highland-md', 'dayton-md']) {
       expect(areaRegionLabel(getServiceArea(slug)!), slug).toBe('Howard County area');
     }
     expect(areaRegionLabel(getServiceArea('myersville-md')!)).toBe('Frederick County area');

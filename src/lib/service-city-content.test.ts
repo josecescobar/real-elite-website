@@ -823,6 +823,10 @@ describe('comboPublishesPricing', () => {
         'additions-fort-hunt-va',
         'decks-fort-hunt-va',
         'outdoor-living-fort-hunt-va',
+        'kitchens-highland-md',
+        'bathrooms-highland-md',
+        'kitchens-dayton-md',
+        'bathrooms-dayton-md',
       ].sort()
     );
   });
@@ -887,11 +891,11 @@ describe('unconfirmedClaimIdsInCombo', () => {
       if (unconfirmedClaimIdsInCombo(service, area.slug).length > 0) carrying += 1;
       else clean += 1;
     }
-    // 0/256 premium service combos: 239 after round 13, plus 14 round 14,
-    // plus 3 Fort Hunt additions, decks, and outdoor-living pages. All clean.
+    // 0/260 premium service combos: 256 after the Fort Hunt pages, plus
+    // Highland and Dayton kitchens and bathrooms. All clean.
     // Middleburg bathrooms and basements, and Burke basements, stay retired.
     // Martinsburg and Charles Town are home-market and are not in this count.
-    expect({ carrying, clean }).toEqual({ carrying: 0, clean: 256 });
+    expect({ carrying, clean }).toEqual({ carrying: 0, clean: 260 });
   });
 
   /**
@@ -2611,7 +2615,7 @@ function round12PermitSentences(constantsSrc: string, contentSrc: string): strin
   const area = sliceBetween(
     constantsSrc,
     '  // ROUND12_AREAS_START',
-    '\n};\n\n/**\n * Every area that currently publishes'
+    '  // ROUND15_AREAS_START'
   );
   const services = sliceBetween(
     contentSrc,
@@ -2642,13 +2646,18 @@ function round14PermitSentences(_constantsSrc: string, contentSrc: string): stri
 }
 
 /** Permit and jurisdiction sentences in the 3 round 15 Fort Hunt service entries. */
-function round15PermitSentences(_constantsSrc: string, contentSrc: string): string[] {
+function round15PermitSentences(constantsSrc: string, contentSrc: string): string[] {
+  const area = sliceBetween(
+    constantsSrc,
+    '  // ROUND15_AREAS_START',
+    ' * Every area that currently publishes'
+  );
   const services = sliceBetween(
     contentSrc,
     '  // ROUND15_SERVICES_START',
     '\n};\n\n/**\n * The most specific published URL'
   );
-  return collectPermitSentences('', services);
+  return collectPermitSentences(area, services);
 }
 
 describe('REA-2476 round 10 Fairfax additions and decks', () => {
@@ -3117,7 +3126,7 @@ describe('REA-2628 round 15 Fort Hunt additions, decks, and outdoor living', () 
     expect(new Set(titles).size).toBe(titles.length);
   });
 
-  it('publishes the 3 Fort Hunt gap urls and does not add a town or a retired combo', () => {
+  it('publishes the 3 Fort Hunt gap urls and leaves retired combos in place', () => {
     expect(PAGES).toHaveLength(3);
     expect(CITY_DATA['fort-hunt-va']?.nearbySlugs?.length).toBeGreaterThan(0);
     for (const slug of CITY_DATA['fort-hunt-va']?.nearbySlugs ?? []) {
@@ -3167,6 +3176,124 @@ describe('REA-2628 round 15 Fort Hunt additions, decks, and outdoor living', () 
         for (const sentence of splitCopySentences(block ?? '')) {
           const previous = own.get(sentence);
           if (previous) dupes.push(`${previous} == ${key}: ${sentence.slice(0, 80)}`);
+        }
+      }
+    }
+    expect(dupes).toEqual([]);
+  });
+});
+
+describe('REA-2630 round 15 Highland and Dayton', () => {
+  const PAGES = [
+    ['kitchens', 'highland-md', 'Kitchen Remodeling in Highland, MD'],
+    ['bathrooms', 'highland-md', 'Bathroom Remodeling in Highland, MD'],
+    ['kitchens', 'dayton-md', 'Kitchen Remodeling in Dayton, MD'],
+    ['bathrooms', 'dayton-md', 'Bathroom Remodeling in Dayton, MD'],
+  ] as const;
+  const AREAS = ['highland-md', 'dayton-md'] as const;
+
+  it.each(PAGES)('%s-%s uses the exact H1 and a free site-walk estimate', (service, city, h1) => {
+    const entry = CONTENT[`${service}-${city}`];
+    expect(entry?.h1).toBe(h1);
+    expect(entry?.metaDescription?.toLowerCase()).toContain(h1.toLowerCase());
+    expect(entry?.paragraphs.length).toBeGreaterThanOrEqual(3);
+    expect(entry?.paragraphs.length).toBeLessThanOrEqual(4);
+    expect(entry?.faqs?.length).toBeGreaterThanOrEqual(2);
+    expect(entry?.faqs?.length).toBeLessThanOrEqual(3);
+    expect(entry?.townTaggedPhotosOnly).toBe(true);
+    expect(serviceHrefForArea(service, city)).toBe(`/services/${service}/${city}`);
+    const body = [
+      entry?.h1,
+      entry?.metaDescription,
+      ...(entry?.paragraphs ?? []),
+      ...(entry?.faqs ?? []).flatMap((faq) => [faq.question, faq.answer]),
+    ].join('\n');
+    expect(body).not.toMatch(
+      /this page|tagged to|in the gallery|no photo is shown|we do not publish|WV062432|2705198604|MHIC|maryland license|inspiration|veteran-owned|brambleton|separately licensed|—/i
+    );
+    expect(body).toMatch(/free written estimate after a site walk/i);
+    expect(body).not.toMatch(/\bdrive\b|minutes on|I-70|I-81/i);
+  });
+
+  it('publishes the two area pages and leaves basements and retired combos alone', () => {
+    for (const slug of AREAS) {
+      expect(CITY_DATA[slug]?.seoH1).toBeTruthy();
+      expect(CITY_DATA[slug]?.nearbySlugs?.length).toBeGreaterThan(0);
+      for (const near of CITY_DATA[slug]?.nearbySlugs ?? []) {
+        expect(ALL_SERVICE_AREAS.some((area) => area.slug === near), near).toBe(true);
+      }
+      expect(CONTENT).not.toHaveProperty(`basements-${slug}`);
+      expect(CONTENT).not.toHaveProperty(`additions-${slug}`);
+      expect(CONTENT).not.toHaveProperty(`decks-${slug}`);
+      expect(CONTENT).not.toHaveProperty(`outdoor-living-${slug}`);
+    }
+    expect(CONTENT).not.toHaveProperty('kitchens-brambleton-va');
+    expect(CONTENT).not.toHaveProperty('bathrooms-middleburg-va');
+    expect(CONTENT).not.toHaveProperty('basements-middleburg-va');
+    expect(CONTENT).not.toHaveProperty('basements-burke-va');
+    expect(CONTENT).toHaveProperty('kitchens-clifton-va');
+    expect(CONTENT).toHaveProperty('kitchens-fairfax-station-va');
+    expect(COMBO_CITY_SLUGS).toContain('highland-md');
+    expect(COMBO_CITY_SLUGS).toContain('dayton-md');
+  });
+
+  it('does not repeat a sentence on the new Highland and Dayton pages', () => {
+    const own = new Map<string, string>();
+    const dupes: string[] = [];
+    const remember = (sentence: string, label: string) => {
+      const previous = own.get(sentence);
+      if (previous) dupes.push(`${previous} == ${label}: ${sentence.slice(0, 90)}`);
+      else own.set(sentence, label);
+    };
+    for (const [service, city] of PAGES) {
+      const entry = CONTENT[`${service}-${city}`]!;
+      const blocks = [
+        entry.h1,
+        entry.metaTitle ?? '',
+        entry.metaDescription,
+        ...entry.paragraphs,
+        ...(entry.faqs ?? []).flatMap((faq) => [faq.question, faq.answer]),
+      ];
+      for (const block of blocks) {
+        for (const sentence of splitCopySentences(block ?? '')) remember(sentence, `${service}-${city}`);
+      }
+    }
+    for (const slug of AREAS) {
+      const city = CITY_DATA[slug]!;
+      const blocks = [
+        city.seoTitle ?? '',
+        city.seoH1 ?? '',
+        city.seoDescription ?? '',
+        city.description,
+        ...(city.faqs ?? []).flatMap((faq) => [faq.question, faq.answer]),
+      ];
+      for (const block of blocks) {
+        for (const sentence of splitCopySentences(block ?? '')) remember(sentence, slug);
+      }
+    }
+    for (const [key, entry] of Object.entries(CONTENT)) {
+      if (PAGES.some(([service, city]) => key === `${service}-${city}`)) continue;
+      if (!entry) continue;
+      const blocks = [
+        entry.h1 ?? '',
+        entry.metaTitle ?? '',
+        entry.metaDescription ?? '',
+        ...entry.paragraphs,
+        ...(entry.faqs ?? []).flatMap((faq) => [faq.question, faq.answer]),
+        ...(entry.sections ?? []).flatMap((section) => section.paragraphs),
+      ];
+      for (const block of blocks) {
+        for (const sentence of splitCopySentences(block ?? '')) {
+          if (own.has(sentence)) dupes.push(`${own.get(sentence)} == ${key}: ${sentence.slice(0, 90)}`);
+        }
+      }
+    }
+    for (const [slug, city] of Object.entries(CITY_DATA)) {
+      if ((AREAS as readonly string[]).includes(slug) || !city) continue;
+      const blocks = [city.seoDescription ?? '', city.description, ...(city.faqs ?? []).flatMap((faq) => [faq.question, faq.answer])];
+      for (const block of blocks) {
+        for (const sentence of splitCopySentences(block ?? '')) {
+          if (own.has(sentence)) dupes.push(`${own.get(sentence)} == city ${slug}: ${sentence.slice(0, 90)}`);
         }
       }
     }
