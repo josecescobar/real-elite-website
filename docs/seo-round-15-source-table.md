@@ -37,3 +37,44 @@ The three new pages paraphrase these sources and avoid government review checkli
 ## Verification
 
 The production build generated 507 unique sitemap URLs, consistent with 504 baseline URLs plus three Fort Hunt service pages. Each of the three new `/services/.../fort-hunt-va` URLs occurs once. A sentence comparison of new string literals against all authored TypeScript/TSX strings in `src` and all Markdown/MDX in `content` found 41 new sentences of at least 35 normalized characters, zero repeats among the new sentences, and zero matches in the existing corpus. The new metadata titles are distinct and 39–40 characters, under `TITLE_MAX = 60`.
+
+## Round 15 leftover: Highland and Dayton (recovered from commit 4213958, 2026-11-29)
+
+Highland (20777) and Dayton (21036) were audited as missing in round 15 and never shipped. Each gets an area page plus a kitchen page and a bathroom page (six URLs total: `/service-areas/highland-md`, `/service-areas/dayton-md`, `/services/kitchens/highland-md`, `/services/bathrooms/highland-md`, `/services/kitchens/dayton-md`, `/services/bathrooms/dayton-md`). No basements, additions, decks, or outdoor-living pages for either town. No Brambleton page.
+
+## Howard County: Highland and Dayton
+
+Opened 2026-10-11. Highland is the Howard County place on 20777. Highland Beach is a different town in Anne Arundel County. Dayton is the USPS place name on 21036. The 2020 ZCTA-county relationship file names Howard County for 21036, and both Howard County and Montgomery County for 20777. Permits for a Howard County parcel go to the Department of Inspections, Licenses and Permits.
+
+- https://api.zippopotam.us/us/20777
+- https://api.zippopotam.us/us/21036
+- https://www2.census.gov/geo/docs/reference/codes2020/place/st24_md_place2020.txt
+- https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt
+- https://www.howardcountymd.gov/inspections-licenses-permits
+
+| Sentence in the copy | URL opened | Quoted line |
+|---|---|---|
+| USPS lists Highland as the Maryland place name on 20777. | https://api.zippopotam.us/us/20777 | "post code": "20777" "place name": "Highland" "state": "Maryland" |
+| The 2020 county relationship file lists a Howard County part and a Montgomery County part for 20777. | https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt | 20777 ZCTA5 20777 Howard County 19196364 Montgomery County 338677 |
+| The 2020 Maryland place file names Highland in Howard County. | https://www2.census.gov/geo/docs/reference/codes2020/place/st24_md_place2020.txt | Highland CDP CENSUS DESIGNATED PLACE U1 S Howard County |
+| A Highland house on a Howard County parcel is filed with the Department of Inspections, Licenses and Permits. | https://www.howardcountymd.gov/inspections-licenses-permits | The Department of Inspections, Licenses & Permits (DILP) is responsible for the approval and issuance of various permits, licenses and the enforcement of County building codes and standards. |
+| Highland filing questions use 410-313-2455 and option 4. | https://www.howardcountymd.gov/inspections-licenses-permits | For more information and direction, call (option #4) General Permits Related Information by phone at 410-313-2455. |
+| Visitors with a Highland filing should reach the Courthouse Drive counter before 4:00 p.m., because that counter closes at 5:00 p.m. | https://www.howardcountymd.gov/inspections-licenses-permits | 3430 Courthouse Drive Ellicott City, MD 21043 The office closes at 5:00 p.m., but please arrive by 4:00 p.m. to allow time for processing. |
+| Highland permit intake is the Department of Inspections, Licenses and Permits, and the public permits line is 410-313-2455. | https://www.howardcountymd.gov/inspections-licenses-permits | The Department of Inspections, Licenses & Permits (DILP) is responsible for the approval and issuance of various permits 410-313-2455 |
+| Both Howard County and Montgomery County appear on the 20777 relationship row, and we confirm which one the house sits in before any paperwork. | https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt | 20777 ZCTA5 20777 Howard County Montgomery County |
+| USPS lists Dayton as the Maryland place name on 21036. | https://api.zippopotam.us/us/21036 | "post code": "21036" "place name": "Dayton" "state": "Maryland" |
+| The 2020 county relationship file names Howard County on the 21036 row. | https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt | 21036 ZCTA5 21036 16195218 Howard County |
+| Dayton work on a Howard County parcel is taken in by the Department of Inspections, Licenses and Permits. | https://www.howardcountymd.gov/inspections-licenses-permits | The Department of Inspections, Licenses & Permits (DILP) is responsible for the approval and issuance of various permits |
+| The Dayton permit desk is Inspections, Licenses and Permits at 3430 Courthouse Drive, Ellicott City, MD 21043. | https://www.howardcountymd.gov/inspections-licenses-permits | Inspections, Licenses & Permits 3430 Courthouse Drive Ellicott City, MD 21043 |
+| Plan review in that department reads Dayton construction documents before the permit is issued. | https://www.howardcountymd.gov/inspections-licenses-permits | reviewing construction documents, and inspecting buildings and structures for code compliance. |
+| Dayton permit intake uses the Department of Inspections, Licenses and Permits at 3430 Courthouse Drive. | https://www.howardcountymd.gov/inspections-licenses-permits | Inspections, Licenses & Permits 3430 Courthouse Drive |
+| The relationship file names Howard County for 21036, and that is the county we confirm on the parcel before paperwork. | https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt | 21036 ZCTA5 21036 Howard County |
+| When a Highland house is the owner's primary residence, that owner may act as the general contractor for a one-family or two-family alteration. | https://www.howardcountymd.gov/inspections-licenses-permits | Homeowners of one and two-family dwellings, as defined by the Howard County Building Code, may act as their own general contractor for alterations and additions if they own the property in questions and the property is their primary residence. |
+| A plumbing permit for a Highland kitchen water heater has to be pulled by a master plumber, and the county requires an inspection. | https://www.howardcountymd.gov/inspections-licenses-permits | A plumbing permit must be pulled by a Master Plumber and an inspection is required for all water heaters (gas and electric). |
+| Howard County's September 7, 2025 plumbing adoption covers a Highland bathroom that changes the plumbing. | https://www.howardcountymd.gov/inspections-licenses-permits | effective September 7th, 2025 CB 26-2025 covers the International Plumbing Code & the National Fuel & Gas Code (NFPA 54-2024). |
+| A Highland bathroom on a private well and septic needs Health Department approval first, and that line is 410-313-6300. | https://www.howardcountymd.gov/inspections-licenses-permits | All properties served by private well and septic require prior Health Department approval. For information on obtaining approval, please contact the Howard County Health Department by phone at 410-313-6300. |
+| Howard County's September 7, 2025 residential code adoption is what a Dayton kitchen alteration is reviewed under. | https://www.howardcountymd.gov/inspections-licenses-permits | effective September 7th, 2025 CB 24-2025: covers the 2024 International Building Code, International Residential Code, International Mechanical Code, International Energy Conservation Code and International Swimming Pool & Spa Code. |
+| The department that accepts a Dayton kitchen filing also inspects buildings for code compliance. | https://www.howardcountymd.gov/inspections-licenses-permits | reviewing construction documents, and inspecting buildings and structures for code compliance. |
+| Plumbing and mechanical questions for a Dayton bathroom go to 410-313-1840. | https://www.howardcountymd.gov/inspections-licenses-permits | Contact General Plumbing and Mechanical Information by phone at 410-313-1840. |
+| Building questions for that Dayton bathroom can use 410-313-1810. | https://www.howardcountymd.gov/inspections-licenses-permits | Contact General Building & Fire Protection Information by phone at 410-313-1810. |
+| Howard County says Energy Saving Days do not stop electronic submissions, so a Dayton bathroom filing can still be sent on those days. | https://www.howardcountymd.gov/inspections-licenses-permits | Energy Saving Days do not impact electronic submissions. |
