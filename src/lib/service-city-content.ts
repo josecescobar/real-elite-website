@@ -181,6 +181,8 @@ export const COMBO_CITY_SLUGS = [
   // Round 14, 2026-10-11. Additions, decks, and outdoor living for
   // Clarksville, Ellicott City, North Potomac, and Warrenton, plus
   // Purcellville additions and decks. No new town. No Brambleton.
+  // Round 15, 2026-10-11. Fort Hunt additions, decks, and outdoor living.
+  // No new town. Highland and Dayton stay for a later round. No Brambleton.
   'silver-spring-md',
   'aspen-hill-md',
   'bluemont-va',
@@ -8606,6 +8608,85 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       'A Purcellville deck is set to the ledger, the stair, and the yard behind the house we measure.',
       'Wiring for this Purcellville deck stays with an electrician. Framing is confirmed on the house before lumber is ordered.',
       'This Purcellville deck is priced with a free written estimate after a site walk.',
+    ],
+  },
+
+  // ROUND15_SERVICES_START
+  'additions-fort-hunt-va': {
+    h1: 'Home Additions in Fort Hunt, VA',
+    metaTitle: 'Home Addition Fort Hunt VA | Real Elite',
+    metaDescription:
+      'Home additions in Fort Hunt, VA. The room is sized to the house we measure, then priced with a free written estimate after a site walk.',
+    townTaggedPhotosOnly: true,
+    faqs: [
+      {
+        question: 'Who permits a Fort Hunt addition on a Fairfax County parcel?',
+        answer:
+          'A Fort Hunt addition on a Fairfax County parcel is applied for as a residential addition record in PLUS under the Building tab. Fairfax County treats that addition as residential when the house is a detached one-family or two-family dwelling, or a townhouse, and it is no more than 3 stories above the ground. County questions for this Fort Hunt addition go to Land Development Services at 703-222-0801.',
+      },
+      {
+        question: 'Where does a Fort Hunt addition go when the parcel is in the City of Alexandria?',
+        answer:
+          'An addition on a Fort Hunt parcel inside the City of Alexandria is work the city requires a permit for. Those Fort Hunt addition applications for a city parcel are filed in APEX. Permit Center staff for this Fort Hunt addition answer at 703-746-4200, and the counter is at 4850 Mark Center Drive.',
+      },
+    ],
+    paragraphs: [
+      'A Fort Hunt addition is drawn from the rooms and the foundation we measure on the house.',
+      'We walk this Fort Hunt addition on the house before the drawings are treated as final. Wiring for the addition stays with an electrician.',
+      'The Fort Hunt addition price is a free written estimate after a site walk.',
+    ],
+  },
+  'decks-fort-hunt-va': {
+    h1: 'Decks in Fort Hunt, VA',
+    metaTitle: 'Deck Builder Fort Hunt VA | Real Elite',
+    metaDescription:
+      'Decks in Fort Hunt, VA. Ledger and footing spots are marked on the yard we measure, then priced with a free written estimate after a site walk.',
+    townTaggedPhotosOnly: true,
+    faqs: [
+      {
+        question: 'Does a Fort Hunt deck on a county parcel use the addition record?',
+        answer:
+          'A deck on a Fort Hunt parcel in Fairfax County is additional square footage on the residential addition record. Deck questions for that county parcel go to Land Development Services at 12055 Government Center Pkwy, Suite 324, phone 703-222-0801.',
+      },
+      {
+        question: 'What does the City of Alexandria require for a Fort Hunt deck?',
+        answer:
+          'City of Alexandria deck details used on a Fort Hunt deck apply to a residential single-level deck. The city inspects that Fort Hunt deck, and the approved plat and building plans stay on the job. City inspection questions for the deck use 703-746-4200.',
+      },
+    ],
+    paragraphs: [
+      'A Fort Hunt deck is framed from the ledger line and the footing marks on the yard we measure.',
+      'Any new circuit for this Fort Hunt deck stays with an electrician. The ledger is checked on the wall before boards are ordered.',
+      'This Fort Hunt deck is priced from a free written estimate after a site walk.',
+    ],
+  },
+  'outdoor-living-fort-hunt-va': {
+    h1: 'Outdoor Living in Fort Hunt, VA',
+    metaTitle: 'Outdoor Living Fort Hunt VA | Real Elite',
+    metaDescription:
+      'Outdoor living in Fort Hunt, VA. A screened porch on the yard we measure is priced with a free written estimate after a site walk.',
+    townTaggedPhotosOnly: true,
+    faqs: [
+      {
+        question: 'Does a Fort Hunt screened porch use the county addition record?',
+        answer:
+          'A screened porch on a Fort Hunt parcel in Fairfax County is additional square footage on the residential addition record. When that porch includes trade work, Fairfax County may require a separate trade permit related to the building permit. County questions for this Fort Hunt porch go to Land Development Services at 703-222-0801.',
+      },
+      {
+        question: 'Does an on-grade patio in Fort Hunt need the same county permit?',
+        answer:
+          'Fairfax County lists an on-grade paver or concrete patio, including a wood patio, on a Fort Hunt parcel as work that does not need a Land Development Services permit, and it says size and place can still call for another approval.',
+      },
+      {
+        question: 'Who permits a porch when the Fort Hunt parcel is in Alexandria?',
+        answer:
+          'A porch on a Fort Hunt parcel inside the City of Alexandria is residential work that needs a city permit. Porch questions for that Fort Hunt city parcel go to the Permit Center at 4850 Mark Center Drive. The phone for that Fort Hunt porch is 703-746-4200.',
+      },
+    ],
+    paragraphs: [
+      'Fort Hunt outdoor living here is a screened porch laid out on the yard we measure behind the house.',
+      'Outlet work on this Fort Hunt porch stays with an electrician. The porch footprint is settled on the house before materials are ordered.',
+      'Pricing for this Fort Hunt porch waits on a free written estimate after a site walk.',
     ],
   },
 };

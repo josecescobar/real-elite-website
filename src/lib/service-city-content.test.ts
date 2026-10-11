@@ -820,6 +820,9 @@ describe('comboPublishesPricing', () => {
         'outdoor-living-warrenton-va',
         'additions-purcellville-va',
         'decks-purcellville-va',
+        'additions-fort-hunt-va',
+        'decks-fort-hunt-va',
+        'outdoor-living-fort-hunt-va',
       ].sort()
     );
   });
@@ -884,11 +887,11 @@ describe('unconfirmedClaimIdsInCombo', () => {
       if (unconfirmedClaimIdsInCombo(service, area.slug).length > 0) carrying += 1;
       else clean += 1;
     }
-    // 0/253 premium service combos: 239 after round 13, plus 14 round 14
-    // additions, decks, and outdoor-living pages. All clean.
+    // 0/256 premium service combos: 239 after round 13, plus 14 round 14,
+    // plus 3 Fort Hunt additions, decks, and outdoor-living pages. All clean.
     // Middleburg bathrooms and basements, and Burke basements, stay retired.
     // Martinsburg and Charles Town are home-market and are not in this count.
-    expect({ carrying, clean }).toEqual({ carrying: 0, clean: 253 });
+    expect({ carrying, clean }).toEqual({ carrying: 0, clean: 256 });
   });
 
   /**
@@ -1440,6 +1443,7 @@ describe('REA-2371 outdoor living and stairs combos', () => {
       'outdoor-living-ellicott-city-md',
       'outdoor-living-north-potomac-md',
       'outdoor-living-warrenton-va',
+      'outdoor-living-fort-hunt-va',
     ]);
     for (const key of Object.keys(CONTENT)) {
       if (key.startsWith('outdoor-living-') || key.startsWith('stairs-')) {
@@ -2296,6 +2300,7 @@ describe('REA-2495 round 11 richest-county towns', () => {
     ['docs/seo-round-12-source-table.md', round12PermitSentences],
     ['docs/seo-round-13-source-table.md', round13PermitSentences],
     ['docs/seo-round-14-source-table.md', round14PermitSentences],
+    ['docs/seo-round-15-source-table.md', round15PermitSentences],
   ] as const)('%s matches every source-table row to the copy and every permit sentence to a row', (file, sentences) => {
     const root = nodePath.resolve(__dirname, '../..');
     const tablePath = nodePath.join(root, file);
@@ -2332,6 +2337,7 @@ describe('REA-2495 round 11 richest-county towns', () => {
     'docs/seo-round-12-source-table.md',
     'docs/seo-round-13-source-table.md',
     'docs/seo-round-14-source-table.md',
+    'docs/seo-round-15-source-table.md',
   ])('%s requires the quote to name the town, ZIP, or office a boundary sentence is about', (file) => {
     const root = nodePath.resolve(__dirname, '../..');
     const table = fs.readFileSync(nodePath.join(root, file), 'utf8');
@@ -2354,6 +2360,7 @@ describe('REA-2495 round 11 richest-county towns', () => {
     ['docs/seo-round-12-source-table.md', round12PermitSentences],
     ['docs/seo-round-13-source-table.md', round13PermitSentences],
     ['docs/seo-round-14-source-table.md', round14PermitSentences],
+    ['docs/seo-round-15-source-table.md', round15PermitSentences],
   ] as const)('%s rejects a negation the cited quote does not itself state', (file, sentences) => {
     // A by-itself, mailing-address, or does-not-name/set/tell/decide sentence passes only when the quote contains that same phrase; any other does-not/cannot/may-not sentence passes only when the quote contains not, no, or cannot.
     const root = nodePath.resolve(__dirname, '../..');
@@ -2629,6 +2636,16 @@ function round14PermitSentences(_constantsSrc: string, contentSrc: string): stri
   const services = sliceBetween(
     contentSrc,
     '  // ROUND14_SERVICES_START',
+    '  // ROUND15_SERVICES_START'
+  );
+  return collectPermitSentences('', services);
+}
+
+/** Permit and jurisdiction sentences in the 3 round 15 Fort Hunt service entries. */
+function round15PermitSentences(_constantsSrc: string, contentSrc: string): string[] {
+  const services = sliceBetween(
+    contentSrc,
+    '  // ROUND15_SERVICES_START',
     '\n};\n\n/**\n * The most specific published URL'
   );
   return collectPermitSentences('', services);
@@ -3047,6 +3064,112 @@ describe('REA-2620 round 14 Howard, Loudoun, Fauquier, and North Potomac gaps', 
     const dupes = [...counts.entries()]
       .filter(([, count]) => count > 1)
       .map(([para, count]) => `${count}x ${para.slice(0, 80)}`);
+    expect(dupes).toEqual([]);
+  });
+});
+
+describe('REA-2628 round 15 Fort Hunt additions, decks, and outdoor living', () => {
+  const PAGES = [
+    ['additions', 'fort-hunt-va', 'Home Additions in Fort Hunt, VA'],
+    ['decks', 'fort-hunt-va', 'Decks in Fort Hunt, VA'],
+    ['outdoor-living', 'fort-hunt-va', 'Outdoor Living in Fort Hunt, VA'],
+  ] as const;
+
+  it.each(PAGES)('%s-%s uses the exact H1, FAQs, and town-tagged photos', (service, city, h1) => {
+    const entry = CONTENT[`${service}-${city}`];
+    expect(entry?.h1).toBe(h1);
+    expect(entry?.metaDescription?.toLowerCase()).toContain(h1.toLowerCase());
+    expect(entry?.paragraphs.length).toBeGreaterThanOrEqual(3);
+    expect(entry?.paragraphs.length).toBeLessThanOrEqual(4);
+    expect(entry?.faqs?.length).toBeGreaterThanOrEqual(2);
+    expect(entry?.faqs?.length).toBeLessThanOrEqual(3);
+    expect(entry?.townTaggedPhotosOnly).toBe(true);
+    expect(serviceHrefForArea(service, city)).toBe(`/services/${service}/${city}`);
+    const body = [
+      entry?.h1,
+      entry?.metaDescription,
+      ...(entry?.paragraphs ?? []),
+      ...(entry?.faqs ?? []).flatMap((faq) => [faq.question, faq.answer]),
+    ].join('\n');
+    expect(body).not.toMatch(
+      /this page|tagged to|in the gallery|no photo is shown|we do not publish|WV062432|2705198604|MHIC|maryland license|inspiration|veteran-owned|brambleton|separately licensed|—/i
+    );
+    expect(body).toMatch(/free written estimate after a site walk/i);
+    expect(body).toMatch(/parcel/i);
+    expect(body).toMatch(/703-222-0801/);
+    expect(body).toMatch(/703-746-4200/);
+  });
+
+  it('does not clone the 3 openings and gives each a unique metaTitle', () => {
+    const openings = PAGES.map(([service, city]) =>
+      CONTENT[`${service}-${city}`]!.paragraphs[0].slice(0, 90)
+    );
+    expect(new Set(openings).size).toBe(PAGES.length);
+    const titles = PAGES.map(([service, city]) => {
+      const entry = CONTENT[`${service}-${city}`]!;
+      const serviceTitle = SERVICES.find((item) => item.slug === service)!.title;
+      const area = ALL_SERVICE_AREAS.find((item) => item.slug === city)!;
+      expect(entry.metaTitle).toBeTruthy();
+      expect(entry.metaTitle).not.toBe(defaultComboTitle(serviceTitle, formatAreaPlace(area)));
+      expect(entry.metaTitle!.length).toBeLessThanOrEqual(TITLE_MAX);
+      return entry.metaTitle;
+    });
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
+  it('publishes the 3 Fort Hunt gap urls and does not add a town or a retired combo', () => {
+    expect(PAGES).toHaveLength(3);
+    expect(CITY_DATA['fort-hunt-va']?.nearbySlugs?.length).toBeGreaterThan(0);
+    for (const slug of CITY_DATA['fort-hunt-va']?.nearbySlugs ?? []) {
+      expect(ALL_SERVICE_AREAS.some((area) => area.slug === slug), slug).toBe(true);
+    }
+    expect(CONTENT).not.toHaveProperty('kitchens-hagerstown-md');
+    expect(CONTENT).not.toHaveProperty('bathrooms-middleburg-va');
+    expect(CONTENT).not.toHaveProperty('basements-middleburg-va');
+    expect(CONTENT).not.toHaveProperty('basements-burke-va');
+    expect(CONTENT).toHaveProperty('kitchens-fort-hunt-va');
+    expect(CONTENT).toHaveProperty('additions-clifton-va');
+    expect(CONTENT).toHaveProperty('additions-fairfax-station-va');
+  });
+
+  it('does not repeat a sentence on the 3 new pages or with any other combo', () => {
+    const own = new Map<string, string>();
+    const dupes: string[] = [];
+    for (const [service, city] of PAGES) {
+      const entry = CONTENT[`${service}-${city}`]!;
+      const blocks = [
+        entry.h1,
+        entry.metaTitle ?? '',
+        entry.metaDescription,
+        ...entry.paragraphs,
+        ...(entry.faqs ?? []).flatMap((faq) => [faq.question, faq.answer]),
+      ];
+      for (const block of blocks) {
+        for (const sentence of splitCopySentences(block ?? '')) {
+          const previous = own.get(sentence);
+          if (previous) dupes.push(`${previous} == ${service}-${city}: ${sentence.slice(0, 80)}`);
+          else own.set(sentence, `${service}-${city}`);
+        }
+      }
+    }
+    for (const [key, entry] of Object.entries(CONTENT)) {
+      if (PAGES.some(([service, city]) => key === `${service}-${city}`)) continue;
+      if (!entry) continue;
+      const blocks = [
+        entry.h1 ?? '',
+        entry.metaTitle ?? '',
+        entry.metaDescription ?? '',
+        ...entry.paragraphs,
+        ...(entry.faqs ?? []).flatMap((faq) => [faq.question, faq.answer]),
+        ...(entry.sections ?? []).flatMap((section) => section.paragraphs),
+      ];
+      for (const block of blocks) {
+        for (const sentence of splitCopySentences(block ?? '')) {
+          const previous = own.get(sentence);
+          if (previous) dupes.push(`${previous} == ${key}: ${sentence.slice(0, 80)}`);
+        }
+      }
+    }
     expect(dupes).toEqual([]);
   });
 });
