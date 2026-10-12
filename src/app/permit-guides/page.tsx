@@ -5,7 +5,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import EstimateCTACard from '@/components/blog/EstimateCTACard';
 import { BUSINESS } from '@/lib/constants';
 import { buildBreadcrumbSchema, buildMetadata } from '@/lib/seo';
-import { PERMIT_GUIDES, permitGuidePath } from '@/lib/permit-guides';
+import { PERMIT_GUIDES, permitGuidePath, sourceById } from '@/lib/permit-guides';
 
 export const metadata = buildMetadata({
   path: '/permit-guides',
@@ -89,19 +89,24 @@ export default function PermitGuidesIndexPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {group.guides.map((g) => (
-                <Link
+                <div
                   key={g.slug}
-                  href={permitGuidePath(g.slug)}
                   className="group bg-white border border-charcoal-100 rounded-lg p-6 hover:border-brand-red hover:shadow-md transition-all"
                 >
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <h3 className="font-heading text-lg font-extrabold text-navy-800 group-hover:text-brand-red transition-colors">
-                      {g.county}, {g.state}
+                      <Link href={permitGuidePath(g.slug)} className="hover:underline">{g.county}, {g.state}</Link>
                     </h3>
                     <ArrowUpRight className="w-4 h-4 text-charcoal-300 group-hover:text-brand-red transition-colors shrink-0" />
                   </div>
-                  <p className="text-charcoal-600 text-sm leading-relaxed">{g.cardBlurb}</p>
-                </Link>
+                  <p className="text-charcoal-600 text-sm leading-relaxed">
+                    {g.cardBlurb}
+                    {(g.cardSourceIds ?? g.sourceIds.slice(0, 1)).map((id) => {
+                      const source = sourceById(id);
+                      return source ? <span key={id} className="text-xs text-charcoal-500"> Source: <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline">{source.label}</a>.</span> : null;
+                    })}
+                  </p>
+                </div>
               ))}
             </div>
           </Container>
