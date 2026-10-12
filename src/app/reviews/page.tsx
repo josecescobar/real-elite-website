@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { Star, ArrowRight } from 'lucide-react';
 import { BUSINESS, SOCIAL_PROOF, SERVICES } from '@/lib/constants';
 import Container from '@/components/shared/Container';
@@ -7,12 +8,9 @@ import SectionHeader from '@/components/shared/SectionHeader';
 import TrustBadges from '@/components/shared/TrustBadges';
 import AssurancesBand from '@/components/home/AssurancesBand';
 import ReviewCard from '@/components/reviews/ReviewCard';
+import { ReviewFilterChips, ReviewFilterFallback } from '@/components/reviews/ReviewFilters';
 import { hasVerifiedReviews } from '@/lib/social-proof';
-import {
-  getAllReviews,
-  getReviewsByService,
-  getReviewedServiceSlugs,
-} from '@/lib/reviews';
+import { getAllReviews, getReviewedServiceSlugs } from '@/lib/reviews';
 import PhoneLink from '@/components/analytics/PhoneLink';
 import { buildMetadata } from '@/lib/seo';
 
@@ -38,27 +36,24 @@ const SERVICE_LABEL = new Map<string, string>(SERVICES.map((s) => [s.slug, s.tit
 
 function renderStars(count: number) {
   return (
-    <div className="flex justify-center gap-1" aria-label={`${count} out of 5 stars`}>
+    <div className="flex justify-center gap-1" role="img" aria-label={`${count} out of 5 stars`}>
       {Array.from({ length: count }).map((_, i) => (
-        <Star key={i} className="w-5 h-5 text-gold-500 fill-gold-500" strokeWidth={0} />
+        <Star key={i} className="w-5 h-5 text-gold-500 fill-gold-500" strokeWidth={0} aria-hidden="true" />
       ))}
     </div>
   );
 }
 
-export default async function ReviewsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string }>;
-}) {
-  const { service } = await searchParams;
-
+export default function ReviewsPage() {
+  // Query filters run in the browser (ReviewFilterChips) so this page can be
+  // prerendered. Reading searchParams here made every /reviews response
+  // private, no-store, and the live TTFB was about 2s.
   const reviewedServices = getReviewedServiceSlugs();
-  const activeService =
-    service && reviewedServices.includes(service) ? service : null;
-
-  const allReviews = getAllReviews();
-  const reviews = activeService ? getReviewsByService(activeService) : allReviews;
+  const reviews = getAllReviews();
+  const filterServices = reviewedServices.map((slug) => ({
+    slug,
+    label: SERVICE_LABEL.get(slug) ?? slug,
+  }));
 
   const verified = hasVerifiedReviews();
   const displayRating = verified ? SOCIAL_PROOF.googleRating! : null;
@@ -121,26 +116,16 @@ export default async function ReviewsPage({
           />
 
           {showFilters && (
-            <div
-              className="mt-8 flex flex-wrap justify-center gap-2"
-              role="group"
-              aria-label="Filter reviews by service"
-            >
-              <FilterChip href="/reviews" label="All" active={!activeService} />
-              {reviewedServices.map((slug) => (
-                <FilterChip
-                  key={slug}
-                  href={`/reviews?service=${slug}`}
-                  label={SERVICE_LABEL.get(slug) ?? slug}
-                  active={activeService === slug}
-                />
-              ))}
-            </div>
+            <Suspense fallback={<ReviewFilterFallback services={filterServices} />}>
+              <ReviewFilterChips services={filterServices} />
+            </Suspense>
           )}
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
             {reviews.map((review) => (
-              <ReviewCard key={review.id} review={review} />
+              <div key={review.id} data-review-service={review.serviceSlug ?? ''}>
+                <ReviewCard review={review} />
+              </div>
             ))}
           </div>
         </Container>
@@ -204,26 +189,3 @@ export default async function ReviewsPage({
   );
 }
 
-function FilterChip({
-  href,
-  label,
-  active,
-}: {
-  href: string;
-  label: string;
-  active: boolean;
-}) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? 'true' : undefined}
-      className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-ring ${
-        active
-          ? 'bg-navy-800 text-white'
-          : 'bg-white text-navy-800 border border-charcoal-200 hover:border-navy-400'
-      }`}
-    >
-      {label}
-    </Link>
-  );
-}

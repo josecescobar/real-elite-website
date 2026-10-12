@@ -1,18 +1,14 @@
-import Link from 'next/link';
+import { Suspense } from 'react';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
 import AssurancesBand from '@/components/home/AssurancesBand';
 import GalleryGrid from '@/components/shared/GalleryGrid';
 import LuxuryGallery from '@/components/consultation/LuxuryGallery';
 import ProjectCard from '@/components/projects/ProjectCard';
+import { ProjectFilterChips, ProjectFilterFallback } from '@/components/projects/ProjectFilters';
 import { buildMetadata } from '@/lib/seo';
 import { BUSINESS, SERVICES } from '@/lib/constants';
-import {
-  getAllProjects,
-  getProjectsByService,
-  getProjectsByCity,
-  resolveCity,
-} from '@/lib/projects';
+import { getAllProjects, resolveCity } from '@/lib/projects';
 
 export const metadata = buildMetadata({
   path: '/projects',
@@ -24,26 +20,22 @@ export const metadata = buildMetadata({
 
 const SERVICE_LABEL = new Map<string, string>(SERVICES.map((s) => [s.slug, s.title]));
 
-export default async function ProjectsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string; city?: string }>;
-}) {
-  const { service, city } = await searchParams;
-  const all = getAllProjects();
+export default function ProjectsPage() {
+  // Query filters run in the browser so this index can be prerendered.
+  // Reading searchParams here forced a private, no-store response.
+  const projects = getAllProjects();
 
   // Facets that actually have at least one project — never an empty filter.
-  const serviceFacets = [...new Set(all.map((p) => p.service))];
-  const cityFacets = [...new Set(all.map((p) => p.citySlug))];
-
-  const activeService = service && serviceFacets.includes(service) ? service : null;
-  const activeCity = !activeService && city && cityFacets.includes(city) ? city : null;
-
-  const projects = activeService
-    ? getProjectsByService(activeService)
-    : activeCity
-      ? getProjectsByCity(activeCity)
-      : all;
+  const serviceFacets = [...new Set(projects.map((p) => p.service))];
+  const cityFacets = [...new Set(projects.map((p) => p.citySlug))];
+  const serviceOptions = serviceFacets.map((slug) => ({
+    slug,
+    label: SERVICE_LABEL.get(slug) ?? slug,
+  }));
+  const cityOptions = cityFacets.map((slug) => {
+    const city = resolveCity(slug);
+    return { slug, label: city ? `${city.city}, ${city.state}` : slug };
+  });
 
   const hasFilters = serviceFacets.length > 1 || cityFacets.length > 1;
 
@@ -64,38 +56,23 @@ export default async function ProjectsPage({
       <section className="bg-white py-16 md:py-24">
         <Container size="wide">
           {hasFilters && (
-            <div
-              className="chip-row mb-10"
-              role="group"
-              aria-label="Filter projects"
+            <Suspense
+              fallback={<ProjectFilterFallback services={serviceOptions} cities={cityOptions} />}
             >
-              <FacetChip href="/projects" label="All" active={!activeService && !activeCity} />
-              {serviceFacets.map((slug) => (
-                <FacetChip
-                  key={`s-${slug}`}
-                  href={`/projects?service=${slug}`}
-                  label={SERVICE_LABEL.get(slug) ?? slug}
-                  active={activeService === slug}
-                />
-              ))}
-              {cityFacets.map((slug) => {
-                const c = resolveCity(slug);
-                return (
-                  <FacetChip
-                    key={`c-${slug}`}
-                    href={`/projects?city=${slug}`}
-                    label={c ? `${c.city}, ${c.state}` : slug}
-                    active={activeCity === slug}
-                  />
-                );
-              })}
-            </div>
+              <ProjectFilterChips services={serviceOptions} cities={cityOptions} />
+            </Suspense>
           )}
 
           {projects.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {projects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
+                <div
+                  key={project.slug}
+                  data-project-services={[project.service, ...(project.secondaryServices ?? [])].join(' ')}
+                  data-project-city={project.citySlug}
+                >
+                  <ProjectCard project={project} />
+                </div>
               ))}
             </div>
           ) : (
@@ -129,18 +106,3 @@ export default async function ProjectsPage({
   );
 }
 
-function FacetChip({ href, label, active }: { href: string; label: string; active: boolean }) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? 'true' : undefined}
-      className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-ring ${
-        active
-          ? 'bg-navy-800 text-white'
-          : 'bg-white text-navy-800 border border-charcoal-200 hover:border-navy-400'
-      }`}
-    >
-      {label}
-    </Link>
-  );
-}

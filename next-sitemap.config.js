@@ -2,13 +2,17 @@
 
 /**
  * Pages Next renders on demand (`ƒ` in `next build`) because they read
- * `searchParams`. next-sitemap builds its URL set from build-manifest pages,
- * AMP pages, prerender-manifest routes, and static-export HTML. It never
- * reads the App Router dynamic route table, so these never land in the
- * sitemap unless added here. Listing them does not change rendering: the
- * query-string filters stay request-time.
+ * `searchParams` or a request API. next-sitemap builds its URL set from
+ * build-manifest pages, AMP pages, prerender-manifest routes, and
+ * static-export HTML. It never reads the App Router dynamic route table,
+ * so those pages never land in the sitemap unless added here.
+ *
+ * /projects and /reviews used to be in this list. Their filters now run in
+ * the browser, so Next prerenders them and next-sitemap picks them up from
+ * the prerender manifest. Do not add them back here or the sitemap test
+ * fails (a path cannot be both prerendered and re-added).
  */
-const dynamicIndexablePaths = ['/projects', '/reviews'];
+const dynamicIndexablePaths = [];
 
 module.exports = {
   siteUrl: 'https://www.realelitecontracting.com',
