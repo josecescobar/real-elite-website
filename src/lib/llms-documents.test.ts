@@ -12,11 +12,13 @@ describe('llms documents', () => {
   it('lists every permit-guide slug and every blog slug', () => {
     expect(PERMIT_GUIDES.length).toBeGreaterThan(0);
     expect(getAllPosts().length).toBeGreaterThan(0);
-    for (const guide of PERMIT_GUIDES) {
-      expect(llms, guide.slug).toContain(`/permit-guides/${guide.slug}`);
-    }
-    for (const post of getAllPosts()) {
-      expect(llms, post.slug).toContain(`/blog/${post.slug}`);
+    for (const doc of [llms, full]) {
+      for (const guide of PERMIT_GUIDES) {
+        expect(doc, guide.slug).toContain(`/permit-guides/${guide.slug}`);
+      }
+      for (const post of getAllPosts()) {
+        expect(doc, post.slug).toContain(`/blog/${post.slug}`);
+      }
     }
   });
 
@@ -38,7 +40,15 @@ describe('llms documents', () => {
   });
 
   it('builds llms-full.txt with the key sections', () => {
-    for (const heading of ['## Services', '## Areas', '## Process', '## Free site visits', '## Contact']) {
+    for (const heading of [
+      '## Services',
+      '## Areas',
+      '## Permit guides',
+      '## Blog guides',
+      '## Process',
+      '## Free site visits',
+      '## Contact',
+    ]) {
       expect(full).toContain(heading);
     }
     expect(full).toContain('/process');

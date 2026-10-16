@@ -176,6 +176,12 @@ ${countyLines()}
 ### Places
 ${areaLines()}
 
+## Permit guides
+${permitLines()}
+
+## Blog guides
+${blogLines()}
+
 ## Process
 How a design-build project runs: ${BUSINESS.url}/process
 
