@@ -9,8 +9,8 @@ import {
   ALL_SERVICE_AREAS,
   LUXURY_CITY_SLUGS,
   formatAreaPlace,
-  areaSchemaType,
 } from '@/lib/constants';
+import { generalContractorAreaServed } from '@/lib/area-served';
 import { SERVICE_DATA } from '@/lib/services-data';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
@@ -255,16 +255,9 @@ export default async function ServiceCityPage({
       url: `${BUSINESS.url}/`,
       telephone: '+1-681-534-5515',
     },
-    // `City` was hardcoded, which is wrong twice over: "Northern Virginia" is
-    // not a city, and neither are the CDPs already in this list (Reston,
-    // McLean, Great Falls, Burke, Fairfax Station). areaSchemaType emits the
-    // generic `Place` for a locality and `AdministrativeArea` for a county or
-    // region — the same correction #146 made to the area-page schema.
-    areaServed: {
-      '@type': areaSchemaType(cityData),
-      name: cityData.city,
-      containedInPlace: { '@type': 'State', name: cityData.state },
-    },
+    // This page's place first, then the rest of the published footprint.
+    // Town rows stay Place; city rows are City; counties are AdministrativeArea.
+    areaServed: generalContractorAreaServed(cityData),
     url: `${BUSINESS.url}/services/${service}/${city}`,
   };
 

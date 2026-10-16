@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { BUSINESS } from '@/lib/constants';
+import JsonLd from '@/components/seo/JsonLd';
 import Hero from '@/components/home/Hero';
 import CredentialsStrip from '@/components/home/CredentialsStrip';
 import SignatureServices from '@/components/home/SignatureServices';
@@ -28,6 +29,18 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      <JsonLd
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          '@id': `${BUSINESS.url}/#website`,
+          name: BUSINESS.name,
+          url: BUSINESS.url,
+          description:
+            'Family-run design-build remodeler in Loudoun County and the Eastern Panhandle. Kitchens, primary suites, lower levels, additions and outdoor living.',
+          publisher: { '@id': `${BUSINESS.url}/#business` },
+        }}
+      />
       <Hero />
       <CredentialsStrip />
       <SignatureServices />

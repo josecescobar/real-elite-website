@@ -12,9 +12,9 @@ import DeferredAnalytics from '@/components/analytics/DeferredAnalytics';
 import JsonLd from '@/components/seo/JsonLd';
 import {
   BUSINESS,
-  GENERAL_CONTRACTOR_AREA_SERVED,
   VERIFIED_PROFILE_URLS,
 } from '@/lib/constants';
+import { generalContractorAreaServed } from '@/lib/area-served';
 import { env } from '@/lib/env';
 import { aggregateRatingSchema, reviewJsonLdNodes } from '@/lib/social-proof';
 import { REVIEWS } from '@/lib/reviews';
@@ -151,7 +151,7 @@ export default function RootLayout({
               postalCode: BUSINESS.address.zip,
               addressCountry: 'US',
             },
-            areaServed: GENERAL_CONTRACTOR_AREA_SERVED,
+            areaServed: generalContractorAreaServed(),
             priceRange: '$$$',
             knowsAbout: [
               'Design-Build Remodeling',

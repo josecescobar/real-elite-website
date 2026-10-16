@@ -15,7 +15,7 @@
     "dev": "next dev",
     "optimize": "node scripts/optimize-images.mjs",
     "generate:projects": "node scripts/generate-projects-registry.mjs",
-    "prebuild": "node scripts/generate-projects-registry.mjs && node scripts/optimize-images.mjs",
+    "prebuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --import ./scripts/register-alias.mjs scripts/generate-llms.mts && node scripts/generate-projects-registry.mjs && node scripts/optimize-images.mjs",
     "build": "next build",
     "postbuild": "next-sitemap",
     "start": "next start",

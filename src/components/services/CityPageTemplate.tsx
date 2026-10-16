@@ -31,6 +31,7 @@ import {
 } from '@/lib/constants';
 import { SERVICE_DATA } from '@/lib/services-data';
 import { getRecentPosts, getPostBySlug } from '@/lib/blog';
+import { generalContractorAreaServed } from '@/lib/area-served';
 import { buildBreadcrumbSchema } from '@/lib/seo';
 import { getProjectsByCity } from '@/lib/projects';
 import RelatedProjectsRail from '@/components/projects/RelatedProjectsRail';
@@ -220,8 +221,8 @@ export default function CityPageTemplate({ city, data }: Props) {
   const cityProjects = getProjectsByCity(city.slug, 3);
 
   // Per the plan, no per-market LocalBusiness — the global
-  // GeneralContractor in layout.tsx carries areaServed for every city
-  // we serve. The city page uses Place + Service schemas instead.
+  // GeneralContractor in layout.tsx carries the full footprint. This page's
+  // Service lists the same places with this city or county first.
   const placeSchema = {
     '@context': 'https://schema.org',
     '@type': areaSchemaType(city),
@@ -229,10 +230,24 @@ export default function CityPageTemplate({ city, data }: Props) {
     containedInPlace: { '@type': 'AdministrativeArea', name: city.state },
   };
 
+  const areaServiceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: data.seoH1 ?? `Contractor in ${formatAreaPlace(city)}`,
+    serviceType: 'General Contractor',
+    description:
+      data.seoDescription ??
+      `Bathroom remodels, kitchens, decks, roofing and additions in ${formatAreaPlace(city)} — family-run, built with military precision. Free written estimate.`,
+    provider: { '@id': `${BUSINESS.url}/#business` },
+    areaServed: generalContractorAreaServed(city),
+    url,
+  };
+
   return (
     <>
       <JsonLd schema={breadcrumbSchema} />
       <JsonLd schema={placeSchema} />
+      <JsonLd schema={areaServiceSchema} />
       <FAQSchema items={localFaqs} />
 
       {/* Hero */}

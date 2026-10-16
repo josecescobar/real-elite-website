@@ -3059,8 +3059,13 @@ export const formatAreaLabel = (a: { city: string; state: string }): string =>
  *    default `areaServed` on per-service Service schema when a service has no
  *    narrower `areaScope`.
  * Forcing them into one derived list would change the served-area set each
- * schema reports, so they stay separate by design. Edit these arrays to change
- * what the site claims to serve.
+ * schema reports, so they stay separate by design.
+ *
+ * GENERAL_CONTRACTOR_AREA_SERVED is the original 19-place pin. The JSON-LD
+ * objects are built in src/lib/area-served.ts from this list plus every
+ * published area and the counties those pages name. Do not remove a label.
+ * SERVICE_PAGE_AREA_SERVED stays the curated highlight on generic service
+ * pages. Edit that array to change what those pages claim.
  */
 export const GENERAL_CONTRACTOR_AREA_SERVED: string[] = [
   'Martinsburg, WV',

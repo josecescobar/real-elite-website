@@ -6,9 +6,9 @@ import {
   BUSINESS,
   CITY_DATA,
   SERVICES,
-  areaSchemaType,
   formatAreaPlace,
 } from '@/lib/constants';
+import { generalContractorAreaServed } from '@/lib/area-served';
 import { CONTENT } from '@/lib/service-city-content';
 import { SERVICE_DATA } from '@/lib/services-data';
 import { buildBreadcrumbSchema, buildMetadata } from '@/lib/seo';
@@ -101,11 +101,7 @@ export default async function TownServiceRoute({
     serviceType: serviceData.serviceType,
     description: page.description,
     provider: { '@id': `${BUSINESS.url}/#business` },
-    areaServed: {
-      '@type': areaSchemaType(area),
-      name: area.city,
-      containedInPlace: { '@type': 'State', name: area.state },
-    },
+    areaServed: generalContractorAreaServed(area),
     url,
   };
 
