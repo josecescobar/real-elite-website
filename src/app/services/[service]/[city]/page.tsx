@@ -46,6 +46,7 @@ import {
   proofReviewsFor,
   reviewsMatchCity,
 } from '@/lib/proof-package';
+import { SERVICE_PAGE_LOCAL_FACTS } from '@/lib/sourced-local-facts';
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -385,6 +386,11 @@ export default async function ServiceCityPage({
                       {paragraph}
                     </p>
                   ))}
+                  {SERVICE_PAGE_LOCAL_FACTS[`${service}-${city}`] ? (
+                    <p className="text-charcoal-700 text-base md:text-lg leading-relaxed">
+                      {SERVICE_PAGE_LOCAL_FACTS[`${service}-${city}`]}
+                    </p>
+                  ) : null}
                 </div>
                 <PermitGuideLink areaSlug={cityData.slug} />
                 {content.notes && content.notes.length > 0 && (
