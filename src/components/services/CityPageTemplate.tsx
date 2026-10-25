@@ -38,6 +38,7 @@ import ReviewsSection from '@/components/reviews/ReviewsSection';
 import PhoneLink from '@/components/analytics/PhoneLink';
 import TrackedLink from '@/components/analytics/TrackedLink';
 import { serviceHrefForArea } from '@/lib/service-city-content';
+import { AREA_PAGE_LOCAL_FACTS } from '@/lib/sourced-local-facts';
 import PermitGuideLink from '@/components/PermitGuideLink';
 import { TownServiceLinksForTown } from '@/components/services/TownServiceCrossLinks';
 import { LOUDOUN_PERMIT_GUIDE, isLoudounArea, loudounTownGuides } from '@/lib/loudoun-guides';
@@ -360,6 +361,11 @@ export default function CityPageTemplate({ city, data }: Props) {
                       {paragraph}
                     </p>
                   ))}
+                  {AREA_PAGE_LOCAL_FACTS[city.slug] ? (
+                    <p className="text-charcoal-700 text-base md:text-lg leading-relaxed">
+                      {AREA_PAGE_LOCAL_FACTS[city.slug]}
+                    </p>
+                  ) : null}
                 </div>
                 {city.slug === 'loudoun-county-va' && (
                   <aside className="mt-6 rounded-lg border border-steel-200 bg-steel-50 p-5">
