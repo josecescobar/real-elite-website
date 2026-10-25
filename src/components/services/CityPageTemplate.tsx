@@ -4,8 +4,6 @@ import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
 
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
-import PrecisionProcess from '@/components/home/PrecisionProcess';
-import AssurancesBand from '@/components/home/AssurancesBand';
 import StickyEstimateRail from '@/components/services/StickyEstimateRail';
 import LuxuryConsultationRail from '@/components/services/LuxuryConsultationRail';
 import OutdoorLivingInspiration from '@/components/services/OutdoorLivingInspiration';
@@ -17,7 +15,6 @@ import {
   SERVICES,
   BUSINESS,
   LUXURY_CITY_SLUGS,
-  areaRegionLabel,
   areaHeroLane,
   areaQuotesSameWeek,
   formatAreaPlace,
@@ -43,7 +40,18 @@ import { TownServiceLinksForTown } from '@/components/services/TownServiceCrossL
 import { LOUDOUN_PERMIT_GUIDE, isLoudounArea, loudounTownGuides } from '@/lib/loudoun-guides';
 import { isVerifiedWorkImage } from '@/lib/stock-images';
 import ProofGallery from '@/components/services/ProofGallery';
-import { proofPhotosForArea, proofReviewsFor, reviewsMatchCity } from '@/lib/proof-package';
+import { proofPhotosForTown, proofReviewsFor, reviewsMatchCity } from '@/lib/proof-package';
+import {
+  areaAssuranceLine,
+  areaHeroSub,
+  areaLocalParagraphs,
+  areaOwnerAnswer,
+  areaProcessLine,
+  areaQuoteAnswer,
+  areaSameWeekLine,
+  areaServeAnswer,
+  areaServicesAnswer,
+} from '@/lib/area-page-copy';
 import { remodelReviewsForTown } from '@/lib/luxury-town-round16';
 import { FairfaxBasementDetailsNote, TownDeckHoaBlock } from '@/components/services/LuxuryTownRound16';
 import { CONTRACTOR_LICENSES, paHicRegistrationLine } from '@/lib/claims';
@@ -105,12 +113,18 @@ export default function CityPageTemplate({ city, data }: Props) {
     .map((slug) => ALL_SERVICE_AREAS.find((area) => area.slug === slug))
     .filter((area): area is ServiceArea => Boolean(area));
   const [heroHead, heroTail] = heroLines(city);
+  const parentArea = city.parent
+    ? (ALL_SERVICE_AREAS.find((area) => area.slug === city.parent) ?? null)
+    : null;
+  const localParagraphs = areaLocalParagraphs(city, data);
 
   // Shared trust copy uses credentials supplied in REA-55.
+  // Maryland towns name their catalog county. Woodbine's record says the
+  // parcel can be Howard or Carroll, so it does not fall through to Frederick.
   const trustPoints = [
     'Family-run remodeling and exterior contracting.',
     city.state === 'MD'
-      ? mdServingLine(city.city)
+      ? mdServingLine(city.city, parentArea?.state === 'MD' ? parentArea.city : undefined)
       : city.state === 'PA'
         ? paHicRegistrationLine()
         : `${CONTRACTOR_LICENSES.summary}.`,
@@ -120,9 +134,7 @@ export default function CityPageTemplate({ city, data }: Props) {
   // and the other home-market rows. The lane comes from the catalog county
   // (see areaHeroLane), not from a slug list in this template.
   const consultationHero = areaHeroLane(city) === 'consultation';
-  const heroSub = consultationHero
-    ? `Design-build remodeling for ${city.city} homes. Kitchens, primary suites, lower levels, additions and outdoor living, with one project lead from the first call to the final walkthrough.`
-    : `Premium remodeling and exterior craftsmanship for ${city.city} homeowners. Family-run, with project scope discussed at the estimate.`;
+  const heroSub = areaHeroSub(city, consultationHero);
 
   // Order services by marketEmphasis, then append remaining for completeness
   const emphasized = data.marketEmphasis
@@ -152,8 +164,13 @@ export default function CityPageTemplate({ city, data }: Props) {
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
     .slice(0, 3);
 
-  const areaPhotos = proofPhotosForArea(city.slug, city.state, 6);
-  const areaReviews = remodelReviewsForTown(city.slug, proofReviewsFor({ citySlug: city.slug }));
+  // City-tagged photos only. A state-wide fallback put the same captions on
+  // every town in that state and was most of the duplicate shingles.
+  const areaPhotos = proofPhotosForTown(city.slug, 6);
+  const cityMatchedReviews = proofReviewsFor({ citySlug: city.slug }).filter(
+    (review) => review.citySlug === city.slug,
+  );
+  const areaReviews = remodelReviewsForTown(city.slug, cityMatchedReviews);
 
   // Localized FAQ — answers the common pre-quote questions in a way
   // that AI Overviews / SGE can quote directly. Adds FAQPage structured
@@ -167,44 +184,24 @@ export default function CityPageTemplate({ city, data }: Props) {
   // beyond its pin. CLAUDE.md requires owner confirmation for claims about how
   // the business operates, and this one is unconfirmed for the premium markets,
   // so premium pages now answer the question without the radius promise.
-  const quotePromise = areaQuotesSameWeek(city)
-    ? ` ${city.city} sits inside our primary service radius, so on-site visits are typically scheduled within the same week.`
-    : '';
-
-  // Maryland county hubs must not list WV/VA/PA and omit Maryland. That
-  // state list reads as a Maryland license caveat. The Virginia Class A
-  // number stays in the county copy; this generated FAQ drops the list.
-  const stateLicenseClause =
-    city.slug === 'montgomery-county-md' || city.slug === 'howard-county-md'
-      ? ''
-      : ' and are licensed and insured in West Virginia, Virginia and Pennsylvania';
+  const sameWeek = areaQuotesSameWeek(city) ? areaSameWeekLine(city.city) : '';
   const localFaqs: { question: string; answer: string }[] = [
     ...(data.faqs ?? []),
     {
       question: `Does Real Elite Contracting serve ${formatAreaPlace(city)}?`,
-      // A region or county has no "surrounding region" — phrasing it that way
-      // produced "Northern Virginia and the surrounding Northern Virginia" and
-      // "Loudoun County and the surrounding Loudoun County area". They name
-      // the areas inside them instead.
-      answer:
-        children.length > 0
-          ? `Yes. Real Elite Contracting works across ${city.city}, including ${children
-              .slice(0, 5)
-              .map((a) => a.city)
-              .join(', ')}. We are headquartered in Martinsburg, WV${stateLicenseClause}.`
-          : `Yes. Real Elite Contracting works across ${city.city} and the surrounding ${areaRegionLabel(city)}. We are headquartered in Martinsburg, WV${stateLicenseClause}.${city.state === 'PA' ? ` ${paHicRegistrationLine()}` : ''}`,
+      answer: areaServeAnswer(city),
     },
     {
       question: `What services does Real Elite offer in ${city.city}?`,
-      answer: `In ${city.city} we focus on ${data.marketEmphasis.slice(0, 5).map((s) => SERVICES.find((sv) => sv.slug === s)?.title ?? s).join(', ')}, plus general remodeling, additions, and exterior repairs. Our work is family-run and built with military precision.`,
+      answer: areaServicesAnswer(city, data),
     },
     {
       question: `How fast can I get a quote in ${city.city}?`,
-      answer: `For roofing, our AI Instant Roof Quote returns a ballpark price from your address in about 60 seconds — no ladder, no appointment. For other services, a project lead follows up after reviewing your request with a free written estimate.${quotePromise}`,
+      answer: [areaQuoteAnswer(city.city), sameWeek].filter(Boolean).join(' '),
     },
     {
       question: `Who runs Real Elite Contracting?`,
-      answer: `Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. The motto — "Military Precision. Civilian Excellence." — is how we talk about the standard of the work.`,
+      answer: areaOwnerAnswer(city.city),
     },
   ];
 
@@ -345,6 +342,34 @@ export default function CityPageTemplate({ city, data }: Props) {
         <Container size="wide">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-7 xl:col-span-8 space-y-16">
+              {/* Local facts first. The shared description stays below. */}
+              <div>
+                <SectionHeader
+                  eyebrow={`${city.city} specifics`}
+                  title={`What is different about ${city.city}.`}
+                />
+                <div className="mt-6 space-y-4">
+                  {parentArea && (
+                    <p className="text-charcoal-700 text-base md:text-lg leading-relaxed">
+                      <Link
+                        href={`/service-areas/${parentArea.slug}`}
+                        className="font-semibold text-navy-800 hover:text-brand-red"
+                      >
+                        {formatAreaPlace(parentArea)} service area
+                      </Link>
+                    </p>
+                  )}
+                  {localParagraphs.map((paragraph) => (
+                    <p
+                      key={paragraph}
+                      className="text-charcoal-700 text-base md:text-lg leading-relaxed"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </div>
+
               {/* About */}
               <div>
                 <SectionHeader
@@ -566,7 +591,7 @@ export default function CityPageTemplate({ city, data }: Props) {
                 everyone else gets the standard multi-step estimate form. */}
             <div className="lg:col-span-5 xl:col-span-4">
               {LUXURY_CITY_SLUGS.has(city.slug) ? (
-                <LuxuryConsultationRail />
+                <LuxuryConsultationRail place={city.city} />
               ) : (
                 <StickyEstimateRail />
               )}
@@ -575,8 +600,21 @@ export default function CityPageTemplate({ city, data }: Props) {
         </Container>
       </section>
 
-      {/* Process module */}
-      <PrecisionProcess />
+      <section className="bg-navy-900 text-white py-16 md:py-20">
+        <Container size="wide">
+          <h2 className="font-heading text-2xl md:text-3xl font-extrabold">
+            How a {city.city} project runs
+          </h2>
+          <p className="mt-4 text-charcoal-200 text-base md:text-lg leading-relaxed max-w-3xl">
+            {areaProcessLine(city.city)}
+          </p>
+          <p className="mt-4">
+            <Link href="/process" className="font-semibold text-white hover:text-brand-red">
+              Read the process page
+            </Link>
+          </p>
+        </Container>
+      </section>
 
       {/* Reviews in this city — renders only when a matching review exists */}
       <ReviewsSection
@@ -595,7 +633,7 @@ export default function CityPageTemplate({ city, data }: Props) {
           <SectionHeader
             eyebrow="Read first"
             title={`Guides for ${city.city} homeowners.`}
-            subtitle="Pricing, permits, material choices — practical reading before you sign anything."
+            subtitle={`Pricing and permit notes for ${city.city}.`}
           />
           <div className="mt-10">
             <RelatedGuides posts={guidePosts} heading="" />
@@ -635,8 +673,16 @@ export default function CityPageTemplate({ city, data }: Props) {
         </Container>
       </section>
 
-      {/* Assurances */}
-      <AssurancesBand />
+      <section className="bg-white py-16 md:py-20 border-t border-charcoal-100">
+        <Container size="wide">
+          <h2 className="font-heading text-2xl md:text-3xl font-extrabold text-navy-800">
+            Before work in {city.city}
+          </h2>
+          <p className="mt-4 text-charcoal-700 text-base md:text-lg leading-relaxed max-w-3xl">
+            {areaAssuranceLine(city.city)}
+          </p>
+        </Container>
+      </section>
     </>
   );
 }

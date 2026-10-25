@@ -37,4 +37,24 @@ describe('shared trust bullets', () => {
       expect(copy).not.toMatch(/licensed.*(?:MD|Maryland)/i);
     }
   });
+
+  it('places Montgomery and Howard towns in their own county', () => {
+    const bethesda = ALL_SERVICE_AREAS.find((area) => area.slug === 'bethesda-md');
+    const clarksville = ALL_SERVICE_AREAS.find((area) => area.slug === 'clarksville-md');
+    const woodbine = ALL_SERVICE_AREAS.find((area) => area.slug === 'woodbine-md');
+    expect(bethesda && selectTrustBullets(bethesda, 'kitchens', 'Kitchens').join(' ')).toContain(
+      'Serving Bethesda in Montgomery County, Maryland.',
+    );
+    expect(clarksville && selectTrustBullets(clarksville, 'kitchens', 'Kitchens').join(' ')).toContain(
+      'Serving Clarksville in Howard County, Maryland.',
+    );
+    expect(woodbine && selectTrustBullets(woodbine, 'kitchens', 'Kitchens').join(' ')).toContain(
+      'The parcel decides Howard County or Carroll County.',
+    );
+    for (const area of [bethesda, clarksville, woodbine]) {
+      expect(area && selectTrustBullets(area, 'kitchens', 'Kitchens').join(' ')).not.toMatch(
+        /Frederick County/,
+      );
+    }
+  });
 });

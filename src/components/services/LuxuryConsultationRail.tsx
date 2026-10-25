@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, Calendar, Clock, ShieldCheck } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
+import { areaConsultationLine } from '@/lib/area-page-copy';
 import type { ConsultationProjectType } from '@/lib/cta-intent';
 import PhoneLink from '@/components/analytics/PhoneLink';
 
@@ -23,9 +24,14 @@ type Props = {
    * McLean visitor lands with "Primary Bath / Suite" already filled).
    */
   initialProjectType?: ConsultationProjectType;
+  /**
+   * When set, the long shared rail copy is replaced with one local sentence
+   * so area pages do not repeat the same paragraph.
+   */
+  place?: string;
 };
 
-export default function LuxuryConsultationRail({ initialProjectType }: Props) {
+export default function LuxuryConsultationRail({ initialProjectType, place }: Props) {
   const consultationHref = initialProjectType
     ? `/design-consultation?type=${initialProjectType}`
     : '/design-consultation';
@@ -40,33 +46,36 @@ export default function LuxuryConsultationRail({ initialProjectType }: Props) {
           Schedule a Phone Consultation
         </h3>
         <p className="text-charcoal-200 text-sm leading-relaxed mb-7">
-          A 20–30 minute call about the project, the vision, and the fit. Pick a window, we
-          call you inside it — no pressure, no obligation.
+          {place
+            ? areaConsultationLine(place)
+            : 'A 20–30 minute call about the project, the vision, and the fit. Pick a window, we call you inside it — no pressure, no obligation.'}
         </p>
 
-        <ul className="space-y-3 mb-7">
-          <li className="flex items-start gap-3 text-sm">
-            <Clock className="w-4 h-4 text-brand-red flex-shrink-0 mt-0.5" />
-            <span className="text-charcoal-200">
-              <span className="text-white font-semibold">4-hour response</span> to qualified
-              inquiries
-            </span>
-          </li>
-          <li className="flex items-start gap-3 text-sm">
-            <Calendar className="w-4 h-4 text-brand-red flex-shrink-0 mt-0.5" />
-            <span className="text-charcoal-200">
-              <span className="text-white font-semibold">No in-home visit</span> until the brief
-              and budget are right
-            </span>
-          </li>
-          <li className="flex items-start gap-3 text-sm">
-            <ShieldCheck className="w-4 h-4 text-brand-red flex-shrink-0 mt-0.5" />
-            <span className="text-charcoal-200">
-              <span className="text-white font-semibold">Discreet, professional</span> — designer
-              and architect collaboration welcomed
-            </span>
-          </li>
-        </ul>
+        {place ? null : (
+          <ul className="space-y-3 mb-7">
+            <li className="flex items-start gap-3 text-sm">
+              <Clock className="w-4 h-4 text-brand-red flex-shrink-0 mt-0.5" />
+              <span className="text-charcoal-200">
+                <span className="text-white font-semibold">4-hour response</span> to qualified
+                inquiries
+              </span>
+            </li>
+            <li className="flex items-start gap-3 text-sm">
+              <Calendar className="w-4 h-4 text-brand-red flex-shrink-0 mt-0.5" />
+              <span className="text-charcoal-200">
+                <span className="text-white font-semibold">No in-home visit</span> until the brief
+                and budget are right
+              </span>
+            </li>
+            <li className="flex items-start gap-3 text-sm">
+              <ShieldCheck className="w-4 h-4 text-brand-red flex-shrink-0 mt-0.5" />
+              <span className="text-charcoal-200">
+                <span className="text-white font-semibold">Discreet, professional</span> — designer
+                and architect collaboration welcomed
+              </span>
+            </li>
+          </ul>
+        )}
 
         <Link
           href={consultationHref}

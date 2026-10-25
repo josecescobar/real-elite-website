@@ -7,10 +7,12 @@ import {
   BUSINESS,
   SERVICES,
   ALL_SERVICE_AREAS,
+  CITY_DATA,
   LUXURY_CITY_SLUGS,
   formatAreaPlace,
   areaSchemaType,
 } from '@/lib/constants';
+import { areaLocalParagraphs, comboHeroLead } from '@/lib/area-page-copy';
 import { SERVICE_DATA } from '@/lib/services-data';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
@@ -199,6 +201,9 @@ export default async function ServiceCityPage({
         : 'Three short steps, about 60 seconds — a real project lead reaches out after reviewing your request to schedule your free on-site walkthrough.';
 
   const place = formatAreaPlace(cityData);
+  const cityEntry = CITY_DATA[city];
+  const localLead = cityEntry ? areaLocalParagraphs(cityData, cityEntry) : [];
+  const serviceLead = comboHeroLead(cityData, serviceData.title);
 
   // Which trust bullets this page may publish. The rule lives in
   // src/lib/trust-bullets.ts, not here: three of these four bullets publish
@@ -345,7 +350,7 @@ export default async function ServiceCityPage({
             )}
           </h1>
           <p className="text-charcoal-200 text-lg md:text-xl mt-6 leading-relaxed max-w-2xl">
-            {richServiceData?.hero?.sub ?? serviceData.description}
+            {serviceLead}
           </p>
 
           <div className="flex flex-wrap gap-4 mt-10">
@@ -377,6 +382,14 @@ export default async function ServiceCityPage({
                   title={`Why ${cityData.city} homeowners hire us.`}
                 />
                 <div className="mt-7 space-y-5">
+                  {localLead.map((paragraph) => (
+                    <p
+                      key={paragraph}
+                      className="text-charcoal-700 text-base md:text-lg leading-relaxed"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
                   {content.paragraphs.map((paragraph, index) => (
                     <p
                       key={index}
@@ -591,6 +604,7 @@ export default async function ServiceCityPage({
             <div className="lg:col-span-5 xl:col-span-4">
               {LUXURY_CITY_SLUGS.has(city) ? (
                 <LuxuryConsultationRail
+                  place={cityData.city}
                   initialProjectType={
                     CONSULTATION_TYPE_FOR_SERVICE[serviceData.slug as FeaturedServiceSlug]
                   }
