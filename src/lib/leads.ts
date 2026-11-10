@@ -24,7 +24,7 @@ import { env } from '@/lib/env';
 import type { StoredSmsConsent } from '@/lib/sms-consent';
 import { redactForLog } from './redact';
 
-export type LeadType = 'estimate' | 'roof_quote' | 'luxury_consultation';
+export type LeadType = 'estimate' | 'roof_quote' | 'deck_quote' | 'luxury_consultation';
 
 /** First-touch attribution attached to a lead (all optional). */
 export type LeadAttribution = {
@@ -87,6 +87,7 @@ function echoedLead(
  */
 export function inferLeadType(service: string): LeadType {
   if (service.startsWith('[Luxury Consultation]')) return 'luxury_consultation';
+  if (/deck/i.test(service) && /instant\s+quote/i.test(service)) return 'deck_quote';
   if (/instant\s+quote/i.test(service)) return 'roof_quote';
   return 'estimate';
 }

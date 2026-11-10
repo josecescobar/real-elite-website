@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import TrackedLink from '@/components/analytics/TrackedLink';
 import { primaryCtaForService } from '@/lib/cta-intent';
 
-/** Stock inspiration, kept separate from the completed-project gallery. */
+/** Stock photography, kept separate from the completed-project gallery. */
 export default function OutdoorLivingInspiration() {
   const consultation = primaryCtaForService('decks', {
     luxuryMarket: true,
@@ -22,7 +22,7 @@ export default function OutdoorLivingInspiration() {
         id="outdoor-living-inspiration"
         className="font-heading text-3xl md:text-4xl font-extrabold text-navy-800"
       >
-        Outdoor Living Inspiration
+        Outdoor living ideas
       </h2>
       <p className="mt-4 max-w-xl text-base leading-relaxed text-charcoal-700">
         A screened porch for slow mornings. A covered space for dinner outside.
@@ -75,7 +75,7 @@ export default function OutdoorLivingInspiration() {
 
       <div className="mt-6 border-t border-steel-200 pt-6">
         <p className="mb-5 text-sm leading-relaxed text-charcoal-600">
-          Inspiration photography. Explore Real Elite&apos;s completed work in the gallery below.
+          Example photography. Explore Real Elite&apos;s completed work in the gallery below.
         </p>
         <TrackedLink
           href={consultation.href}

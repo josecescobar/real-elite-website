@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { buildMetadata, fitTitle } from '@/lib/seo';
 import { Satellite, SlidersHorizontal, FileCheck, Phone } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
@@ -16,12 +17,12 @@ export const metadata: Metadata = {
       'instant roof quote',
       'roof estimate by address',
       'roof replacement cost calculator',
-      'free roof estimate WV MD VA',
+      'free roof estimate WV VA MD PA',
     ],
   }),
   title: fitTitle(`Instant Roof Quote — Ballpark Price From Your Address | ${BUSINESS.name}`),
   description:
-    'Get a ballpark roof replacement price in about a minute — enter your address, pick a shingle, see an estimated range. Family-run WV-MD-VA roofer.',
+    'Get a ballpark roof replacement range in about a minute — enter your address, pick a shingle, see an estimated range. Family-run across West Virginia, Virginia, Maryland, and Pennsylvania.',
 };
 
 const STEPS = [
@@ -128,6 +129,16 @@ export default function InstantRoofQuotePage() {
             <Phone className="w-4 h-4" />
             Call {BUSINESS.phone}
           </PhoneLink>
+          <p className="text-charcoal-400 text-sm mt-8">
+            Need a deck range instead?{' '}
+            <Link href="/instant-deck-quote" className="text-white underline hover:text-brand-red transition-colors">
+              Get an instant deck quote
+            </Link>
+            {' · '}
+            <Link href="/instant-quote" className="text-white underline hover:text-brand-red transition-colors">
+              All instant quotes
+            </Link>
+          </p>
         </Container>
       </section>
     </>

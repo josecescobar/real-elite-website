@@ -107,7 +107,7 @@ export default function ProjectsIndex({
           <SectionHeader
             eyebrow="Recent Work"
             title="The photo wall"
-            subtitle="Job-site photography from across the WV–MD–VA region — filter by category, click any image to view full-size."
+            subtitle="Job-site photography from across West Virginia, Virginia, Maryland, and Pennsylvania — filter by category, click any image to view full-size."
           />
         </Container>
       </section>

@@ -36,7 +36,7 @@ export function trackEvent(name: string, params: GtagParams = {}) {
 }
 
 /** Which intake produced the lead. */
-export type LeadType = 'estimate' | 'roof_quote' | 'luxury_consultation';
+export type LeadType = 'estimate' | 'roof_quote' | 'deck_quote' | 'luxury_consultation';
 
 /**
  * Which stepped intake a funnel event belongs to. Derived from LeadType so the
@@ -74,7 +74,7 @@ export function trackEstimateStep(
 
 /**
  * The ONE canonical "a lead happened" event, fired on every successful form
- * submission across all three intakes (standard estimate, instant roof quote,
+ * submission across the intakes (standard estimate, instant roof quote, instant deck quote,
  * luxury consultation). It is emitted *alongside* the existing form-specific
  * events (`form_submit`, `roof_quote_submit`, `estimate_step_submit`) — those
  * stay for funnel analysis; this one is the single event to mark as a GA4 key
