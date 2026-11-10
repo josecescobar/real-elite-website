@@ -321,6 +321,16 @@ describe('static page smoke tests', () => {
     expect(() => render(<RoofQuotePage />)).not.toThrow();
   });
 
+  it('Instant Quote hub renders', async () => {
+    const { default: InstantQuotePage } = await import('@/app/instant-quote/page');
+    expect(() => render(<InstantQuotePage />)).not.toThrow();
+  });
+
+  it('Instant Deck Quote page renders', async () => {
+    const { default: DeckQuotePage } = await import('@/app/instant-deck-quote/page');
+    expect(() => render(<DeckQuotePage />)).not.toThrow();
+  });
+
   it('Design Consultation page renders', async () => {
     const { default: DesignPage } = await import('@/app/design-consultation/page');
     expect(() => render(<DesignPage />)).not.toThrow();

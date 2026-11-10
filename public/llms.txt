@@ -59,7 +59,9 @@ Service areas markdown: https://www.realelitecontracting.com/service-areas.md
 - Resources: https://www.realelitecontracting.com/resources
 - Estimate: https://www.realelitecontracting.com/estimate
 - Design consultation: https://www.realelitecontracting.com/design-consultation
+- Instant quote: https://www.realelitecontracting.com/instant-quote
 - Roof quote: https://www.realelitecontracting.com/instant-roof-quote
+- Deck quote: https://www.realelitecontracting.com/instant-deck-quote
 
 ## Markdown twins
 

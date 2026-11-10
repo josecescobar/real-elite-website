@@ -51,7 +51,7 @@ const FAQ_SECTIONS = [
       {
         question: 'How do I get a free estimate?',
         answer:
-          `Three ways: call ${BUSINESS.phone}, text the same number, or use the multi-step estimate form on the homepage. A real project lead reaches out after reviewing your request. If you call and miss us, leave a voicemail — include your contact details and project location.`,
+          `Call ${BUSINESS.phone}, text the same number, or use the estimate form. For a roof or a deck, the instant quote tools show a ballpark range in about a minute — that range is not a contract price. The site visit and the written estimate are free. A real project lead reaches out after reviewing your request. If you call and miss us, leave a voicemail — include your contact details and project location.`,
       },
     ],
   },
