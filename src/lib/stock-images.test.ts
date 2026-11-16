@@ -206,7 +206,8 @@ describe('stock photos stay, unlabeled, outside /projects (Jose, 2026-10-12)', (
     // The stock section sits below the photo wall, under its own label.
     expect(page.indexOf('<GalleryGrid />')).toBeGreaterThan(-1);
     expect(page.indexOf('<LuxuryGallery')).toBeGreaterThan(page.indexOf('<GalleryGrid />'));
-    expect(page).toContain('title="Design inspiration"');
-    expect(page).toContain('not Real Elite project photographs');
+    expect(page).toContain('title="Stock photo ideas"');
+    expect(page).toContain('Example photos, not our finished work');
+    expect(page).not.toMatch(/\binspiration\b/i);
   });
 });
