@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import BookEstimateVisitButton, {
@@ -14,7 +14,18 @@ import BookEstimateVisitButton, {
 
 const PILOT = 'https://booking.example.com/real-elite/free-estimate-visit';
 const EMBED_SRC = 'https://booking.example.com/embed/embed.js';
-const FALLBACK = 'The booking calendar did not open. Call or use the estimate form.';
+const FALLBACK =
+  'The booking calendar did not open. Call (681) 534-5515 or email info@realelitecontracting.com, or use the estimate form.';
+const PHONE_HREF = 'tel:+16815345515';
+const EMAIL_HREF = 'mailto:info@realelitecontracting.com';
+
+function expectFallbackContacts(alert: HTMLElement) {
+  expect(within(alert).getByRole('link', { name: /5515/ })).toHaveAttribute('href', PHONE_HREF);
+  expect(within(alert).getByRole('link', { name: 'info@realelitecontracting.com' })).toHaveAttribute(
+    'href',
+    EMAIL_HREF,
+  );
+}
 
 type NamespaceQueue = { q?: ArrayLike<unknown>[] };
 
@@ -56,7 +67,9 @@ describe('BookEstimateVisitButton embed load failure', () => {
 
     failed?.dispatchEvent(new Event('error'));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(FALLBACK);
+    const errorAlert = await screen.findByRole('alert');
+    expect(errorAlert).toHaveTextContent(FALLBACK);
+    expectFallbackContacts(errorAlert);
     expect(embedScript()).toBeNull();
     expect(calGlobal()?.loaded).toBe(false);
     expect(modalQueued()).toBe(false);
@@ -95,7 +108,9 @@ describe('BookEstimateVisitButton embed load failure', () => {
       await vi.advanceTimersByTimeAsync(BOOKING_EMBED_READY_TIMEOUT_MS);
     });
 
-    expect(screen.getByRole('alert')).toHaveTextContent(FALLBACK);
+    const timeoutAlert = screen.getByRole('alert');
+    expect(timeoutAlert).toHaveTextContent(FALLBACK);
+    expectFallbackContacts(timeoutAlert);
     expect(embedScript()).toBeNull();
     expect(calGlobal()?.loaded).toBe(false);
     expect(modalQueued()).toBe(false);

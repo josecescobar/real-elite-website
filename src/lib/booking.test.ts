@@ -29,6 +29,27 @@ describe('parseBookingUrl', () => {
     });
   });
 
+  it('rejects loopback hosts as booking URLs', () => {
+    const loopback = [
+      'http://localhost/real-elite/free-estimate-visit',
+      'https://LOCALHOST:3000/real-elite/free-estimate-visit',
+      'http://localhost./real-elite/free-estimate-visit',
+      'http://127.0.0.1/real-elite/free-estimate-visit',
+      'https://127.0.0.1:3000/real-elite/free-estimate-visit',
+      'http://127.0.0.0/real-elite/free-estimate-visit',
+      'http://127.255.255.255/real-elite/free-estimate-visit',
+      'http://[::1]/real-elite/free-estimate-visit',
+      'https://[::1]:3000/real-elite/free-estimate-visit',
+      'http://[0:0:0:0:0:0:0:1]/real-elite/free-estimate-visit',
+      'http://0.0.0.0/real-elite/free-estimate-visit',
+      'http://0.0.0.0:3000/real-elite/free-estimate-visit',
+      'http://[::ffff:127.0.0.1]/real-elite/free-estimate-visit',
+    ];
+    for (const raw of loopback) {
+      expect(parseBookingUrl(raw), raw).toBeNull();
+    }
+  });
+
   it('rejects values that are not an event link', () => {
     expect(parseBookingUrl('not a url')).toBeNull();
     expect(parseBookingUrl('/real-elite/free-estimate-visit')).toBeNull();

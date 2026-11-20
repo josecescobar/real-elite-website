@@ -2,7 +2,9 @@
 
 import { useState } from 'react';
 import { getCalApi } from '@real-elite/cal-embed';
+import PhoneLink from '@/components/analytics/PhoneLink';
 import { bookingUrlFromEnv, parseBookingUrl, type BookingTarget } from '@/lib/booking';
+import { BUSINESS } from '@/lib/constants';
 
 export const BOOKING_BUTTON_LABEL = 'Book a free estimate visit';
 export const BOOKING_NAMESPACE = 'free-estimate-visit';
@@ -118,7 +120,7 @@ export default function BookEstimateVisitButton({
   className = '',
 }: Props) {
   const target = parseBookingUrl(bookingUrlFromEnv());
-  const [error, setError] = useState<string | null>(null);
+  const [embedFailed, setEmbedFailed] = useState(false);
 
   if (!target) return null;
 
@@ -127,9 +129,9 @@ export default function BookEstimateVisitButton({
       type="button"
       aria-haspopup="dialog"
       onClick={() => {
-        setError(null);
+        setEmbedFailed(false);
         void openBookingModal(target).catch(() => {
-          setError('The booking calendar did not open. Call or use the estimate form.');
+          setEmbedFailed(true);
         });
       }}
       className={`inline-flex w-full sm:w-auto items-center justify-center px-7 py-3.5 rounded-md font-bold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${SURFACE_CLASS[surface]} ${className}`}
@@ -145,9 +147,14 @@ export default function BookEstimateVisitButton({
     <div className="w-full sm:w-auto">
       {caption ? <p className={`${captionClass} mb-2`}>{caption}</p> : null}
       {button}
-      {error ? (
+      {embedFailed ? (
         <p role="alert" className={`${captionClass} mt-2`}>
-          {error}
+          The booking calendar did not open. Call{' '}
+          <PhoneLink location="booking_embed_fallback" className="underline" /> or email{' '}
+          <a className="underline" href={`mailto:${BUSINESS.email}`}>
+            {BUSINESS.email}
+          </a>
+          {', or use the estimate form.'}
         </p>
       ) : null}
     </div>
