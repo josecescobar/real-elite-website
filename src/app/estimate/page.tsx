@@ -11,39 +11,19 @@ export const metadata = buildMetadata({
   path: '/estimate',
   title: `Get an Estimate | ${BUSINESS.name}`,
   description:
-    'Start with an instant roof quote, an instant deck quote, a free written estimate, or a design consultation. Serving West Virginia, Virginia, Maryland, and Pennsylvania. The site visit is free.',
+    'Three ways to start: a 60-second instant roof quote, a free written estimate, or a private design consultation. Licensed in WV, VA and PA.',
   keywords: ['free estimate', 'roofing quote', 'remodeling estimate', 'design consultation', 'Eastern Panhandle contractor'],
 });
 
 const PATHS = [
   {
-    href: '/instant-quote',
-    icon: Zap,
-    eyebrow: 'Fastest',
-    title: 'Instant Quote',
-    forWho: 'A roof or a deck',
-    body: 'See a ballpark range in about a minute. Pick the roof tool or the deck tool. The range is not a contract price, and the site visit stays free.',
-    cta: 'Start an instant quote',
-    featured: false,
-  },
-  {
     href: '/instant-roof-quote',
     icon: Zap,
-    eyebrow: 'Roofing',
+    eyebrow: 'Fastest',
     title: 'Instant Roof Quote',
     forWho: 'Replacing or repairing a roof',
-    body: 'Enter your address and get a ballpark range in about 60 seconds, measured from satellite imagery — no ladder, no appointment.',
+    body: 'Enter your address and get a ballpark price in about 60 seconds, measured from satellite imagery — no ladder, no appointment.',
     cta: 'Start my roof quote',
-    featured: false,
-  },
-  {
-    href: '/instant-deck-quote',
-    icon: Zap,
-    eyebrow: 'Decks',
-    title: 'Instant Deck Quote',
-    forWho: 'A new deck or outdoor living space',
-    body: 'Enter the size you have in mind, pick a material, and see a ballpark range in about a minute. The written estimate is confirmed on a free site visit.',
-    cta: 'Start my deck quote',
     featured: false,
   },
   {
@@ -82,8 +62,8 @@ export default function EstimateHubPage() {
               Start the right way for your project.
             </h1>
             <p className="text-charcoal-200 text-lg md:text-xl mt-6 leading-relaxed max-w-2xl">
-              Pick the path that fits the project. A real person responds after reviewing your
-              request, never a call center. The site visit is free.
+              Three ways in, each built for a different kind of project. Pick the one that fits —
+              a real person responds after reviewing your request, never a call center.
             </p>
           </div>
         </Container>
@@ -92,7 +72,7 @@ export default function EstimateHubPage() {
       {/* Paths */}
       <section className="bg-steel-50 py-14 md:py-20">
         <Container size="wide">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {PATHS.map((path) => {
               const Icon = path.icon;
               return (

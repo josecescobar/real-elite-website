@@ -32,10 +32,18 @@ type Props = {
   data: ServiceData;
 };
 
-/** Services with a matching instant-quote tool get a banner under the hero. */
-const INSTANT_QUOTE_TOOLS: Record<string, { href: string; label: string }> = {
-  roofing: { href: '/instant-roof-quote', label: 'Get an instant roof quote' },
-  decks: { href: '/instant-deck-quote', label: 'Get an instant deck quote' },
+/** Services with a matching tool get a banner under the hero. */
+const INSTANT_QUOTE_TOOLS: Record<string, { href: string; label: string; note: string }> = {
+  roofing: {
+    href: '/instant-roof-quote',
+    label: 'Get an instant roof quote',
+    note: 'Ballpark range in about a minute. The site visit and written estimate stay free.',
+  },
+  decks: {
+    href: '/instant-deck-quote',
+    label: 'Plan a deck',
+    note: 'Choose a size and material. No price is shown here. The site visit and written estimate stay free.',
+  },
 };
 
 export default async function ServicePageTemplate({ data }: Props) {
@@ -148,7 +156,7 @@ export default async function ServicePageTemplate({ data }: Props) {
             >
               <span className="inline-flex items-center gap-2 font-bold text-sm">
                 <Zap className="w-4 h-4" aria-hidden="true" />
-                Ballpark range in about a minute. The site visit and written estimate stay free.
+                {instantQuote.note}
               </span>
               <span className="inline-flex items-center gap-1.5 text-sm font-bold underline underline-offset-4 group-hover:gap-2.5 transition-all">
                 {instantQuote.label}

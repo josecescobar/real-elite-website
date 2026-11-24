@@ -33,10 +33,6 @@ describe('inferLeadType', () => {
     expect(inferLeadType('roofing — instant quote')).toBe('roof_quote');
   });
 
-  it('detects the instant deck quote without calling it a roof quote', () => {
-    expect(inferLeadType('Decks — Instant Quote')).toBe('deck_quote');
-  });
-
   it('defaults to estimate', () => {
     expect(inferLeadType('Bathroom Remodeling')).toBe('estimate');
   });

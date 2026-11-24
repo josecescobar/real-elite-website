@@ -10,7 +10,7 @@ export const metadata: Metadata = buildMetadata({
   path: '/instant-quote',
   title: `Instant Quote — Roof or Deck | ${BUSINESS.name}`,
   description:
-    'Pick an instant roof quote or an instant deck quote and see a ballpark range in about a minute. Family-run across West Virginia, Virginia, Maryland, and Pennsylvania. The site visit is free.',
+    'Open the existing roof quote, or plan a deck size and material. No deck price is shown. Family-run across West Virginia, Virginia, Maryland, and Pennsylvania. The site visit is free.',
   keywords: [
     'instant quote',
     'instant roof quote',
@@ -30,8 +30,8 @@ const TOOLS = [
   {
     icon: Fence,
     eyebrow: 'Decks',
-    title: 'Instant Deck Quote',
-    body: 'Enter the deck size you have in mind, pick a material, and see a ballpark range in about a minute.',
+    title: 'Deck planner',
+    body: 'Enter the size and material you have in mind. No price is shown. The written estimate is free and confirmed on a site visit.',
     href: '/instant-deck-quote',
   },
 ];
@@ -51,9 +51,9 @@ export default function InstantQuotePage() {
               <span className="text-brand-red-light">in about a minute.</span>
             </h1>
             <p className="text-charcoal-200 text-lg md:text-xl mt-6 leading-relaxed max-w-2xl">
-              No appointment and no pressure. Pick a roof or a deck and get a starting range.
-              The written estimate is free, confirmed on a site visit, and it is the only number
-              we ask you to sign.
+              The roof tool still shows its existing ballpark range. The deck planner does not
+              show a price and does not send your details. The written estimate is free and
+              confirmed on a site visit.
             </p>
           </div>
         </Container>
