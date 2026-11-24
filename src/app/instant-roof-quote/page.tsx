@@ -17,12 +17,12 @@ export const metadata: Metadata = {
       'instant roof quote',
       'roof estimate by address',
       'roof replacement cost calculator',
-      'free roof estimate WV VA MD PA',
+      'free roof estimate WV MD VA',
     ],
   }),
   title: fitTitle(`Instant Roof Quote — Ballpark Price From Your Address | ${BUSINESS.name}`),
   description:
-    'Get a ballpark roof replacement range in about a minute — enter your address, pick a shingle, see an estimated range. Family-run across West Virginia, Virginia, Maryland, and Pennsylvania.',
+    'Get a ballpark roof replacement price in about a minute — enter your address, pick a shingle, see an estimated range. Family-run WV-MD-VA roofer.',
 };
 
 const STEPS = [
@@ -130,9 +130,9 @@ export default function InstantRoofQuotePage() {
             Call {BUSINESS.phone}
           </PhoneLink>
           <p className="text-charcoal-400 text-sm mt-8">
-            Need a deck range instead?{' '}
+            Planning a deck?{' '}
             <Link href="/instant-deck-quote" className="text-white underline hover:text-brand-red transition-colors">
-              Get an instant deck quote
+              Open the deck planner
             </Link>
             {' · '}
             <Link href="/instant-quote" className="text-white underline hover:text-brand-red transition-colors">

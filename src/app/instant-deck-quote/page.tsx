@@ -12,15 +12,15 @@ export const metadata: Metadata = {
     path: '/instant-deck-quote',
     title: `Instant Deck Quote | ${BUSINESS.name}`,
     description:
-      'Enter a deck size, pick a material, and see a ballpark range in about a minute. Family-run across West Virginia, Virginia, Maryland, and Pennsylvania. The site visit is free.',
+      'Plan a deck size and material. No price is shown on this page. Family-run across West Virginia, Virginia, Maryland, and Pennsylvania. The site visit is free.',
     keywords: [
-      'instant deck quote',
-      'deck cost calculator',
-      'deck price estimate',
-      'composite deck cost WV VA MD PA',
+      'deck planner',
+      'deck size',
+      'deck material',
+      'free deck estimate WV VA MD PA',
     ],
   }),
-  title: fitTitle(`Instant Deck Quote — Ballpark Range | ${BUSINESS.name}`),
+  title: fitTitle(`Deck Planner — Size and Material | ${BUSINESS.name}`),
 };
 
 const STEPS = [
@@ -32,12 +32,12 @@ const STEPS = [
   {
     icon: SlidersHorizontal,
     title: 'You pick a material',
-    body: 'Choose pressure-treated, composite, or premium PVC. The estimated range updates to match.',
+    body: 'Choose pressure-treated wood, composite, or PVC. Nothing on this page prices that choice.',
   },
   {
     icon: FileCheck,
     title: 'We confirm it in writing',
-    body: 'A project lead follows up after reviewing your request with a free, exact written estimate.',
+    body: 'Use the existing estimate form, or call. The written estimate is free and confirmed on a site visit.',
   },
 ];
 
@@ -48,17 +48,17 @@ export default function InstantDeckQuotePage() {
         <Container size="wide">
           <div className="max-w-3xl">
             <p className="text-brand-red-light text-xs uppercase tracking-[0.18em] font-semibold mb-4">
-              Instant Deck Quote
+              Deck planner
             </p>
             <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.05] tracking-tight">
-              Your deck range —
+              Size and material —
               <br />
-              <span className="text-brand-red-light">in about a minute.</span>
+              <span className="text-brand-red-light">no price on this page.</span>
             </h1>
             <p className="text-charcoal-200 text-lg md:text-xl mt-6 leading-relaxed max-w-2xl">
-              Enter the size, pick a material, and see a ballpark range. No pressure — a starting
-              number from a family-run contractor across West Virginia, Virginia, Maryland, and
-              Pennsylvania. The site visit is free.
+              Enter the size and pick a material. This page does not show a number and does not
+              send your details. The written estimate is free and confirmed on a site visit across
+              West Virginia, Virginia, Maryland, and Pennsylvania.
             </p>
             <div className="mt-8">
               <PhoneLink
@@ -101,9 +101,8 @@ export default function InstantDeckQuotePage() {
             ))}
           </div>
           <p className="text-charcoal-500 text-sm text-center mt-12 max-w-2xl mx-auto leading-relaxed">
-            The instant number is a ballpark range, not a contract price. Your written estimate is
-            always free, exact, and confirmed on a free site visit — and it&apos;s the only number
-            we ever ask you to sign.
+            No price is published here. The written estimate is free and confirmed on a site visit,
+            and it is the only number we ask you to sign.
           </p>
         </Container>
       </section>

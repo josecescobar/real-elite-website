@@ -26,7 +26,7 @@ out fast — so a database hiccup can never block or delay a lead. Code: `src/li
    create table if not exists public.leads (
      id            uuid primary key,
      ts            timestamptz not null,
-     lead_type     text not null,          -- estimate | roof_quote | deck_quote | luxury_consultation
+     lead_type     text not null,          -- estimate | roof_quote | luxury_consultation
      luxury        boolean not null default false,
      full_name     text not null,
      email         text not null,
