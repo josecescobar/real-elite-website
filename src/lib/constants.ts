@@ -656,6 +656,9 @@ export const SERVICE_AREA_CATALOG: readonly ServiceArea[] = [
    */
   { slug: 'montgomery-county-md', city: 'Montgomery County', state: 'MD', kind: 'county', market: 'premium', status: 'active', legacyTiers: [] },
   { slug: 'howard-county-md', city: 'Howard County', state: 'MD', kind: 'county', market: 'premium', status: 'active', legacyTiers: [] },
+  /* Round 15 towns, 2026-10-11. Highland 20777 and Dayton 21036. Empty legacyTiers. Premium. Howard towns stay unparented. */
+  { slug: 'highland-md', city: 'Highland', state: 'MD', kind: 'town', market: 'premium', status: 'active', legacyTiers: [] },
+  { slug: 'dayton-md', city: 'Dayton', state: 'MD', kind: 'town', market: 'premium', status: 'active', legacyTiers: [] },
 ];
 
 /**
@@ -2865,6 +2868,63 @@ export const CITY_DATA: Record<string, CityDataEntry> = {
       },
     ],
   },
+  // ROUND15_AREAS_START
+  'highland-md': {
+    seoTitle: 'Remodeling Contractor in Highland, MD | Real Elite',
+    seoH1: 'Remodeling Contractor in Highland, MD',
+    seoDescription:
+      'Remodeling contractor in Highland, MD, for kitchens and bathrooms measured on the house, with a free written estimate after a site walk.',
+    description:
+      "Highland remodeling covers the 20777 houses between Clarksville and Columbia. The lots are detached homes, and the scope is walked on the house before a number is set. Highland kitchens and bathrooms are priced with a free written estimate after a site walk.\n\nUSPS lists Highland as the Maryland place name on 20777. The 2020 county relationship file lists a Howard County part and a Montgomery County part for 20777. The 2020 Maryland place file names Highland in Howard County. A Highland house on a Howard County parcel is filed with the Department of Inspections, Licenses and Permits. Highland filing questions use 410-313-2455 and option 4. Visitors with a Highland filing should reach the Courthouse Drive counter before 4:00 p.m., because that counter closes at 5:00 p.m.\n\nWiring on a Highland project stays with an electrician. The work we price here is kitchens and bathrooms. A Highland project is priced with a free written estimate after a site walk.",
+    neighborhoods: ['20777', 'southern Howard', 'Clarksville side', 'Columbia side'],
+    marketEmphasis: ['kitchens', 'bathrooms', 'remodeling', 'additions'],
+    nearbySlugs: ['columbia-md', 'clarksville-md', 'ellicott-city-md', 'glenwood-md'],
+    faqs: [
+      {
+        question: 'Who permits a remodel in Highland, MD?',
+        answer:
+          'Highland permit intake is the Department of Inspections, Licenses and Permits, and the public permits line is 410-313-2455.',
+      },
+      {
+        question: 'Does 20777 sit in one county?',
+        answer:
+          'Both Howard County and Montgomery County appear on the 20777 relationship row, and we confirm which one the house sits in before any paperwork.',
+      },
+      {
+        question: 'What does remodeling in Highland cost?',
+        answer:
+          'Every Highland kitchen and bathroom is priced with a free written estimate after a site walk.',
+      },
+    ],
+  },
+  'dayton-md': {
+    seoTitle: 'Remodeling Contractor in Dayton, MD | Real Elite',
+    seoH1: 'Remodeling Contractor in Dayton, MD',
+    seoDescription:
+      'Remodeling contractor in Dayton, MD, for kitchens and bathrooms measured on the house, with a free written estimate after a site walk.',
+    description:
+      "Dayton remodeling covers the 21036 houses in western Howard, near Glenwood and Clarksville. Those Dayton lots are detached homes on larger pieces of ground. Dayton kitchens and bathrooms are priced with a free written estimate after a site walk.\n\nUSPS lists Dayton as the Maryland place name on 21036. The 2020 county relationship file names Howard County on the 21036 row. Dayton work on a Howard County parcel is taken in by the Department of Inspections, Licenses and Permits. The Dayton permit desk is Inspections, Licenses and Permits at 3430 Courthouse Drive, Ellicott City, MD 21043. Plan review in that department reads Dayton construction documents before the permit is issued.\n\nCircuits on a Dayton project stay with an electrician. We price kitchens and bathrooms on these Dayton houses. A Dayton project is priced with a free written estimate after a site walk.",
+    neighborhoods: ['21036', 'western Howard', 'Glenwood side', 'Clarksville side'],
+    marketEmphasis: ['kitchens', 'bathrooms', 'remodeling', 'additions'],
+    nearbySlugs: ['glenwood-md', 'clarksville-md', 'west-friendship-md', 'ellicott-city-md'],
+    faqs: [
+      {
+        question: 'Who permits a remodel in Dayton, MD?',
+        answer:
+          'Dayton permit intake uses the Department of Inspections, Licenses and Permits at 3430 Courthouse Drive.',
+      },
+      {
+        question: 'Which county is named for 21036?',
+        answer:
+          'The relationship file names Howard County for 21036, and that is the county we confirm on the parcel before paperwork.',
+      },
+      {
+        question: 'What does remodeling in Dayton cost?',
+        answer:
+          'Every Dayton kitchen and bathroom is priced with a free written estimate after a site walk.',
+      },
+    ],
+  },
 };
 
 /**
@@ -2967,7 +3027,9 @@ export function areaRegionLabel(area: ServiceArea): string {
       area.slug === 'marriottsville-md' ||
       area.slug === 'ellicott-city-md' ||
       area.slug === 'columbia-md' ||
-      area.slug === 'howard-county-md'
+      area.slug === 'howard-county-md' ||
+      area.slug === 'highland-md' ||
+      area.slug === 'dayton-md'
     ) {
       return 'Howard County area';
     }

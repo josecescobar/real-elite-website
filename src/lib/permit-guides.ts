@@ -1205,6 +1205,8 @@ const HOWARD: CountyPermitGuide = {
     'west-friendship-md',
     'glenwood-md',
     'marriottsville-md',
+    'highland-md',
+    'dayton-md',
     'howard-county-md',
   ],
   relatedPosts: [],
