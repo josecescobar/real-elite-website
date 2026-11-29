@@ -44,7 +44,7 @@ Highland (20777) and Dayton (21036) were audited as missing in round 15 and neve
 
 ## Howard County: Highland and Dayton
 
-Opened 2026-10-11. Highland is the Howard County place on 20777. Highland Beach is a different town in Anne Arundel County. Dayton is the USPS place name on 21036. The 2020 ZCTA-county relationship file names Howard County for 21036, and both Howard County and Montgomery County for 20777. Permits for a Howard County parcel go to the Department of Inspections, Licenses and Permits.
+Opened 2026-10-11. Highland is identified as a Howard County census-designated place in the 2020 Maryland place file. Highland Beach is a different town in Anne Arundel County. The ZIP lookups checked here return Highland for 20777 and Dayton for 21036. The 2020 ZCTA-county relationship file names Howard County for 21036, and both Howard County and Montgomery County for 20777. Permits for a Howard County parcel go to the Department of Inspections, Licenses and Permits.
 
 - https://api.zippopotam.us/us/20777
 - https://api.zippopotam.us/us/21036
@@ -54,7 +54,7 @@ Opened 2026-10-11. Highland is the Howard County place on 20777. Highland Beach 
 
 | Sentence in the copy | URL opened | Quoted line |
 |---|---|---|
-| USPS lists Highland as the Maryland place name on 20777. | https://api.zippopotam.us/us/20777 | "post code": "20777" "place name": "Highland" "state": "Maryland" |
+| The ZIP lookup checked here returns Highland, Maryland for 20777. | https://api.zippopotam.us/us/20777 | "post code": "20777" "place name": "Highland" "state": "Maryland" |
 | The 2020 county relationship file lists a Howard County part and a Montgomery County part for 20777. | https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt | 20777 ZCTA5 20777 Howard County 19196364 Montgomery County 338677 |
 | The 2020 Maryland place file names Highland in Howard County. | https://www2.census.gov/geo/docs/reference/codes2020/place/st24_md_place2020.txt | Highland CDP CENSUS DESIGNATED PLACE U1 S Howard County |
 | A Highland house on a Howard County parcel is filed with the Department of Inspections, Licenses and Permits. | https://www.howardcountymd.gov/inspections-licenses-permits | The Department of Inspections, Licenses & Permits (DILP) is responsible for the approval and issuance of various permits, licenses and the enforcement of County building codes and standards. |
@@ -62,7 +62,7 @@ Opened 2026-10-11. Highland is the Howard County place on 20777. Highland Beach 
 | Visitors with a Highland filing should reach the Courthouse Drive counter before 4:00 p.m., because that counter closes at 5:00 p.m. | https://www.howardcountymd.gov/inspections-licenses-permits | 3430 Courthouse Drive Ellicott City, MD 21043 The office closes at 5:00 p.m., but please arrive by 4:00 p.m. to allow time for processing. |
 | Highland permit intake is the Department of Inspections, Licenses and Permits, and the public permits line is 410-313-2455. | https://www.howardcountymd.gov/inspections-licenses-permits | The Department of Inspections, Licenses & Permits (DILP) is responsible for the approval and issuance of various permits 410-313-2455 |
 | Both Howard County and Montgomery County appear on the 20777 relationship row, and we confirm which one the house sits in before any paperwork. | https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt | 20777 ZCTA5 20777 Howard County Montgomery County |
-| USPS lists Dayton as the Maryland place name on 21036. | https://api.zippopotam.us/us/21036 | "post code": "21036" "place name": "Dayton" "state": "Maryland" |
+| The ZIP lookup checked here returns Dayton, Maryland for 21036. | https://api.zippopotam.us/us/21036 | "post code": "21036" "place name": "Dayton" "state": "Maryland" |
 | The 2020 county relationship file names Howard County on the 21036 row. | https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt | 21036 ZCTA5 21036 16195218 Howard County |
 | Dayton work on a Howard County parcel is taken in by the Department of Inspections, Licenses and Permits. | https://www.howardcountymd.gov/inspections-licenses-permits | The Department of Inspections, Licenses & Permits (DILP) is responsible for the approval and issuance of various permits |
 | The Dayton permit desk is Inspections, Licenses and Permits at 3430 Courthouse Drive, Ellicott City, MD 21043. | https://www.howardcountymd.gov/inspections-licenses-permits | Inspections, Licenses & Permits 3430 Courthouse Drive Ellicott City, MD 21043 |
