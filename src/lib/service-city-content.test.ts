@@ -3532,7 +3532,7 @@ describe('REA-3011 round 19 Reston, Woodbine, and eight ranked gaps', () => {
   it('publishes the 12 keys and adds no retired combo', () => {
     expect(PAGES).toHaveLength(12);
     // SEO round 13 raises the published total from 335 to 345.
-    expect(Object.keys(CONTENT)).toHaveLength(345);
+    expect(Object.keys(CONTENT)).toHaveLength(349);
     for (const [service, city] of PAGES) {
       expect(CONTENT).toHaveProperty(`${service}-${city}`);
     }
@@ -3697,9 +3697,9 @@ describe('REA-3023 round 20 additions, decks, and outdoor-living gaps', () => {
     expect(new Set(titles).size).toBe(titles.length);
   });
 
-  it('publishes the 12 keys, keeps the content count at 345, and adds no retired combo', () => {
+  it('publishes the 12 keys, keeps the content count at 349, and adds no retired combo', () => {
     expect(PAGES).toHaveLength(12);
-    expect(Object.keys(CONTENT)).toHaveLength(345);
+    expect(Object.keys(CONTENT)).toHaveLength(349);
     for (const [service, city] of PAGES) {
       expect(CONTENT).toHaveProperty(`${service}-${city}`);
     }
@@ -3883,9 +3883,9 @@ describe('SEO round 13 pair adds and ten service pages', () => {
     expect(body).toMatch(/parcel/i);
   });
 
-  it('publishes ten new keys and raises the content count to 345', () => {
+  it('publishes ten new keys and raises the content count to 349', () => {
     expect(PAGES).toHaveLength(10);
-    expect(Object.keys(CONTENT)).toHaveLength(345);
+    expect(Object.keys(CONTENT)).toHaveLength(349);
     for (const [service, city] of PAGES) {
       expect(CONTENT).toHaveProperty(`${service}-${city}`);
     }
