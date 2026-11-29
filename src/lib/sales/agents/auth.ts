@@ -14,11 +14,21 @@ function hashEq(a: string, b: string): boolean {
   return timingSafeEqual(left, right);
 }
 
+/**
+ * Header or POST-body credentials only. Callers must not pass a URL
+ * search param as `bodyKey` — `?key=` is not a credential.
+ */
 function bearerFrom(request: Request, bodyKey?: unknown): string | null {
   const header = request.headers.get('authorization');
-  if (header?.toLowerCase().startsWith('bearer ')) return header.slice(7).trim();
-  const alt = request.headers.get('x-api-key') ?? request.headers.get('x-grokbot-key');
-  if (alt) return alt.trim();
+  if (header?.toLowerCase().startsWith('bearer ')) {
+    const token = header.slice(7).trim();
+    if (token) return token;
+  }
+  const alt =
+    request.headers.get('x-admin-key') ??
+    request.headers.get('x-api-key') ??
+    request.headers.get('x-grokbot-key');
+  if (alt?.trim()) return alt.trim();
   if (typeof bodyKey === 'string' && bodyKey.trim()) return bodyKey.trim();
   return null;
 }

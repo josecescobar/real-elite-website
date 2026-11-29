@@ -30,7 +30,10 @@ refuses to send anything without the access key.
 2. **Access key** — in Vercel → Settings → Environment Variables, add
    `ADMIN_TOOLS_KEY` set to a long random string (a password manager
    generated one is perfect). You'll type it once per device; the tool
-   remembers it after the first successful send.
+   remembers it in this browser tab (sessionStorage) after the first
+   successful send, and deletes any older localStorage copy. The key is
+   sent in the POST body, never in the page URL. This page does not load
+   Google Analytics, Clarity, or Google Tag Manager.
 
 3. **Direct review link (recommended)** — by default the text uses the
    Google profile share link. A *direct write-review* link converts
