@@ -64,6 +64,8 @@ Maryland. Frederick, Hagerstown, Montgomery County, and Howard County are in the
 - Myersville
 - Montgomery County
 - Howard County
+- Highland
+- Dayton
 
 Virginia. Loudoun, Fairfax, and Prince William counties, plus Winchester — premium kitchens, lower levels, and outdoor living.
 
