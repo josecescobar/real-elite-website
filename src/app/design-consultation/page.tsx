@@ -115,7 +115,15 @@ export default function DesignConsultationPage() {
             url: BUSINESS.url,
             telephone: BUSINESS.phone,
           },
-          areaServed: ['Loudoun County, VA', 'Fairfax County, VA', 'Eastern Panhandle, WV'],
+          areaServed: [
+            'Loudoun County, VA',
+            'Fairfax County, VA',
+            'Arlington, VA',
+            'Montgomery County, MD',
+            'Howard County, MD',
+            'Frederick, MD',
+            'Eastern Panhandle, WV',
+          ],
           description:
             'Design-build consultation for kitchens, primary suites, lower levels, additions and outdoor living in Loudoun County, Virginia.',
         }}
