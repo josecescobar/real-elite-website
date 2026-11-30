@@ -211,6 +211,22 @@ describe('town templates render one permit-guide link', () => {
     winchester.unmount();
   });
 
+  it('qualifies the Howard County guide link on Highland pages because ZIP 20777 crosses county lines', () => {
+    const highland = render(
+      <CityPageTemplate city={ALL_SERVICE_AREAS.find((area) => area.slug === 'highland-md')!} data={CITY_DATA['highland-md']} />,
+    );
+    const links = guideLinks(highland.container);
+    expect(links).toHaveLength(1);
+    expect(links[0].getAttribute('href')).toBe('/permit-guides/howard-county-md');
+    expect(highland.container.querySelector('[data-permit-guide-link]')?.textContent).toContain(
+      'If your parcel is in Howard County, see',
+    );
+    expect(highland.container.querySelector('[data-permit-guide-link]')?.textContent).not.toContain(
+      'For this area, see',
+    );
+    highland.unmount();
+  });
+
   it('renders one link on a covered service+city page and none on an uncovered one', async () => {
     const covered = render(
       await ServiceCityPage({ params: Promise.resolve({ service: 'kitchens', city: 'leesburg-va' }) }),

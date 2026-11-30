@@ -5,10 +5,12 @@ import { permitGuideForArea } from '@/lib/permit-guide-links';
 export default function PermitGuideLink({ areaSlug }: { areaSlug: string }) {
   const guide = permitGuideForArea(areaSlug);
   if (!guide) return null;
+  const countyQualifier =
+    areaSlug === 'highland-md' ? 'If your parcel is in Howard County, see' : 'For this area, see';
 
   return (
     <p className="mt-6 text-charcoal-700 text-base md:text-lg leading-relaxed" data-permit-guide-link="">
-      For this area, see{' '}
+      {countyQualifier}{' '}
       <Link
         href={guide.href}
         className="text-navy-800 underline decoration-charcoal-300 hover:text-brand-red"
