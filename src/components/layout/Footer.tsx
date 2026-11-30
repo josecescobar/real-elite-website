@@ -75,6 +75,11 @@ export default function Footer() {
     // Northern Virginia town pages link up to, so it needs a site-wide entry
     // rather than being reachable only from its children.
     { city: 'Northern Virginia', state: 'VA', slug: 'northern-virginia' },
+    // County hubs for the Maryland and Fairfax markets. The footer is on
+    // every page, so this is the only site-wide link those hubs get.
+    { city: 'Fairfax County', state: 'VA', slug: 'fairfax-county-va' },
+    { city: 'Montgomery County', state: 'MD', slug: 'montgomery-county-md' },
+    { city: 'Howard County', state: 'MD', slug: 'howard-county-md' },
     { city: 'Frederick', state: 'MD', slug: 'frederick-md' },
     { city: 'Hagerstown', state: 'MD', slug: 'hagerstown-md' },
     { city: 'Winchester', state: 'VA', slug: 'winchester-va' },
