@@ -5,6 +5,10 @@ import Container from '@/components/shared/Container';
 /**
  * Who is behind the work. Jose, 2026-09-28: two brothers, and Miguel is a
  * Purple Heart veteran. No portrait yet.
+ *
+ * Jose, 2026-10-27: the headline is "Family-run. One project lead, start to
+ * finish." Miguel's service stays as a fact in the first row below; it is not
+ * the tagline.
  */
 const FACTS = [
   {
@@ -33,9 +37,9 @@ export default function VeteranTrust() {
             <h2 className="font-heading text-4xl md:text-5xl text-navy-900 leading-[1.05]">
               Family-run.
               <br />
-              Purple Heart veteran.
+              One project lead,
               <br />
-              <em>Bilingual.</em>
+              <em>start to finish.</em>
             </h2>
             <p className="text-charcoal-600 mt-6 leading-relaxed max-w-md">
               Based in Martinsburg, West Virginia, and working Loudoun County from Leesburg and

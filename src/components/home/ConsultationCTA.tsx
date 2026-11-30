@@ -27,7 +27,8 @@ export default function ConsultationCTA() {
             <p className="text-charcoal-300 text-lg mt-6 leading-relaxed max-w-2xl">
               A short call about the rooms, the range and the timing. If the project is a
               design-build fit, we come out to measure and photograph. If it is not, we say so
-              on the call and point you to the right path.
+              on the call and point you to the right path. The call and the first site visit
+              are free.
             </p>
             <div className="flex flex-wrap items-center gap-4 mt-10">
               <TrackedLink

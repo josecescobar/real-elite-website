@@ -2,6 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import TrackedLink from '@/components/analytics/TrackedLink';
+import PhoneLink from '@/components/analytics/PhoneLink';
+import { BUSINESS } from '@/lib/constants';
 
 /**
  * Homepage hero — design-build for Loudoun homes.
@@ -12,6 +14,12 @@ import TrackedLink from '@/components/analytics/TrackedLink';
  * read like the firm they are hoping to find. Martinsburg and Charles Town
  * sit under the buttons so an Eastern Panhandle homeowner still has a local
  * path and an estimate link on the first screen.
+ *
+ * The line directly under the buttons says the call and the first site visit
+ * are free and carries the phone number. Both facts were already on
+ * /design-consultation; a homeowner should not have to click through to learn
+ * that the first step costs nothing, or scroll to the footer to find a number
+ * on desktop.
  */
 export const Hero = () => {
   return (
@@ -67,7 +75,17 @@ export const Hero = () => {
             </Link>
           </div>
 
-          <p className="mt-6 text-sm text-charcoal-200">
+          <p className="mt-6 text-sm text-white">
+            The call and the first site visit are free.{' '}
+            <PhoneLink
+              location="hero"
+              className="font-semibold underline underline-offset-4 hover:text-brand-red-light transition-colors whitespace-nowrap"
+            >
+              Call {BUSINESS.phone}
+            </PhoneLink>
+          </p>
+
+          <p className="mt-3 text-sm text-charcoal-200">
             <Link href="/service-areas/martinsburg-wv" className="underline underline-offset-4 hover:text-brand-red-light transition-colors">
               Martinsburg
             </Link>
