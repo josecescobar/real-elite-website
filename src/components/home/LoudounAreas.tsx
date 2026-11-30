@@ -8,6 +8,11 @@ import Container from '@/components/shared/Container';
  * Every town here links to its own service-area page (all live as of the
  * 2026-09 towns work). A town without an `href` renders as plain text so the
  * homepage never links to a 404; the built-links suite enforces it.
+ *
+ * The paragraph beside the grid names the county hubs outside Loudoun
+ * (Fairfax, Arlington, Prince William, Fauquier, Montgomery, Howard). The
+ * homepage is the strongest page on the site, so those hubs get a link from
+ * it; LoudounAreas.test.tsx checks each one resolves to an active area.
  */
 const LOUDOUN_TOWNS: readonly { name: string; href?: string; note: string }[] = [
   { name: 'Leesburg', href: '/service-areas/leesburg-va', note: 'Old Town, River Creek, Raspberry Falls' },
@@ -44,8 +49,24 @@ export default function LoudounAreas() {
                 Fairfax County
               </Link>
               ,{' '}
+              <Link href="/service-areas/arlington-va" className="link-editorial font-medium text-navy-900">
+                Arlington
+              </Link>
+              ,{' '}
               <Link href="/service-areas/prince-william-county-va" className="link-editorial font-medium text-navy-900">
                 Prince William County
+              </Link>
+              {' '}and{' '}
+              <Link href="/service-areas/warrenton-va" className="link-editorial font-medium text-navy-900">
+                Warrenton
+              </Link>
+              {' '}in Fauquier County. In Maryland,{' '}
+              <Link href="/service-areas/montgomery-county-md" className="link-editorial font-medium text-navy-900">
+                Montgomery County
+              </Link>
+              ,{' '}
+              <Link href="/service-areas/howard-county-md" className="link-editorial font-medium text-navy-900">
+                Howard County
               </Link>
               ,{' '}
               <Link href="/service-areas/frederick-md" className="link-editorial font-medium text-navy-900">
@@ -55,7 +76,12 @@ export default function LoudounAreas() {
               <Link href="/service-areas/hagerstown-md" className="link-editorial font-medium text-navy-900">
                 Hagerstown
               </Link>
-              {' '}in Maryland, and the Eastern Panhandle of West Virginia, where the company is based.
+              . Also{' '}
+              <Link href="/service-areas/chambersburg-pa" className="link-editorial font-medium text-navy-900">
+                Chambersburg
+              </Link>
+              {' '}in Pennsylvania and the Eastern Panhandle of West Virginia, where the company
+              is based.
             </p>
             <ul className="mt-5 space-y-2 text-sm font-semibold">
               <li>
