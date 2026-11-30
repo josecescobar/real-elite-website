@@ -1,11 +1,13 @@
+import { ratingLabel } from '@/lib/social-proof';
 import Container from '@/components/shared/Container';
 
 export const TrustBar = () => {
+  const rating = ratingLabel();
   const stats = [
     { number: 'Class A', label: 'Virginia · HIC' },
     { number: 'WV062432', label: 'WV Contractor License' },
     { number: 'Brothers', label: 'Jose & Miguel' },
-    { number: 'Residential', label: 'Remodeling' },
+    rating ?? { number: 'Residential', label: 'Remodeling' },
     { number: 'Loudoun', label: 'Design-Build' },
   ];
 

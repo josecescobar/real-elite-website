@@ -114,8 +114,8 @@ function expectProjectSubset(shown: { slug: string; title: string }[], all: { sl
 }
 
 describe('reviews filtered server HTML', () => {
-  it('publishes only roofing, so the untagged Thumbtack quote is the extra row', () => {
-    expect(getReviewedServiceSlugs()).toEqual(['roofing']);
+  it('offers filters for the published deck, bathroom, and roofing reviews', () => {
+    expect(getReviewedServiceSlugs()).toEqual(['decks', 'bathrooms', 'roofing']);
   });
 
   it('shows every published review when the query is empty', async () => {
@@ -123,15 +123,15 @@ describe('reviews filtered server HTML', () => {
     render(ReviewsPage());
     expect(pageText()).toContain(ROOFING_QUOTE);
     expect(pageText()).toContain(UNTAGGED_QUOTE);
-    expect(screen.queryByRole('group', { name: 'Filter reviews by service' })).not.toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Filter reviews by service' })).toBeInTheDocument();
   });
 
-  it('returns only the roofing review for ?service=roofing even with a single facet', async () => {
+  it('returns only the roofing review for ?service=roofing', async () => {
     const { default: ReviewsFilteredPage } = await import('@/app/reviews/filtered/page');
     render(await ReviewsFilteredPage({ searchParams: Promise.resolve({ service: 'roofing' }) }));
     expect(pageText()).toContain(ROOFING_QUOTE);
     expect(pageText()).not.toContain(UNTAGGED_QUOTE);
-    expect(screen.queryByRole('group', { name: 'Filter reviews by service' })).not.toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Filter reviews by service' })).toBeInTheDocument();
   });
 
   it('ignores an unknown service and shows every published review', async () => {

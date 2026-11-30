@@ -101,12 +101,14 @@ describe('luxury town round 16', () => {
     expect(new Set(bodies).size).toBe(bodies.length);
   });
 
-  it('shows remodel quotes only, and none when the corpus has no remodel review', () => {
+  it('shows the newly evidenced Google quotes among remodel reviews only', () => {
     for (const slug of LUXURY_TOWN_SLUGS) {
       const selected = remodelReviewsForTown(slug, REVIEWS);
       expect(selected.every((review) => review.serviceSlug !== 'roofing')).toBe(true);
       expect(selected.some((review) => /\broof\b/i.test(review.quote))).toBe(false);
-      expect(selected.map((review) => review.id)).toEqual([]);
+      expect(selected.map((review) => review.id)).toEqual([
+        'google-tom-s-2026-07', 'google-cesar-m-2026-11', 'google-shahab-r-2025-12',
+      ]);
     }
     const elsewhere = remodelReviewsForTown('martinsburg-wv', REVIEWS);
     expect(elsewhere.map((review) => review.id)).toEqual(REVIEWS.map((review) => review.id));

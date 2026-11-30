@@ -44,11 +44,13 @@ export type Review = {
   author: string;
   /** Display location, e.g. "Martinsburg, WV". */
   location: string;
+  /** Project description supplied with the review; no inferred scope. */
+  projectType?: string;
   /** 1–5. */
   rating: number;
   /** The review text, verbatim. Never edited beyond trimming. */
   quote: string;
-  /** ISO date (YYYY-MM-DD) the review was left, when known. */
+  /** ISO date (YYYY-MM-DD, or YYYY-MM when only the month is known) the review was left, when known. */
   date?: string;
 
   // ── Provenance & relationships (what makes a review checkable) ──────────

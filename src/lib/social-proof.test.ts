@@ -95,9 +95,12 @@ describe('aggregateRatingSchema', () => {
 });
 
 describe('live SOCIAL_PROOF config (ships honest by default)', () => {
-  it('is unverified so the site keeps generic copy and emits no rating schema', () => {
-    expect(hasVerifiedReviews(SOCIAL_PROOF)).toBe(false);
-    expect(ratingLabel(SOCIAL_PROOF)).toBeNull();
-    expect(aggregateRatingSchema(SOCIAL_PROOF)).toBeUndefined();
+  it('mirrors the owner-verified Google profile and keeps the verification gate', () => {
+    expect(hasVerifiedReviews(SOCIAL_PROOF)).toBe(true);
+    expect(ratingLabel()).toEqual({ number: '5.0★', label: '7 Google Reviews' });
+    expect(aggregateRatingSchema()).toEqual({
+      '@type': 'AggregateRating', ratingValue: 5.0, reviewCount: 7, bestRating: 5, worstRating: 1,
+    });
+    expect(aggregateRatingSchema({ ...SOCIAL_PROOF, verified: false })).toBeUndefined();
   });
 });
