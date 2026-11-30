@@ -3202,6 +3202,12 @@ export const formatAreaLabel = (a: { city: string; state: string }): string =>
  * Forcing them into one derived list would change the served-area set each
  * schema reports, so they stay separate by design. Edit these arrays to change
  * what the site claims to serve.
+ *
+ * Every label must be the `formatAreaLabel` of an ACTIVE catalog row, so the
+ * schema never names a place the site has no page for. constants.test.ts
+ * enforces it, and also pins the county hubs (Loudoun, Fairfax, Prince
+ * William, Montgomery, Howard) so a market with a live hub page cannot go
+ * missing from the structured data again.
  */
 export const GENERAL_CONTRACTOR_AREA_SERVED: string[] = [
   'Martinsburg, WV',
@@ -3222,7 +3228,13 @@ export const GENERAL_CONTRACTOR_AREA_SERVED: string[] = [
   'Loudoun County, VA',
   'Fairfax County, VA',
   'Prince William County, VA',
+  'Arlington, VA',
+  'Warrenton, VA',
   'Frederick, MD',
+  'Hagerstown, MD',
+  'Montgomery County, MD',
+  'Howard County, MD',
+  'Chambersburg, PA',
 ];
 
 export const SERVICE_PAGE_AREA_SERVED: string[] = [
@@ -3237,6 +3249,9 @@ export const SERVICE_PAGE_AREA_SERVED: string[] = [
   'Loudoun County, VA',
   'Fairfax County, VA',
   'Prince William County, VA',
+  'Arlington, VA',
+  'Montgomery County, MD',
+  'Howard County, MD',
 ];
 
 /**

@@ -27,6 +27,9 @@ import {
   selectGalleryFor,
   BUSINESS,
   VERIFIED_PROFILE_URLS,
+  GENERAL_CONTRACTOR_AREA_SERVED,
+  SERVICE_PAGE_AREA_SERVED,
+  formatAreaLabel,
 } from '@/lib/constants';
 
 const SERVICE_SLUGS = new Set<string>(SERVICES.map((s) => s.slug));
@@ -1073,5 +1076,37 @@ describe('VERIFIED_PROFILE_URLS', () => {
   it('is non-empty and free of duplicates', () => {
     expect(VERIFIED_PROFILE_URLS.length).toBeGreaterThan(0);
     expect(new Set(VERIFIED_PROFILE_URLS).size).toBe(VERIFIED_PROFILE_URLS.length);
+  });
+});
+
+describe('JSON-LD areaServed lists', () => {
+  const activeLabels = new Set(ALL_SERVICE_AREAS.map(formatAreaLabel));
+  const lists = {
+    GENERAL_CONTRACTOR_AREA_SERVED,
+    SERVICE_PAGE_AREA_SERVED,
+  };
+
+  it.each(Object.entries(lists))('%s names only areas that have a live page', (_name, list) => {
+    for (const label of list) {
+      expect(activeLabels.has(label), label).toBe(true);
+    }
+    expect(new Set(list).size).toBe(list.length);
+  });
+
+  it.each(Object.entries(lists))('%s carries every county hub the site publishes', (_name, list) => {
+    for (const label of [
+      'Loudoun County, VA',
+      'Fairfax County, VA',
+      'Prince William County, VA',
+      'Montgomery County, MD',
+      'Howard County, MD',
+    ]) {
+      expect(list, label).toContain(label);
+    }
+  });
+
+  it('covers all four states on the site-wide GeneralContractor schema', () => {
+    const states = new Set(GENERAL_CONTRACTOR_AREA_SERVED.map((label) => label.slice(-2)));
+    expect([...states].sort()).toEqual(['MD', 'PA', 'VA', 'WV']);
   });
 });
