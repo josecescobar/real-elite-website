@@ -148,7 +148,7 @@ describe('service hub FAQs', () => {
 });
 
 describe('homepage reviews line', () => {
-  it('features three sourced Google reviews with stars and profile links', () => {
+  it('features three sourced Google reviews plus the existing Thumbtack quote', () => {
     render(<Testimonials />);
     for (const name of ['Tom S.', 'Cesar M.', 'Shahab R.']) {
       expect(screen.getByText(name)).toBeInTheDocument();
@@ -162,8 +162,9 @@ describe('homepage reviews line', () => {
     const links = screen.getAllByRole('link', { name: 'Google review · Read all reviews on Google' });
     expect(links).toHaveLength(3);
     for (const link of links) expect(link).toHaveAttribute('href', BUSINESS.social.google);
-    expect(screen.getAllByRole('img', { name: '5 out of 5 stars' })).toHaveLength(3);
-    expect(document.body.textContent).not.toMatch(/Iris Fuentes|Thumbtack|repair of roof/);
+    expect(screen.getAllByRole('img', { name: '5 out of 5 stars' }).length).toBeGreaterThanOrEqual(3);
+    expect(document.body.textContent).toMatch(/Thumbtack/);
+    expect(document.body.textContent).not.toMatch(/Iris Fuentes/);
   });
 });
 

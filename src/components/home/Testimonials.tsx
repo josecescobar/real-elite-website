@@ -5,7 +5,7 @@ import { getFeaturedReviews } from '@/lib/reviews';
 import ReviewCard from '@/components/reviews/ReviewCard';
 
 export default function Testimonials() {
-  const reviews = getFeaturedReviews(3);
+  const reviews = getFeaturedReviews(4);
   if (!reviews.length) return null;
 
   return (
@@ -16,7 +16,7 @@ export default function Testimonials() {
           title="The receipts from homeowners we&rsquo;ve actually worked for."
         />
 
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {reviews.map((review) => <ReviewCard key={review.id} review={review} />)}
         </div>
 
