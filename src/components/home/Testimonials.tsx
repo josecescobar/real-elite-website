@@ -3,6 +3,8 @@ import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
 import { REVIEWS } from '@/lib/reviews';
 import ReviewCard from '@/components/reviews/ReviewCard';
+import { BUSINESS, SOCIAL_PROOF } from '@/lib/constants';
+import { hasVerifiedReviews } from '@/lib/social-proof';
 
 export default function Testimonials() {
   // Three verified Google reviews, plus the Thumbtack quote the homepage has always shown.
@@ -24,6 +26,20 @@ export default function Testimonials() {
           eyebrow="What Clients Say"
           title="The receipts from homeowners we&rsquo;ve actually worked for."
         />
+
+        {hasVerifiedReviews(SOCIAL_PROOF) && (
+          <p className="mt-6 text-center text-base text-navy-800">
+            <span aria-hidden="true" className="text-amber-500 tracking-widest">★★★★★</span>{' '}
+            <a
+              href={BUSINESS.social.google}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline-offset-4 hover:underline"
+            >
+              {SOCIAL_PROOF.googleRating?.toFixed(1)} from {SOCIAL_PROOF.googleReviewCount} Google reviews
+            </a>
+          </p>
+        )}
 
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {reviews.map((review) => <ReviewCard key={review.id} review={review} />)}

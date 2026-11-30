@@ -164,6 +164,7 @@ describe('homepage reviews line', () => {
     for (const link of links) expect(link).toHaveAttribute('href', BUSINESS.social.google);
     expect(screen.getAllByRole('img', { name: '5 out of 5 stars' }).length).toBeGreaterThanOrEqual(3);
     expect(screen.getByText(/Super fast & easy to schedule with/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '5.0 from 7 Google reviews' })).toHaveAttribute('href', BUSINESS.social.google);
     expect(document.body.textContent).not.toMatch(/Iris Fuentes/);
   });
 });
