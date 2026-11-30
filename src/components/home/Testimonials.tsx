@@ -1,11 +1,20 @@
 import Link from 'next/link';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
-import { getFeaturedReviews } from '@/lib/reviews';
+import { REVIEWS } from '@/lib/reviews';
 import ReviewCard from '@/components/reviews/ReviewCard';
 
 export default function Testimonials() {
-  const reviews = getFeaturedReviews(4);
+  // Three verified Google reviews, plus the Thumbtack quote the homepage has always shown.
+  const HOMEPAGE_REVIEW_IDS = [
+    'google-tom-s-2026-07',
+    'google-cesar-m-2026-11',
+    'google-shahab-r-2025-12',
+    'thumbtack-customer-2026-01-14',
+  ];
+  const reviews = HOMEPAGE_REVIEW_IDS.map((id) => REVIEWS.find((r) => r.id === id)).filter(
+    (r): r is (typeof REVIEWS)[number] => Boolean(r),
+  );
   if (!reviews.length) return null;
 
   return (

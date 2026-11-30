@@ -163,7 +163,7 @@ describe('homepage reviews line', () => {
     expect(links).toHaveLength(3);
     for (const link of links) expect(link).toHaveAttribute('href', BUSINESS.social.google);
     expect(screen.getAllByRole('img', { name: '5 out of 5 stars' }).length).toBeGreaterThanOrEqual(3);
-    expect(document.body.textContent).toMatch(/Thumbtack/);
+    expect(screen.getByText(/Super fast & easy to schedule with/)).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/Iris Fuentes/);
   });
 });

@@ -141,11 +141,11 @@ export const REVIEW_DRAFTS: readonly Review[] = [
 /** Source/consent evidence must be recorded before a quote is published. */
 export const REVIEW_PUBLICATION_EVIDENCE: Readonly<Record<string, string>> = {
   'google-tom-s-2026-07':
-    `Jose supplied Google review text and publication approval on 2026-11-30, verified via OpenSEO against Real Elite Contracting LLC, cid 13647109271157863950, place_id ChIJVVVZ8kutt4kRDvZNnpNFZL0. Profile ${BUSINESS.social.google}; 5.0 from 7 reviews. Month precision retained; excerpt omissions marked with ellipses.`,
+    `Text pulled verbatim from the live Google profile via OpenSEO on 2026-11-30; Jose delegated the publish decision that day. Verified against Real Elite Contracting LLC, cid 13647109271157863950, place_id ChIJVVVZ8kutt4kRDvZNnpNFZL0. Profile ${BUSINESS.social.google}; 5.0 from 7 reviews. Month precision retained; excerpt omissions marked with ellipses.`,
   'google-cesar-m-2026-11':
-    `Jose supplied Google review text and publication approval on 2026-11-30, verified via OpenSEO against Real Elite Contracting LLC, cid 13647109271157863950, place_id ChIJVVVZ8kutt4kRDvZNnpNFZL0. Profile ${BUSINESS.social.google}; 5.0 from 7 reviews. Month precision retained; excerpt omissions marked with ellipses.`,
+    `Text pulled verbatim from the live Google profile via OpenSEO on 2026-11-30; Jose delegated the publish decision that day. Verified against Real Elite Contracting LLC, cid 13647109271157863950, place_id ChIJVVVZ8kutt4kRDvZNnpNFZL0. Profile ${BUSINESS.social.google}; 5.0 from 7 reviews. Month precision retained; excerpt omissions marked with ellipses.`,
   'google-shahab-r-2025-12':
-    `Jose supplied Google review text and publication approval on 2026-11-30, verified via OpenSEO against Real Elite Contracting LLC, cid 13647109271157863950, place_id ChIJVVVZ8kutt4kRDvZNnpNFZL0. Profile ${BUSINESS.social.google}; 5.0 from 7 reviews. Month precision retained; excerpt omissions marked with ellipses.`,
+    `Text pulled verbatim from the live Google profile via OpenSEO on 2026-11-30; Jose delegated the publish decision that day. Verified against Real Elite Contracting LLC, cid 13647109271157863950, place_id ChIJVVVZ8kutt4kRDvZNnpNFZL0. Profile ${BUSINESS.social.google}; 5.0 from 7 reviews. Month precision retained; excerpt omissions marked with ellipses.`,
 
   'thumbtack-l-p-2025-12-04':
     `Verified 2026-10-09 via the Thumbtack connector. Profile ${THUMBTACK_REVIEWS_URL} (business ID 560701006958788617). Quote copied verbatim.`,
