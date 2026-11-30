@@ -1329,7 +1329,7 @@ export const CITY_DATA: Record<string, CityDataEntry> = {
   'sterling-va': {
     seoTitle: 'Basement Remodeler in Sterling VA | Real Elite',
     seoH1: 'Basement Remodeling in Sterling, VA',
-    seoDescription: 'Basement remodeling in Sterling, VA: room planning, Loudoun LandMARC permits, and HOA review for exterior openings. Free site visit and written estimate.',
+    seoDescription: 'Basement remodeling in Sterling, VA: room planning, Loudoun LandMARC permits, and HOA review for exterior openings. Sterling site visits are free.',
     faqs: [
       {
         question: 'Where does a Sterling basement permit application go?',
