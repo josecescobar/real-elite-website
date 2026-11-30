@@ -3968,6 +3968,32 @@ describe('REA-2630 round 15 Highland and Dayton', () => {
   ] as const;
   const AREAS = ['highland-md', 'dayton-md'] as const;
 
+  it('attributes both ZIP lookups to the source named in the source table', () => {
+    const sourceTable = fs.readFileSync(nodePath.join(process.cwd(), 'docs/seo-round-15-source-table.md'), 'utf8');
+    for (const [city, place, zip] of [
+      ['highland-md', 'Highland', '20777'],
+      ['dayton-md', 'Dayton', '21036'],
+    ] as const) {
+      const sentence = `The Zippopotam.us ZIP lookup checked here returns ${place}, Maryland for ${zip}.`;
+      expect(CITY_DATA[city].description, city).toContain(sentence);
+      expect(sourceTable, city).toContain(`| ${sentence} | https://api.zippopotam.us/us/${zip} |`);
+    }
+  });
+
+  it('limits Howard County permit and code advice to confirmed parcels on every Highland and Dayton page', () => {
+    for (const city of AREAS) {
+      expect(CITY_DATA[city].description, city).toContain('For a confirmed Howard County parcel');
+      expect(CITY_DATA[city].faqs?.[0]?.answer, city).toContain('For a confirmed Howard County parcel');
+      for (const service of ['kitchens', 'bathrooms'] as const) {
+        const entry = CONTENT[`${service}-${city}`];
+        expect(entry?.faqs, `${service}-${city}`).toHaveLength(2);
+        for (const faq of entry?.faqs ?? []) {
+          expect(faq.answer, `${service}-${city}: ${faq.question}`).toMatch(/^For a confirmed Howard County parcel/);
+        }
+      }
+    }
+  });
+
   it.each(PAGES)('%s-%s uses the exact H1 and a free site-walk estimate', (service, city, h1) => {
     const entry = CONTENT[`${service}-${city}`];
     expect(entry?.h1).toBe(h1);
