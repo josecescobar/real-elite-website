@@ -11084,12 +11084,12 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Can a Highland homeowner pull the building permit as the contractor?',
         answer:
-          "When a Highland house is the owner's primary residence, that owner may act as the general contractor for a one-family or two-family alteration.",
+          "For a confirmed Howard County parcel in Highland, an owner whose house is their primary residence may act as the general contractor for a one-family or two-family alteration under the county's rules.",
       },
       {
         question: 'Who pulls the plumbing permit for a Highland kitchen water heater?',
         answer:
-          'A plumbing permit for a Highland kitchen water heater has to be pulled by a master plumber, and the county requires an inspection.',
+          'For a confirmed Howard County parcel in Highland, a kitchen water heater plumbing permit must be pulled by a master plumber, and Howard County requires an inspection.',
       },
     ],
     paragraphs: [
@@ -11108,12 +11108,12 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Which plumbing code covers a Highland bathroom?',
         answer:
-          "Howard County's September 7, 2025 plumbing adoption covers a Highland bathroom that changes the plumbing.",
+          "For a confirmed Howard County parcel in Highland, the county's September 7, 2025 plumbing adoption applies to a bathroom alteration that changes the plumbing.",
       },
       {
         question: 'What if the Highland bathroom is on a well and septic?',
         answer:
-          'A Highland bathroom on a private well and septic needs Health Department approval first, and that line is 410-313-6300.',
+          'For a confirmed Howard County parcel in Highland with a private well and septic, contact the Howard County Health Department about approval before bathroom work; its line is 410-313-6300.',
       },
     ],
     paragraphs: [
@@ -11132,12 +11132,12 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Which residential code covers a Dayton kitchen alteration?',
         answer:
-          "Howard County's September 7, 2025 residential code adoption is what a Dayton kitchen alteration is reviewed under.",
+          "For a confirmed Howard County parcel in Dayton, the county's September 7, 2025 residential code adoption applies to a kitchen alteration.",
       },
       {
         question: 'Does the same department inspect a Dayton kitchen?',
         answer:
-          'The department that accepts a Dayton kitchen filing also inspects buildings for code compliance.',
+          'For a confirmed Howard County parcel in Dayton, the Department of Inspections, Licenses and Permits accepts the kitchen filing and inspects buildings for code compliance.',
       },
     ],
     paragraphs: [
@@ -11156,12 +11156,12 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Who answers plumbing questions for a Dayton bathroom?',
         answer:
-          'Plumbing and mechanical questions for a Dayton bathroom go to 410-313-1840. Building questions for that Dayton bathroom can use 410-313-1810.',
+          'For a confirmed Howard County parcel in Dayton, plumbing and mechanical questions about a bathroom can go to 410-313-1840. Building questions can go to 410-313-1810.',
       },
       {
         question: 'Can a Dayton bathroom filing go in on an Energy Saving Day?',
         answer:
-          'Howard County says Energy Saving Days do not stop electronic submissions, so a Dayton bathroom filing can still be sent on those days.',
+          'For a confirmed Howard County parcel in Dayton, Howard County says Energy Saving Days do not stop electronic bathroom permit submissions.',
       },
     ],
     paragraphs: [

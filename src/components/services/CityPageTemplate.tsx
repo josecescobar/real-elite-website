@@ -171,11 +171,11 @@ export default function CityPageTemplate({ city, data }: Props) {
     ? ` ${city.city} sits inside our primary service radius, so on-site visits are typically scheduled within the same week.`
     : '';
 
-  // Maryland county hubs must not list WV/VA/PA and omit Maryland. That
-  // state list reads as a Maryland license caveat. The Virginia Class A
-  // number stays in the county copy; this generated FAQ drops the list.
+  // Maryland pages must not list WV/VA/PA and omit Maryland. That state list
+  // reads as a Maryland license caveat. This covers every Maryland area, not
+  // only the county hubs: town pages like Highland and Dayton showed it too.
   const stateLicenseClause =
-    city.slug === 'montgomery-county-md' || city.slug === 'howard-county-md'
+    city.state === 'MD'
       ? ''
       : ' and are licensed and insured in West Virginia, Virginia and Pennsylvania';
   const localFaqs: { question: string; answer: string }[] = [
