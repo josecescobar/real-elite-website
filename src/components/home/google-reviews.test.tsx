@@ -4,7 +4,7 @@ import TrustBar from './TrustBar';
 import ReviewsIndex from '@/components/reviews/ReviewsIndex';
 import { BUSINESS, SOCIAL_PROOF } from '@/lib/constants';
 import { getFeaturedReviews } from '@/lib/reviews';
-import { aggregateRatingSchema } from '@/lib/social-proof';
+import { aggregateRatingSchema, reviewJsonLdNodes } from '@/lib/social-proof';
 
 afterEach(cleanup);
 
@@ -13,6 +13,11 @@ describe('verified Google proof', () => {
     render(<ReviewsIndex service={null} />);
     expect(screen.getByText('5.0')).toBeInTheDocument();
     expect(screen.getByText('From 7 Google reviews')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Google Reviews' })).toHaveAttribute('href', BUSINESS.social.google);
+    for (const review of getFeaturedReviews()) {
+      expect(screen.getByText(review.author)).toBeInTheDocument();
+      expect(screen.getByText(`“${review.quote}”`)).toBeInTheDocument();
+    }
     expect(document.body.textContent).not.toContain('Iris Fuentes');
     cleanup();
     render(<TrustBar />);
@@ -30,8 +35,10 @@ describe('verified Google proof', () => {
     expect(featured[2].quote).toBe('I have little kids and no longer have to worry about splinters or broken pieces anymore now that I have composite wood installed. This will last forever. Highly recommend them.');
   });
 
-  it('emits the full profile aggregate only with the verification gate enabled', () => {
-    expect(aggregateRatingSchema()).toMatchObject({ '@type': 'AggregateRating', ratingValue: 5.0, reviewCount: 7 });
+  it('emits no rating or review schema even with verified Google proof', () => {
+    expect(SOCIAL_PROOF.verified).toBe(true);
+    expect(aggregateRatingSchema()).toBeUndefined();
+    expect(reviewJsonLdNodes(getFeaturedReviews())).toEqual([]);
     expect(aggregateRatingSchema({ ...SOCIAL_PROOF, verified: false })).toBeUndefined();
   });
 });

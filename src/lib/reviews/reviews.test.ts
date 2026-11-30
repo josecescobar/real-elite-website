@@ -136,7 +136,7 @@ describe('thumbtack reviews', () => {
 
   it('never produces Review or AggregateRating JSON-LD', () => {
     expect(reviewJsonLdNodes(thumbtack)).toEqual([]);
-    expect(reviewJsonLdNodes(REVIEWS)).toHaveLength(3);
+    expect(reviewJsonLdNodes(REVIEWS)).toEqual([]);
     expect(reviewJsonLdNodes(thumbtack.map((r) => ({ ...r, verified: true })))).toEqual([]);
     expect(JSON.stringify(reviewJsonLdNodes(REVIEW_DRAFTS))).not.toContain('AggregateRating');
     expect(JSON.stringify(reviewJsonLdNodes(REVIEW_DRAFTS))).not.toContain('Thumbtack');
@@ -151,12 +151,10 @@ describe('thumbtack reviews', () => {
         date: '2026-01-01',
       },
     ]);
-    expect(googleOnly).toHaveLength(1);
-    expect(googleOnly[0]['@type']).toBe('Review');
+    expect(googleOnly).toEqual([]);
     expect(JSON.stringify(googleOnly)).not.toContain('AggregateRating');
     expect(JSON.stringify(googleOnly)).not.toContain('Thumbtack');
 
-    // AggregateRating uses all seven Google reviews, not the three mirrored excerpts.
-    expect(aggregateRatingSchema()).toMatchObject({ ratingValue: 5.0, reviewCount: 7 });
+    expect(aggregateRatingSchema()).toBeUndefined();
   });
 });

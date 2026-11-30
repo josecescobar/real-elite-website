@@ -4,6 +4,8 @@ import {
   ratingLabel,
   liveBadges,
   aggregateRatingSchema,
+  REVIEW_SCHEMA_ENABLED,
+  reviewJsonLdNodes,
   type SocialProofConfig,
 } from './social-proof';
 import { SOCIAL_PROOF } from './constants';
@@ -83,24 +85,28 @@ describe('aggregateRatingSchema', () => {
     expect(aggregateRatingSchema(base)).toBeUndefined();
   });
 
-  it('emits a valid AggregateRating fragment when verified', () => {
-    expect(aggregateRatingSchema(verified)).toEqual({
-      '@type': 'AggregateRating',
-      ratingValue: 4.9,
-      reviewCount: 127,
-      bestRating: 5,
-      worstRating: 1,
-    });
+  it('is undefined even when verified while review schema is disabled', () => {
+    expect(REVIEW_SCHEMA_ENABLED).toBe(false);
+    expect(aggregateRatingSchema(verified)).toBeUndefined();
   });
 });
 
 describe('live SOCIAL_PROOF config (ships honest by default)', () => {
   it('mirrors the owner-verified Google profile and keeps the verification gate', () => {
     expect(hasVerifiedReviews(SOCIAL_PROOF)).toBe(true);
+    expect(SOCIAL_PROOF.verified).toBe(true);
     expect(ratingLabel()).toEqual({ number: '5.0★', label: '7 Google Reviews' });
-    expect(aggregateRatingSchema()).toEqual({
-      '@type': 'AggregateRating', ratingValue: 5.0, reviewCount: 7, bestRating: 5, worstRating: 1,
-    });
+    expect(aggregateRatingSchema()).toBeUndefined();
     expect(aggregateRatingSchema({ ...SOCIAL_PROOF, verified: false })).toBeUndefined();
+  });
+});
+
+describe('reviewJsonLdNodes', () => {
+  it('emits no schema for verified Google reviews while review schema is disabled', () => {
+    expect(reviewJsonLdNodes([{
+      source: 'google', verified: true, author: 'A. B.',
+      quote: 'Checked against Google.', rating: 5, date: '2026-01-01',
+    }])).toEqual([]);
+    expect(reviewJsonLdNodes([])).toEqual([]);
   });
 });

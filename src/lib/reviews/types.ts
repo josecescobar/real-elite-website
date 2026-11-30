@@ -9,19 +9,15 @@
  *    shown on /reviews and the homepage. Never emitted as JSON-LD.
  *  - `ProjectReview` (src/lib/projects/types.ts) — the review attached to a
  *    project record ("provenance-linked social proof").
- *  - `SOCIAL_PROOF` (src/lib/constants.ts) — the aggregate-rating gate; see
+ *  - `SOCIAL_PROOF` (src/lib/constants.ts) — verified rating display data; see
  *    src/lib/social-proof.ts.
  *
  * INTEGRITY RULE (non-negotiable, inherited from the existing codebase):
- * Review or AggregateRating JSON-LD is emitted ONLY for reviews whose
- * `source` is 'google' AND whose numbers mirror the live Google profile —
- * the same gate `aggregateRatingSchema()` enforces today. JSON-LD stays
- * Google-only. `source: 'thumbtack'` is third-party and may render on-page
- * with a "via Thumbtack" label, but it is never eligible for Review or
- * AggregateRating JSON-LD, even if `verified` is flipped.
- * First-party and project reviews render as visible content, never as
- * self-serving structured data. Google's policy prohibits self-serving
- * review markup; the Google-only gate lives in social-proof.ts.
+ * No Review or AggregateRating JSON-LD is emitted on this business's own
+ * site, including reviews mirrored from Google. Google's policy treats it
+ * as self-serving markup; REVIEW_SCHEMA_ENABLED in social-proof.ts gates
+ * both schema helpers. Verified reviews remain visible on-page, and
+ * Thumbtack reviews render with a "via Thumbtack" label.
  *
  * Public lens: `author` is first name + last initial at most; no contact
  * info, no address. Location is "City, ST" display text plus optional
@@ -32,7 +28,7 @@
  * contract, many consumers — define it before the second system is built").
  */
 
-/** Where a review originated. Determines display treatment and JSON-LD eligibility. */
+/** Where a review originated. Determines display treatment and provenance. */
 export type ReviewSource = 'google' | 'thumbtack' | 'first-party' | 'project';
 
 export type Review = {
@@ -57,10 +53,8 @@ export type Review = {
   source: ReviewSource;
   /**
    * True only after the text and rating were checked against the live Google
-   * Business Profile. Gates Review/AggregateRating JSON-LD together with
-   * `source: 'google'`. First-party, project, and Thumbtack reviews must keep
-   * this false. Thumbtack stays ineligible for JSON-LD even if this flag is
-   * flipped.
+   * Business Profile. This does not enable Review/AggregateRating JSON-LD.
+   * First-party, project, and Thumbtack reviews must keep this false.
    */
   verified: boolean;
   /** Link to the project this review is about — the Review Center's core differentiator. */
