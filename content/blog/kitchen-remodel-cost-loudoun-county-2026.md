@@ -48,7 +48,7 @@ Our [Loudoun kitchen design guide](/blog/luxury-kitchen-renovation-loudoun-north
 
 Loudoun's [Residential Additions and Alterations page](https://www.loudoun.gov/5387/Residential-Additions-and-Alterations) lists an alteration building fee of 1% of construction cost plus $130 for plan review. It also requires structural details and applicable trade permits. This is not a flat fee for every kitchen remodel; ask Building and Development which application fits your work.
 
-For a home inside an incorporated town, that county page requires an approved town zoning permit with the application. A Leesburg mailing address alone does not determine the parcel's jurisdiction.
+According to that county page, an application for a home within an incorporated town must include an approved town zoning permit. The parcel’s jurisdiction cannot be established from a Leesburg mailing address alone.
 
 Ask the permit office and the relevant licensed trades about plumbing, electrical, gas, and mechanical changes. Real Elite does not take electrical work; identify the separately licensed electrical provider and its scope before agreeing to the project.
 
@@ -58,7 +58,7 @@ A new window, exterior vent, or bump-out also deserves an association review che
 
 ### Can I use the national average as my budget?
 
-Use it as context. A quote is useful only when it describes your layout, selections, existing conditions, allowances, and exclusions. Decide which changes are essential before trying to make a design fit a headline average.
+Treat the national average as budget context. A quote is useful only when it describes your layout, selections, existing conditions, allowances, and exclusions. Decide which changes are essential before trying to make a design fit a headline average.
 
 ### What if the kitchen needs more floor area?
 
@@ -70,4 +70,4 @@ Bring preferences and appliance ideas, but keep irreversible purchases until dim
 
 ## Start with the room you have
 
-Bring a rough floor plan, photos, your appliance list, and the changes you want most. [Schedule a design consultation](/design-consultation) and review our [kitchen remodeling service](/services/kitchens) to start that conversation. Local pages: [kitchen remodel Ashburn VA](/services/kitchens/ashburn-va), [kitchen remodeling in Leesburg](/services/kitchens/leesburg-va), and [kitchen remodeling across Loudoun County](/services/kitchens/loudoun-county-va). Town pages: [Ashburn kitchen planning and budget references](/service-areas/ashburn-va/kitchens) and [kitchen renovation in Leesburg](/service-areas/leesburg-va/kitchens).
+Prepare for the conversation with photos, a rough floor plan, a list of appliances, and your most wanted changes. [Schedule a design consultation](/design-consultation) and review our [kitchen remodeling service](/services/kitchens) to start that conversation. Local pages: [kitchen remodel Ashburn VA](/services/kitchens/ashburn-va), [kitchen remodeling in Leesburg](/services/kitchens/leesburg-va), and [kitchen remodeling across Loudoun County](/services/kitchens/loudoun-county-va). Town pages: [Ashburn kitchen planning and budget references](/service-areas/ashburn-va/kitchens) and [kitchen renovation in Leesburg](/service-areas/leesburg-va/kitchens).
