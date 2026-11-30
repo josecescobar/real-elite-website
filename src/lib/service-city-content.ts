@@ -799,7 +799,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
         links: [
           {
             href: "/service-areas/ashburn-va/kitchens",
-            label: "Ashburn kitchen planning and budget references"
+            label: "Planning an Ashburn kitchen: scope and budget notes"
           },
           {
             href: "/permit-guides/loudoun-county-va",
