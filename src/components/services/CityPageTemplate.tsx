@@ -455,6 +455,16 @@ export default function CityPageTemplate({ city, data }: Props) {
                 </details>
               </div>
 
+              {data.relatedLinks && (
+                <nav aria-label="Local project resources" className="flex flex-wrap gap-3">
+                  {data.relatedLinks.map((link) => (
+                    <Link key={link.href} href={link.href} className="text-brand-red font-semibold hover:underline">
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+              )}
+
               <TownServiceLinksForTown townSlug={city.slug} />
 
               {city.slug === 'loudoun-county-va' && <OutdoorLivingInspiration />}

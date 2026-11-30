@@ -198,12 +198,19 @@ export default async function TownServiceRoute({
                 title={`${serviceNav.title} in ${area.city}.`}
               />
               <div className="mt-7 space-y-5">
-                {combo.paragraphs.map((paragraph) => (
+                {(page.planningParagraphs ?? combo.paragraphs).map((paragraph) => (
                   <p key={paragraph.slice(0, 48)} className="text-charcoal-700 text-base md:text-lg leading-relaxed">
                     {paragraph}
                   </p>
                 ))}
               </div>
+              {page.serviceLinkLabel && (
+                <p className="mt-6">
+                  <Link href={canonicalPath} className="text-brand-red font-semibold hover:underline">
+                    {page.serviceLinkLabel}
+                  </Link>
+                </p>
+              )}
               <PermitGuideLink areaSlug={page.townSlug} />
             </div>
 

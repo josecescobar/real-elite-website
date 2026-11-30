@@ -288,6 +288,16 @@ export default async function PermitGuidePage({ params }: Props) {
             </dl>
           </section>
 
+          {guide.relatedServices && (
+            <nav aria-label="Related remodeling services" className="mb-10 flex flex-wrap gap-3">
+              {guide.relatedServices.map((link) => (
+                <Link key={link.href} href={link.href} className="text-brand-red font-semibold hover:underline">
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          )}
+
           {/* Sources */}
           <section aria-labelledby="sources" className="mb-14">
             <h2 id="sources" className="font-heading text-xl font-extrabold text-navy-800 mb-3">

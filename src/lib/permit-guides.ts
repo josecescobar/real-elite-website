@@ -71,6 +71,8 @@ export type CountyPermitGuide = {
   areaSlugs: readonly string[];
   /** Existing /blog slugs worth reading next. */
   relatedPosts: readonly string[];
+  /** Related service pages, with their jurisdiction stated in the anchor. */
+  relatedServices?: readonly { href: string; label: string }[];
 };
 
 const PUBLISHED = '2026-10-11';
@@ -343,6 +345,7 @@ export const PERMIT_SOURCES: readonly PermitSource[] = [
 
 const FAIRFAX: CountyPermitGuide = {
   slug: 'fairfax-county-va',
+  relatedServices: [{ href: '/services/basements/fairfax-va', label: 'Basement remodeling inside the City of Fairfax (separate city permits)' }],
   county: 'Fairfax County',
   state: 'VA',
   stateName: 'Virginia',
@@ -689,9 +692,8 @@ const LOUDOUN: CountyPermitGuide = {
   state: 'VA',
   stateName: 'Virginia',
   h1: 'Do I Need a Permit to Remodel in Loudoun County, VA?',
-  seoTitle: 'Loudoun County Remodel Permits: Deck, Basement, Bath',
-  description:
-    'Which Loudoun County remodels need a permit: decks, basements, additions, kitchens, baths, roofs. County vs. town zoning, the LandMARC steps, and the HOA note.',
+  seoTitle: "Loudoun County VA Permits: LandMARC, Town Zoning & HOA",
+  description: "Check Loudoun deck and basement permits, LandMARC filing steps, town zoning before county approval, and separate HOA review for exterior changes.",
   cardBlurb:
     'Every deck needs building and zoning permits. Basements and additions do too. Inside the seven towns, town zoning comes first.',
   keywords: [
@@ -862,9 +864,8 @@ const MONTGOMERY: CountyPermitGuide = {
   state: 'MD',
   stateName: 'Maryland',
   h1: 'Do I Need a Permit to Remodel in Montgomery County, MD?',
-  seoTitle: 'Montgomery County Remodel Permits: Deck, Basement, Bath',
-  description:
-    'Which Montgomery County, MD remodels need a permit: decks, basements, baths, kitchens, fences, sheds. DPS vs. Rockville and Gaithersburg, WSSC, HOA, and HAWP.',
+  seoTitle: "Montgomery County MD Permits: DPS, WSSC & City Rules",
+  description: "Find Montgomery County, MD deck, basement, fence, and shed permit rules, plus DPS, WSSC, city jurisdiction, and historic approval steps.",
   cardBlurb:
     'Decks, fences, sheds, and basement alterations need a DPS permit. Roof covering, siding, and window swaps that keep the same opening usually don’t. Plumbing goes through WSSC Water.',
   keywords: [
@@ -1065,9 +1066,8 @@ const HOWARD: CountyPermitGuide = {
   state: 'MD',
   stateName: 'Maryland',
   h1: 'Do I Need a Permit to Remodel in Howard County, MD?',
-  seoTitle: 'Howard County Remodel Permits: Deck, Basement, Bath',
-  description:
-    'Learn which Howard County, MD remodels need a permit, from decks and basements to sheds and fences. DILP handles permits for Ellicott City and Columbia.',
+  seoTitle: "Howard County MD Permits: Decks, Basements & Exemptions",
+  description: "Find Howard County deck and basement permit rules, repair exemptions, the DILP office, and filing steps for Columbia and Ellicott City.",
   cardBlurb:
     'Nearly every deck needs a permit, and so do basement finishes and additions. Small sheds and deck-board swaps don’t. One county office covers Ellicott City and Columbia.',
   keywords: [
@@ -1218,9 +1218,8 @@ const FREDERICK: CountyPermitGuide = {
   state: 'MD',
   stateName: 'Maryland',
   h1: 'Do I Need a Permit to Remodel in Frederick County, MD?',
-  seoTitle: 'Frederick County Remodel Permits: Deck, Basement, Bath',
-  description:
-    'Learn which Frederick County, MD remodels need a permit, from decks and basements to additions and sheds. The City of Frederick issues its own building permits.',
+  seoTitle: "Frederick County MD Permits: County, City or Town?",
+  description: "Check Frederick County, MD deck and basement permit rules, expedited review eligibility, and when Frederick city or Mount Airy issues the permit.",
   cardBlurb:
     'Decks need a permit even for a same-size replacement. Cosmetic work doesn’t. The City of Frederick and Mount Airy run their own permits.',
   keywords: [
