@@ -172,3 +172,13 @@ Prince William County Development Services says the Town of Haymarket processes 
 | Sentence in the copy | URL opened | Quoted line |
 |---|---|---|
 | Ellicott City | https://www2.census.gov/geo/docs/reference/codes2020/place/st24_md_place2020.txt | "Ellicott City CDP" "CENSUS DESIGNATED PLACE" "Howard County" |
+
+## Round 21 deck additions — reused repo source (2026-11-30)
+
+The following copy and navigation reuse the Howard County repair guidance quoted in this table. No new external lookup was performed.
+
+| Sentence in the copy | URL opened | Quoted line |
+|---|---|---|
+| Howard County describes a board-only replacement that leaves the structural undercarriage as ordinary repair. | https://www.howardcountymd.gov/inspections-licenses-permits | "No, this is considered ordinary repair and a permit is not required. If you just replace the decking boards and not the structural under carriage, then a permit would not be required to do this type of work." |
+| Keep a board replacement and a framing change as separate decisions when reviewing the county permit guide. | https://www.howardcountymd.gov/inspections-licenses-permits | "No, this is considered ordinary repair and a permit is not required. If you just replace the decking boards and not the structural under carriage, then a permit would not be required to do this type of work." |
+| Howard County deck permits and repair exemptions | https://www.howardcountymd.gov/inspections-licenses-permits | "No, this is considered ordinary repair and a permit is not required. If you just replace the decking boards and not the structural under carriage, then a permit would not be required to do this type of work." |

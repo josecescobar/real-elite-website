@@ -788,6 +788,26 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       'The kitchen cost guide on this site cites HomeAdvisor national figures: a typical range of $14,589 to $41,559, an average of $26,945, and a total makeover of $65,000 to $130,000 or more. Those are national figures, not an Ashburn quote. Cabinets, counters, appliances, and any wall or trade move are separate lines on the written estimate.',
       'Cabinet lead time is named in the estimate before demo. The written estimate is the number for the house.',
     ],
+    sections: [
+      {
+        id: "ashburn-kitchen-planning",
+        title: "From an Ashburn kitchen plan to a written scope",
+        paragraphs: [
+          "For the site visit, separate the cabinet and counter choices from changes to walls, plumbing locations, or exterior openings. That gives us a scope to measure against the house before pricing the work.",
+          "Our Ashburn planning page groups the published budget references and local approval questions. Use this service page when you are ready to discuss the layout and request a free written estimate."
+        ],
+        links: [
+          {
+            href: "/service-areas/ashburn-va/kitchens",
+            label: "Planning an Ashburn kitchen: scope and budget notes"
+          },
+          {
+            href: "/permit-guides/loudoun-county-va",
+            label: "Loudoun kitchen alteration permit guide"
+          }
+        ]
+      }
+    ],
   },
 
   'kitchens-loudoun-county-va': {
@@ -906,6 +926,29 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       "Every finished basement needs a Loudoun County building and zoning application, plus trade permits for electrical, plumbing, mechanical, and gas when those systems are in the job. Typical Finished Basement Details can stand in for custom drawings unless the job alters a load-bearing wall, an exterior wall, a beam, or a column. Published Typical fees are 1% of construction cost excluding those trades, with a $65 minimum. Full plans add a published $130 plan review fee. A kitchen in the basement adds a published $165 zoning fee. A bedroom needs an emergency egress window; that opening is exterior work.",
       "A county permit is not HOA approval. We file the association packet in parallel when we cut a new window or door. Brambleton reviews essentially all exterior changes; the Covenants Committee typically meets the second Monday, applications due 9:00 AM Friday ten days prior, decision letters usually 5–7 business days after. Broadlands needs Modifications Subcommittee written consent before visible exterior work; applications due noon Wednesday one week prior. For One Loudoun and Ashburn Farm we use the current packet. Moisture comes first.",
       "What you get is the paperwork product: Typical vs full plans, which association reviews the lot, and the LandMARC set plus the ARC packet when egress is in play. County inspections: trade rough-ins before building framing, insulation before cover, then finals. We install to the Virginia Uniform Statewide Building Code and the approved Typical Detail or stamped plans, and document each inspection.",
+    ],
+    sections: [
+      {
+        id: "ashburn-cost",
+        title: "Plan the Ashburn basement budget around the rooms",
+        paragraphs: [
+          "An Ashburn basement with a family room, a bath, or a kitchen is a different estimate in each case. Mark those rooms on a sketch before comparing the third-party ranges in our cost article; those figures provide context rather than a price for your property."
+        ],
+        links: [
+          {
+            href: "/blog/basement-remodeling-cost-ashburn-leesburg-2026",
+            label: "Ashburn and Leesburg basement remodeling cost guide"
+          },
+          {
+            href: "/permit-guides/loudoun-county-va",
+            label: "Loudoun finished-basement permit checklist"
+          },
+          {
+            href: "/services/basements/northern-virginia",
+            label: "Compare Northern Virginia basement locations"
+          }
+        ]
+      }
     ],
   },
 
@@ -1083,7 +1126,31 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       "Frederick, Maryland is the strongest basement-finishing market in our service area. The combination of Frederick County's housing stock — most newer homes in Ballenger Creek, Urbana, Jefferson, and New Market have full unfinished basements as standard construction — and the local demand for additional living space at a fraction of an addition's cost makes basement finishing one of the highest-ROI projects a Frederick homeowner can build.",
       "Real Elite Contracting builds Frederick basements built to pass inspection. Moisture control comes first — sump pump verification, perimeter waterproofing assessment, vapor barrier installation under any framing — because the cheap shortcut on moisture is what creates mold problems in year three. Then code-compliant framing with proper egress windows where required. We coordinate the licensed electrician and plumber for rough-in under Frederick County rules and the licensed HVAC contractor for an extension or a dedicated mini-split, and we schedule their inspections, then the insulation and drywall that turn raw space into living space.",
       "Typical Frederick basement-finishing scope in 2026 runs $35,000–$85,000 depending on square footage and feature mix. Standard finished family room with full bath, wet bar, and laundry rough-in lands around $55,000–$70,000. In-law suites with full kitchens, bedrooms, and accessible bathrooms run higher. We provide detailed line-item estimates with everything broken out — framing, electrical, plumbing, HVAC, insulation, drywall, flooring, finishes — so you see exactly where the budget goes.",
-      "Frederick County permits and inspections are required for any basement finishing work — framing, electrical, plumbing, mechanical, final. The inspector sequence matters; we coordinate it so trades don't lose days waiting on each other. Discuss site supervision, communication, and cleanup arrangements during the estimate. Egress windows, fire-blocking, and the other code requirements that separate properly finished basements from problem basements are non-negotiable in our work.",
+      "Basement finishing requires permits and inspections — framing, electrical, plumbing, mechanical, final — through the office serving the property. The City of Frederick issues building permits within city limits; outside the City of Frederick and Mount Airy, building permits go through Frederick County. The inspector sequence matters; we coordinate it so trades don't lose days waiting on each other. Cover supervision, homeowner updates, and daily cleanup for the Frederick basement at the site visit. Egress windows, fire-blocking, and the other code requirements that separate properly finished basements from problem basements are non-negotiable in our work.",
+    ],
+    faqs: [{question: "Does a Frederick basement use the city or county building office?", answer: "Inside the City of Frederick, the city issues building permits for the lower level. Frederick County handles county parcels outside the municipalities that issue their own permits, so establish the property boundary before using the county basement checklist."}],
+    sections: [
+      {
+        id: "frederick-permit-planning",
+        title: "Frederick basement approvals and room choices",
+        paragraphs: [
+          "The county guide lists a basement finish without a kitchen as eligible for expedited review. Confirm that route with the permit office for the property before assuming a room layout qualifies."
+        ],
+        links: [
+          {
+            href: "/permit-guides/frederick-county-md",
+            label: "Frederick County and city permit routing"
+          },
+          {
+            href: "/blog/frederick-md-home-improvement-permits-costs-2026",
+            label: "Frederick remodeling permits and cost planning"
+          },
+          {
+            href: "/service-areas/frederick-md",
+            label: "Frederick remodeling services"
+          }
+        ]
+      }
     ],
   },
 
@@ -1095,13 +1162,8 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
   // va" 70/mo $132 CPC — against every town-level basement term in the same
   // market sitting below the reporting floor bar Alexandria and McLean.
   //
-  // FAIRFAX COUNTY IS COVERED IN PROSE, NOT AS AN H2. §3.2 of the altitude doc
-  // specified a Fairfax County H2 here; ComboContent has no headings, and
-  // adding a `sections` shape for a single consumer buys an abstraction the
-  // rest of the map would not use. Fairfax County is named substantively in
-  // three of the four paragraphs instead. Whether the "fairfax va" query
-  // follows this page is a Phase 5 read, and the doc already gates a dedicated
-  // /services/basements/fairfax-va page on that answer.
+  // Round 21 adds jurisdiction guidance and a directory of the published
+  // Virginia basement pages; local entries retain their own permit scope.
   //
   // Every figure below is an endpoint this site already publishes: $55,000 is
   // the low end of the Burke range, $400,000+ the high end of Great Falls.
@@ -1127,6 +1189,169 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     // page and that is a research question. Different intent, so linking it
     // adds a reason to stay rather than a competing landing page.
     relatedGuideSlugs: ['luxury-basement-finishing-loudoun-northern-virginia-2026'],
+    sections: [
+      {
+        id: "additional-virginia-basements",
+        title: "Additional Virginia basement locations",
+        paragraphs: [
+          "Considering a lower level in one of these Virginia communities? Use the matching service information below to prepare questions for the house, rather than carrying a Fairfax or Loudoun filing assumption into a different jurisdiction."
+        ],
+        links: [
+          { href: "/services/basements/delaplane-va", label: "Delaplane basement remodeling" },
+          {
+            href: "/services/basements/berryville-va",
+            label: "Berryville basement remodeling"
+          },
+          {
+            href: "/services/basements/the-plains-va",
+            label: "The Plains basement remodeling"
+          },
+          {
+            href: "/services/basements/upperville-va",
+            label: "Upperville basement remodeling"
+          },
+          {
+            href: "/services/basements/marshall-va",
+            label: "Marshall basement remodeling"
+          },
+          {
+            href: "/services/basements/warrenton-va",
+            label: "Warrenton basement remodeling"
+          }
+        ]
+      },
+      {
+        id: "local-basement-pages",
+        title: "Northern Virginia basement finishing by location",
+        paragraphs: [
+          "Find basement finishing by community or county below. Compare the local scope and permit context, then confirm the jurisdiction for your property before choosing an application."
+        ],
+        links: [
+          {
+            href: "/services/basements/leesburg-va",
+            label: "Basement finishing in Leesburg"
+          },
+          {
+            href: "/services/basements/ashburn-va",
+            label: "Basement finishing in Ashburn"
+          },
+          {
+            href: "/services/basements/loudoun-county-va",
+            label: "Basement finishing in Loudoun County"
+          },
+          {
+            href: "/services/basements/purcellville-va",
+            label: "Basement finishing in Purcellville"
+          },
+          {
+            href: "/services/basements/lansdowne-va",
+            label: "Basement finishing in Lansdowne"
+          },
+          {
+            href: "/services/basements/waterford-va",
+            label: "Basement finishing in Waterford"
+          },
+          {
+            href: "/services/basements/hamilton-va",
+            label: "Basement finishing in Hamilton"
+          },
+          {
+            href: "/services/basements/mclean-va",
+            label: "Basement finishing in McLean"
+          },
+          {
+            href: "/services/basements/alexandria-va",
+            label: "Basement finishing in Alexandria"
+          },
+          {
+            href: "/services/basements/vienna-va",
+            label: "Basement finishing in Vienna"
+          },
+          {
+            href: "/services/basements/great-falls-va",
+            label: "Basement finishing in Great Falls"
+          },
+          {
+            href: "/services/basements/reston-va",
+            label: "Basement finishing in Reston"
+          },
+          {
+            href: "/services/basements/arlington-va",
+            label: "Basement finishing in Arlington"
+          },
+          {
+            href: "/services/basements/catharpin-va",
+            label: "Basement finishing in Catharpin"
+          },
+          {
+            href: "/services/basements/broad-run-va",
+            label: "Basement finishing in Broad Run"
+          },
+          {
+            href: "/services/basements/fairfax-va",
+            label: "Basement finishing in Fairfax"
+          },
+          {
+            href: "/services/basements/dunn-loring-va",
+            label: "Basement finishing in Dunn Loring"
+          },
+          {
+            href: "/services/basements/fairfax-station-va",
+            label: "Basement finishing in Fairfax Station"
+          },
+          {
+            href: "/services/basements/oakton-va",
+            label: "Basement finishing in Oakton"
+          },
+          {
+            href: "/services/basements/clifton-va",
+            label: "Basement finishing in Clifton"
+          },
+          {
+            href: "/services/basements/fort-hunt-va",
+            label: "Basement finishing in Fort Hunt"
+          },
+          {
+            href: "/services/basements/falls-church-va",
+            label: "Basement finishing in Falls Church"
+          },
+          {
+            href: "/services/basements/annandale-va",
+            label: "Basement finishing in Annandale"
+          },
+          {
+            href: "/services/basements/springfield-va",
+            label: "Basement finishing in Springfield"
+          },
+          {
+            href: "/services/basements/bluemont-va",
+            label: "Basement finishing in Bluemont"
+          }
+        ]
+      },
+      {
+        id: "permit-jurisdictions",
+        title: "Choose the permit office before the room layout",
+        paragraphs: [
+          "A Northern Virginia basement plan starts with the property boundary: Loudoun uses LandMARC, while Fairfax County applications go to Land Development Services through PLUS. The independent cities of Fairfax and Falls Church have separate permit offices.",
+          "Use the local page below to narrow the scope to your address, then bring the room list, any prior permit records, and questions about moisture or bedroom escape to a free site visit."
+        ],
+        links: [
+          {
+            href: "/permit-guides/fairfax-county-va",
+            label: "Fairfax County permit requirements"
+          },
+          {
+            href: "/permit-guides/loudoun-county-va",
+            label: "Loudoun basement and zoning requirements"
+          },
+          {
+            href: "/permit-guides/falls-church-city-of-fairfax-va",
+            label: "Fairfax City and Falls Church permit offices"
+          }
+        ]
+      }
+    ],
   },
 
   // ── PURCELLVILLE, VA ─────────────────────────────────────────────────────
@@ -4751,7 +4976,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Who permits basement finishing in the City of Fairfax?',
         answer:
-          'The Office of Code Administration, 10455 Armstrong Street, Suite 208, phone (703) 385-7830. A residential building permit covers alterations. The city inspects renovations and major repairs.',
+          'The Office of Code Administration, 10455 Armstrong Street, Suite 208, phone (703) 385-7830. Alterations in the City of Fairfax fall under a residential building permit. The city inspects renovations and major repairs. A basement inside the independent City of Falls Church goes to that city’s permit office. For a Fairfax County property, start with county Land Development Services; inside the City of Fairfax, contact city Code Administration. Establish the parcel’s jurisdiction before selecting an application.',
       },
       {
         question: 'Does a Fairfax lower level use the city or the county permit office?',
@@ -4770,6 +4995,33 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       'A City of Fairfax lower level can be planned from $55,000. That figure is a planning reference, not a quote for this house. The city fee for repairs and alterations is $93.60 plus 1% of the project cost over $1,000. That is a city fee, not the project price. The price is a free written estimate after a site walk.',
     ],
     sections: [
+      {
+        id: "jurisdiction",
+        title: "Fairfax basement remodeling: city, county, or Falls Church?",
+        paragraphs: [
+          "A Fairfax mailing address can describe a city property or a county property, including within ZIPs 22030, 22031, and 22032. This service page covers the City of Fairfax; the county guide explains the separate PLUS application path for county parcels.",
+          "For a Fairfax County basement finish, Land Development Services requires a building permit, with trade permits where the scope calls for them. Vienna and Clifton add town review, while the City of Fairfax and the City of Falls Church operate their own permit offices.",
+          "At the site visit, we review the stair, existing openings, moisture concerns, and the intended rooms together. A family room and a lower level intended for sleeping need different questions settled before a finish list becomes a written scope."
+        ],
+        links: [
+          {
+            href: "/permit-guides/fairfax-county-va",
+            label: "Fairfax County basement permits and town review"
+          },
+          {
+            href: "/permit-guides/falls-church-city-of-fairfax-va",
+            label: "City of Fairfax and Falls Church permit guide"
+          },
+          {
+            href: "/services/basements/northern-virginia",
+            label: "Northern Virginia basement finishing hub"
+          },
+          {
+            href: "/service-areas/fairfax-county-va",
+            label: "Fairfax County remodeling service area"
+          }
+        ]
+      },
       {
         id: 'cost',
         title: 'Cost',
@@ -7291,7 +7543,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Who permits basement finishing in Columbia, MD?',
         answer:
-          'Howard County questions go to 3430 Courthouse Drive, Ellicott City, MD 21043, phone 410-313-2455. Howard County questions for the parcel go to 3430 Courthouse Drive, Ellicott City, MD 21043, phone 410-313-2455.',
+          'For questions about the Columbia basement parcel, contact Howard County at 3430 Courthouse Drive, Ellicott City, MD 21043, or call 410-313-2455. For Columbia Association assessed property, an exterior change is a village approval question as well as a Howard County permit question. Identify the village and describe the proposed opening before treating the county filing as the entire approval process.',
       },
       {
         question: 'What is checked before a Columbia lower level is finished?',
@@ -7310,6 +7562,27 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       "A Columbia lower level in Harper's Choice or Wilde Lake can be planned from $55,000. That figure is a planning reference, not a quote for this house. The price is a free written estimate after a site walk.",
     ],
     sections: [
+      {
+        id: "columbia-room-plan",
+        title: "Columbia lower-level planning before finishes",
+        paragraphs: [
+          "Bring the village name and any records for earlier basement work to the Columbia site visit. We can review the stair, moisture, and intended use together, then separate interior work from an exterior opening that needs its own approval questions."
+        ],
+        links: [
+          {
+            href: "/permit-guides/howard-county-md",
+            label: "Howard County basement permit requirements"
+          },
+          {
+            href: "/service-areas/columbia-md",
+            label: "Columbia village and remodeling information"
+          },
+          {
+            href: "/services/basements/ellicott-city-md",
+            label: "Ellicott City basement service page"
+          }
+        ]
+      },
       {
         id: 'cost',
         title: 'Cost',
@@ -8550,6 +8823,10 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     townTaggedPhotosOnly: true,
     faqs: [
       {
+        question: "What should I bring to an Ellicott City deck site visit?",
+        answer: "Bring any drawings for the existing Ellicott City deck and identify whether you want boards replaced or a different frame, stair, or layout. Howard County describes a board-only replacement that leaves the structural undercarriage as ordinary repair."
+      },
+      {
         question: 'How deep is frost protection for an Ellicott City deck?',
         answer:
           'An Ellicott City deck on a Howard County parcel, when it is attached to the house, needs frost protection thirty inches into the ground, and Howard County allows more than one footing method for that depth.',
@@ -8564,6 +8841,29 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       'An Ellicott City deck layout follows the stair, the ledger, and the yard we measure.',
       'Deck lighting that needs a circuit belongs to an electrician. The Ellicott City ledger and stair are checked on the house before framing starts.',
       'The Ellicott City deck number comes from a free written estimate after a site walk.',
+    ],
+    sections: [
+      {
+        id: "ellicott-deck-scope",
+        title: "Separate deck repairs from a new Ellicott City layout",
+        paragraphs: [
+          "We measure the ledger connection, stairs, and yard before writing the Ellicott City deck scope. Keep a board replacement and a framing change as separate decisions when reviewing the county permit guide."
+        ],
+        links: [
+          {
+            href: "/permit-guides/howard-county-md",
+            label: "Howard County deck permits and repair exemptions"
+          },
+          {
+            href: "/services/outdoor-living/ellicott-city-md",
+            label: "Ellicott City outdoor living options"
+          },
+          {
+            href: "/service-areas/ellicott-city-md",
+            label: "Ellicott City remodeling service area"
+          }
+        ]
+      }
     ],
   },
   'outdoor-living-ellicott-city-md': {
@@ -9589,6 +9889,10 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     relatedGuideSlugs: ['montgomery-county-residential-fast-track-review'],
     faqs: [
       {
+        question: "What happens if an Olney outdoor project includes a screened porch?",
+        answer: "Montgomery County’s residential fast track excludes a screened porch. Put that structure on the Olney scope before discussing review eligibility; a small detached shed and a screened porch do not use the same eligibility test."
+      },
+      {
         question: 'Where can an Olney fence skip the usual setback?',
         answer:
           'Deer fencing skips the building-line and setback rules in an agricultural zone and in a rural residential zone. On property that is neither agricultural nor rural residential, that fencing skips those rules only behind the front wall of the house, and the skip does not apply when the lot adjoins a national historical park. A wall or fence must not sit in a required drainage, utility, or similar easement unless the agency with jurisdiction over that easement approves it.',
@@ -9613,6 +9917,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
         ],
         links: [
           { href: '/service-areas/olney-md', label: 'Olney service area' },
+          { href: '/permit-guides/montgomery-county-md', label: 'Montgomery County outdoor project permits' },
           { href: '/services/additions/olney-md', label: 'Olney additions' },
           { href: '/services/decks/olney-md', label: 'Olney decks' },
           {

@@ -719,6 +719,8 @@ export type CityDataEntry = {
   seoTitle?: string;
   seoDescription?: string;
   seoH1?: string;
+  /** Authored links to related services and permit resources. */
+  relatedLinks?: readonly { href: string; label: string }[];
 };
 
 export const CITY_DATA: Record<string, CityDataEntry> = {
@@ -1148,6 +1150,7 @@ export const CITY_DATA: Record<string, CityDataEntry> = {
     marketEmphasis: ['basements', 'kitchens', 'bathrooms', 'decks', 'additions', 'remodeling'],
   },
   'ashburn-va': {
+    relatedLinks: [{ href: '/services/kitchens/ashburn-va', label: 'Kitchen remodeling in Ashburn: scope and free estimate' }],
     description:
       'Ashburn is unincorporated Loudoun County. Old Ashburn is the crossroads on Ashburn Road, where the Ashburn Colored School still stands. It is a one-room schoolhouse built about 1892 that taught Black students in grades 1 to 7 until 1958 and was restored by students beginning in 2016. The Virginia Department of Historic Resources placed a marker there in 2017. Most of the housing is 1990s through 2010s production and custom homes on public water and sewer, with unfinished basements and builder-grade kitchens and primary baths. Brambleton, Broadlands, Ashburn Farm, One Loudoun, Loudoun Valley Estates, and Belmont Greene are the communities we serve in Ashburn. The Metro Silver Line\'s Ashburn station opened on November 15, 2022 as the western end of the line, the same day as the Loudoun Gateway and Dulles Airport stations. Building and zoning run through LandMARC, and nearly every master-planned community also requires HOA architectural review. A county permit is not HOA approval. The drive from Martinsburg is Route 9 to Leesburg, then Route 7 east. Real Elite remodels basements, kitchens, primary suites, outdoor living, and additions.',
     neighborhoods: ['Brambleton', 'Broadlands', 'Ashburn Farm', 'One Loudoun', 'Loudoun Valley Estates', 'Belmont Greene'],
@@ -1170,6 +1173,7 @@ export const CITY_DATA: Record<string, CityDataEntry> = {
    * homeowner reads before a six-figure decision.
    */
   'northern-virginia': {
+    relatedLinks: [{ href: '/services/basements/northern-virginia', label: 'Basement finishing across Northern Virginia' }, { href: '/services/basements/fairfax-va', label: 'Basement remodeling in the City of Fairfax' }],
     description:
       "Northern Virginia is the largest remodeling market Real Elite Contracting serves, and the one where the work is most often a lower level. Fairfax and Loudoun counties and the city of Alexandria hold a housing stock built largely between the 1960s and the 2000s, much of it on full-height unfinished basements. Prince William's western communities — Haymarket, Gainesville, and Bristow — are newer planned neighborhoods along I-66 and Route 15. Homeowners search for a Northern Virginia or county contractor first and narrow down afterwards. Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. Real Elite Contracting is licensed in West Virginia, Virginia and Pennsylvania, and works this market from its Eastern Panhandle base. The drive from Martinsburg is Route 9 to Leesburg, then Route 7, Route 15, or Route 28 onto I-66.",
     neighborhoods: [
@@ -1191,6 +1195,7 @@ export const CITY_DATA: Record<string, CityDataEntry> = {
 
   /* ---------- Fairfax County, VA ---------- */
   'fairfax-county-va': {
+    relatedLinks: [{ href: '/services/basements/fairfax-va', label: 'City of Fairfax basement remodeling: separate city jurisdiction' }, { href: '/services/basements/northern-virginia', label: 'Northern Virginia basement service directory' }],
     description:
       "Fairfax County building permits go through Land Development Services, including inside the towns of Vienna and Clifton. Vienna reviews its own zoning and site plans; the county is the building official. Inside Clifton, a project needs a town use permit, a certificate of appropriateness from the Clifton Architectural Review Board, and the mayor's signature before Land Development Services will accept the building permit. Outside those towns, county zoning and the building permit are both Fairfax County's. Planned communities such as Reston and Burke Centre also require their own architectural review. A county permit is not HOA approval. Where a lot is on a private well or septic system, a bedroom addition also needs Fairfax County Health Department approval before the building permit. The housing runs from McLean and Great Falls estates to Vienna and Oakton colonials, Dunn Loring near the Metro, Fort Hunt along the parkway, and larger-lot houses in Fairfax Station and Clifton. The drive from Martinsburg is Route 9 to Leesburg, then Route 7, or Route 7 to Route 28 and I-66. ZIP codes served: 22101 and 22102 McLean, 22066 Great Falls, 22180, 22181, and 22182 Vienna, 22124 Oakton, 22027 Dunn Loring, 22039 Fairfax Station, 20124 Clifton, 22308 Fort Hunt, 20190, 20191, and 20194 Reston, and 22015 Burke.\n\nFairfax is a market Real Elite already takes by conversation. The three project types are kitchens, primary baths, and lower levels. Virginia Class A Contractor 2705198604 (HIC). Call (681) 534-5515. The call and the first site visit are at no charge.",
     neighborhoods: [
@@ -1322,6 +1327,29 @@ export const CITY_DATA: Record<string, CityDataEntry> = {
     marketEmphasis: ['basements', 'kitchens', 'bathrooms', 'decks', 'additions', 'remodeling'],
   },
   'sterling-va': {
+    seoTitle: 'Basement Remodeler in Sterling VA | Real Elite',
+    seoH1: 'Basement Remodeling in Sterling, VA',
+    seoDescription: 'Basement remodeling in Sterling, VA: room planning, Loudoun LandMARC permits, and HOA review for exterior openings. Sterling site visits are free.',
+    faqs: [
+      {
+        question: 'Where does a Sterling basement permit application go?',
+        answer: 'Sterling is unincorporated Loudoun County, so a finished-basement application uses LandMARC for county building and zoning review. Check the Loudoun permit guide against the rooms and openings proposed for your Sterling house.',
+      },
+      {
+        question: 'Does a Sterling basement window change involve the HOA?',
+        answer: 'A new exterior opening in Cascades, Countryside, or another Sterling association is a separate architectural review question. Confirm the association packet alongside the county application before treating an egress change as interior work.',
+      },
+      {
+        question: 'How do I start a Sterling basement remodeling estimate?',
+        answer: 'List the rooms you want, gather any earlier basement drawings, and flag moisture or stair concerns for the free Sterling site visit. We use the house and those priorities to prepare a written estimate; the nearby Ashburn cost guide is a planning reference.',
+      },
+    ],
+    relatedLinks: [
+      { href: '/services/basements/northern-virginia', label: 'Northern Virginia basement finishing hub' },
+      { href: '/services/basements/ashburn-va', label: 'Ashburn basement remodeling service' },
+      { href: '/permit-guides/loudoun-county-va', label: 'Loudoun basement permits and HOA review' },
+      { href: '/blog/basement-remodeling-cost-ashburn-leesburg-2026', label: 'Nearby Ashburn and Leesburg basement cost references' },
+    ],
     description:
       'Sterling is an unincorporated community in eastern Loudoun, between Route 7 and Route 28. Sterling Park dates from the early 1960s. Later planned communities — Cascades, Potomac Falls, Sugarland Run, Countryside, and Lowes Island — are mostly 1980s through 2000s houses on public water and sewer. Several of those communities require HOA architectural review for exterior work, separate from the county permit through LandMARC. Older Sterling Park houses are the ones most often opened up for a new kitchen, a primary suite, or a finished lower level. The drive from Martinsburg is Route 9 to Leesburg, then Route 7 east. Real Elite remodels basements, kitchens, primary suites, outdoor living, and additions.',
     neighborhoods: ['Sterling Park', 'Cascades', 'Potomac Falls', 'Sugarland Run', 'Countryside', 'Lowes Island'],

@@ -42,6 +42,9 @@ export type TownServicePage = {
   guideFaqs: readonly GuideFaq[];
   costGuideSlug: string;
   costGuideLabel: string;
+  /** Local planning copy when this page answers a different intent from the service page. */
+  planningParagraphs?: readonly string[];
+  serviceLinkLabel?: string;
 };
 
 const BASEMENT_GUIDE = 'basement-remodeling-cost-ashburn-leesburg-2026';
@@ -104,10 +107,10 @@ export const TOWN_SERVICE_PAGES: readonly TownServicePage[] = [
   {
     townSlug: 'ashburn-va',
     serviceSlug: 'kitchens',
-    h1: 'Kitchen Remodel in Ashburn, VA',
-    title: 'Kitchen Remodel in Ashburn, VA | Real Elite',
+    h1: 'Planning a Kitchen Remodel in Ashburn, VA',
+    title: 'Ashburn VA Kitchen Remodel Planning & Budget | Real Elite',
     description:
-      'Kitchen remodel in Ashburn, VA. Layout, cabinetry, and counters, with LandMARC permits when the work needs them and HOA review for exterior changes.',
+      'Plan an Ashburn kitchen remodel with published budget references, LandMARC permit questions, and HOA checks before requesting a measured project scope.',
     serviceFaqQuestions: KITCHEN_SERVICE_FAQS,
     costParagraphs: [KITCHEN_RANGES, KITCHEN_PERMITS_ASHBURN],
     guideFaqs: [
@@ -119,6 +122,12 @@ export const TOWN_SERVICE_PAGES: readonly TownServicePage[] = [
     ],
     costGuideSlug: KITCHEN_GUIDE,
     costGuideLabel: 'Kitchen remodel cost in Loudoun County',
+    serviceLinkLabel: 'Kitchen remodeling in Ashburn: scope and free estimate',
+    planningParagraphs: [
+      'Planning an Ashburn kitchen starts with three lists: what stays, what moves, and what changes outside. Cabinet and counter selections belong on the first pass, alongside any proposed wall opening or sink relocation.',
+      'For Brambleton, Broadlands, One Loudoun, Ashburn Farm, or Belmont Greene, identify the association before proposing a window change. Ashburn uses Loudoun County’s LandMARC process, while an association decision remains a separate approval.',
+      'Use the attributed ranges below to prepare budget questions rather than select a fixed package. For a measured layout, cabinet scope, and written estimate for the house, continue to our Ashburn kitchen remodeling service page.',
+    ],
   },
   {
     townSlug: 'leesburg-va',
@@ -247,7 +256,7 @@ export function collectTownServiceText(page: TownServicePage): string {
     page.description,
     town?.description ?? '',
     ...(town?.neighborhoods ?? []),
-    ...(combo?.paragraphs ?? []),
+    ...(page.planningParagraphs ?? combo?.paragraphs ?? []),
     service?.scope.title ?? '',
     ...(service?.scope.items ?? []),
     ...page.costParagraphs,

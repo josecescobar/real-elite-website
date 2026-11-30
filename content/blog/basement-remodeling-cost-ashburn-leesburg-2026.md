@@ -76,3 +76,5 @@ Confirm your association's rules. A new window well, exterior opening, or walkou
 ## Start with a walkthrough
 
 Bring a sketch, room priorities, and any records for prior basement work. [Schedule a design consultation](/design-consultation) and review our [basement finishing service](/services/basements) to discuss the space. Local pages: [basement finishing in Ashburn](/services/basements/ashburn-va), [basement finishing in Leesburg](/services/basements/leesburg-va), and [basement finishing across Loudoun County](/services/basements/loudoun-county-va). Western Loudoun and the Potomac side: [basement finishing in Purcellville](/services/basements/purcellville-va) and [basement finishing in Lansdowne](/services/basements/lansdowne-va). Town pages: [basement remodeling in Ashburn](/service-areas/ashburn-va/basements) and [basement remodeling in Leesburg](/service-areas/leesburg-va/basements).
+
+For a measured scope at your house, review [basement remodeling Ashburn VA](/services/basements/ashburn-va) and bring your room priorities to the free site visit.

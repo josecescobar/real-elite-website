@@ -53,8 +53,8 @@ const commonHoa: CitedText = { text: 'A building permit and any HOA approval are
 const FREDERICK_VA: CountyPermitGuide = {
   slug: 'frederick-county-va', county: 'Frederick County and Winchester', state: 'VA', stateName: 'Virginia',
   h1: 'Do I Need a Remodel Permit in Frederick County or Winchester, VA?',
-  seoTitle: 'Frederick County and Winchester VA Remodel Permits',
-  description: 'A permit starting point for decks, basements, bathrooms, additions, and exterior work in Frederick County and the independent City of Winchester, Virginia.',
+  seoTitle: "Frederick County VA & Winchester: Which Permit Office?",
+  description: "Find the permit office for a Frederick County or Winchester, VA remodel, plus deck, basement, and addition questions to check before filing.",
   cardBlurb: 'Compare Frederick County and Winchester permit questions, then confirm the office for your address.',
   cardSourceIds: [VA],
   keywords: ['Frederick County VA building permit', 'Winchester VA remodel permit'], published: PUBLISHED, updated: PUBLISHED,
@@ -237,8 +237,8 @@ const ANNE_ARUNDEL: CountyPermitGuide = {
 const CARROLL: CountyPermitGuide = {
   slug: 'carroll-county-md', county: 'Carroll County', state: 'MD', stateName: 'Maryland',
   h1: 'Do I Need a Remodel Permit in Carroll County, MD?',
-  seoTitle: 'Carroll County MD Residential Remodel Permit Guide',
-  description: 'Carroll County permit guidance for decks, additions, basements, bathrooms, and exterior work, with address checks for Westminster and other municipalities.',
+  seoTitle: "Carroll County MD Permits: Remodel Checklist & Offices",
+  description: "Find Carroll County deck, basement, and addition permit questions, application steps, and municipal address checks before starting your remodel.",
   cardBlurb: 'Review Carroll County residential permit steps and municipal address checks.',
   cardSourceIds: ['carroll-checklist', 'westminster-faq'],
   keywords: ['Carroll County MD building permit', 'Westminster MD building permit', 'Taneytown remodel permit'], published: PUBLISHED, updated: PUBLISHED,

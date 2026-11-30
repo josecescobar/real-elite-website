@@ -1,9 +1,9 @@
 ---
 title: "Asphalt vs. Concrete vs. Tar-and-Chip Driveways: Which Is Right for Your Eastern Panhandle Home? (2026)"
-seoTitle: "Asphalt vs. Concrete vs. Tar-and-Chip Driveways"
+seoTitle: "Asphalt vs Concrete Driveway | Chip Seal vs Asphalt"
 date: "2026-06-07"
 excerpt: "Your driveway is one of the largest surfaces on your property — and the material you pick shapes its look, lifespan, maintenance, and cost. A straight comparison of asphalt, concrete, and tar-and-chip for the Eastern Panhandle climate, plus where sealcoating fits in."
-seoDescription: "Asphalt runs $4–$7 per square foot installed here, or $4,000–$10,000 for a typical driveway. How it compares with concrete and tar-and-chip on life and upkeep."
+seoDescription: "Compare asphalt vs concrete driveway cost, upkeep, and lifespan, plus chip seal vs asphalt for Eastern Panhandle homes. See where sealcoating fits."
 slug: "asphalt-vs-concrete-vs-tar-and-chip-driveways-eastern-panhandle-2026"
 featuredImage: "/images/inspiration/paving-aplus-driveway.jpg"
 category: "Exteriors"
