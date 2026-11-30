@@ -85,7 +85,11 @@ Stub connector names only (do not invent values): `QBO_CLIENT_ID`,
    Expect `ok: true`, `mode: safe_autopilot`, `store: memory|supabase`.
 3. `GET https://www.realelitecontracting.com/api/webhooks/thumbtack`
    Expect `ok: true` and the accepted event list.
-4. Command center (noindex): `/sales` — unlock with `ADMIN_TOOLS_KEY`.
+4. Command center (noindex): `/sales`. Type `ADMIN_TOOLS_KEY` on the page.
+   The tab keeps it in sessionStorage and sends `Authorization: Bearer`
+   (or `x-admin-key`). Do not put the key in the URL — `?key=` is ignored
+   and those requests return 401. `/sales` and `/review-request` do not
+   load GA4, Clarity, or GTM.
 
 ## E. Simulated Thumbtack lead
 
@@ -137,7 +141,9 @@ Body:
 }
 ```
 
-Status: `GET /api/agents/grokbot/tasks/{taskId}`
+Status: `GET /api/agents/grokbot/tasks/{taskId}` with
+`Authorization: Bearer $GROKBOT_API_KEY` (or header `x-admin-key`).
+A `?key=` query parameter is not accepted.
 
 Tool catalog: `GET /api/agents/grokbot/tools` or
 `GET /api/agents/grokbot/tasks?tools=1`

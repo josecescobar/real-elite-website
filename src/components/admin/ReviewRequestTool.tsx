@@ -4,20 +4,19 @@ import { useState, useSyncExternalStore } from 'react';
 import { Check, Send } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
 import { buildReviewMessage, toE164 } from '@/lib/review-request';
+import {
+  readSessionAdminKey,
+  rememberSessionAdminKey,
+} from './admin-key-storage';
 
-const KEY_STORAGE = 'realelite-admin-key';
-
-// One-time hydration-safe localStorage read (server snapshot: null).
 const noopSubscribe = () => () => {};
-const readSavedKey = () => window.localStorage.getItem(KEY_STORAGE);
 
 const inputClass =
   'w-full px-4 py-3 border-2 rounded-md bg-white text-navy-800 focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-navy-400 transition-colors border-charcoal-200 hover:border-charcoal-300';
 
 export default function ReviewRequestTool() {
-  // Remember the key on this device so daily use is two fields, not
-  // three: typedKey === null means "untouched", fall back to storage.
-  const savedKey = useSyncExternalStore(noopSubscribe, readSavedKey, () => null);
+  // Tab memory only. typedKey === null means "untouched".
+  const savedKey = useSyncExternalStore(noopSubscribe, readSessionAdminKey, () => null);
   const [typedKey, setTypedKey] = useState<string | null>(null);
   const accessKey = typedKey ?? savedKey ?? '';
 
@@ -66,7 +65,7 @@ export default function ReviewRequestTool() {
         setResult({ ok: false, text: data?.error || 'Something went wrong.' });
         return;
       }
-      window.localStorage.setItem(KEY_STORAGE, accessKey.trim());
+      rememberSessionAdminKey(accessKey);
       setResult({ ok: true, text: data?.message || 'Review request sent.' });
       setFirstName('');
       setPhone('');

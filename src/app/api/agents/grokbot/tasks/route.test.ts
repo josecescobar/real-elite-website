@@ -20,6 +20,34 @@ afterEach(() => {
   resetSalesStore();
 });
 
+describe('GET /api/agents/grokbot/tasks', () => {
+  it('rejects an access key supplied only as ?key=', async () => {
+    const { GET } = await loadRoute();
+    const res = await GET(
+      new Request('http://localhost/api/agents/grokbot/tasks?key=test-grokbot-key-value')
+    );
+    expect(res.status).toBe(401);
+  });
+
+  it('rejects ?key= on the tool catalog as well', async () => {
+    const { GET } = await loadRoute();
+    const res = await GET(
+      new Request('http://localhost/api/agents/grokbot/tasks?tools=1&key=test-grokbot-key-value')
+    );
+    expect(res.status).toBe(401);
+  });
+
+  it('lists tasks when the key is a Bearer token', async () => {
+    const { GET } = await loadRoute();
+    const res = await GET(
+      new Request('http://localhost/api/agents/grokbot/tasks', {
+        headers: { authorization: 'Bearer test-grokbot-key-value' },
+      })
+    );
+    expect(res.status).toBe(200);
+  });
+});
+
 describe('POST /api/agents/grokbot/tasks', () => {
   it('rejects missing auth', async () => {
     const { POST } = await loadRoute();
