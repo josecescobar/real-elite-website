@@ -44,7 +44,9 @@ describe('review-to-service matching', () => {
 
   it('keeps a roof quote off a town page that has no single service', () => {
     const town = reviewsForPage({ citySlug: 'potomac-md' });
-    expect(town.map((review) => review.id)).toEqual(['thumbtack-customer-2026-01-14']);
+    expect(town.map((review) => review.id)).toEqual([
+      'google-cesar-m-2026-11', 'thumbtack-customer-2026-01-14',
+    ]);
     expect(town.some(quoteIsRoof)).toBe(false);
   });
 

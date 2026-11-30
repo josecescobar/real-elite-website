@@ -5,27 +5,27 @@ import type { Review } from '@/lib/reviews';
 import { getProjectBySlug } from '@/lib/projects';
 
 function formatReviewDate(iso: string): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  const match = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(iso);
   if (!match) return iso;
-  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3] ?? 1)));
   return new Intl.DateTimeFormat('en-US', {
     timeZone: 'UTC',
     month: 'long',
-    day: 'numeric',
+    ...(match[3] ? { day: 'numeric' as const } : {}),
     year: 'numeric',
   }).format(date);
 }
 
 export function ReviewSourceBadge({ review }: { review: Pick<Review, 'source' | 'sourceUrl'> }) {
-  if (review.source !== 'thumbtack' || !review.sourceUrl) return null;
+  if (!['google', 'thumbtack'].includes(review.source) || !review.sourceUrl) return null;
   return (
     <a
       href={review.sourceUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="mt-2 inline-flex text-sm font-semibold text-navy-800 underline decoration-brand-red/40 underline-offset-4 hover:text-brand-red"
+      className="mt-2 inline-flex text-sm font-semibold text-navy-800 underline decoration-brand-red/40 underline-offset-4 hover:text-brand-red focus-ring"
     >
-      via Thumbtack
+      {review.source === 'google' ? 'Google review · Read all reviews on Google' : 'via Thumbtack'}
     </a>
   );
 }
@@ -61,6 +61,9 @@ export default function ReviewCard({ review }: { review: Review }) {
 
       <figcaption className="border-t border-charcoal-200 pt-5">
         <p className="font-heading text-navy-800 font-bold">{review.author}</p>
+        {review.projectType && (
+          <p className="text-charcoal-500 text-sm">{review.projectType}</p>
+        )}
         {review.location ? (
           <p className="text-charcoal-500 text-sm">{review.location}</p>
         ) : null}

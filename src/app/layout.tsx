@@ -123,8 +123,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Only present once reviews are verified in SOCIAL_PROOF — no self-serving
-  // review markup ships until it mirrors the real Google Business Profile.
+  // The schema gate suppresses self-serving markup even for verified reviews.
   const aggregateRating = aggregateRatingSchema();
   const reviewNodes = reviewJsonLdNodes(REVIEWS);
 

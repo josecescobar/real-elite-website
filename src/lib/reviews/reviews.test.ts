@@ -90,14 +90,14 @@ describe('review helpers', () => {
 });
 
 describe('publication evidence', () => {
-  it('withholds unsourced legacy quotes and publishes only the evidenced Thumbtack reviews', () => {
-    const legacy = REVIEW_DRAFTS.filter((r) => r.source !== 'thumbtack');
+  it('withholds unsourced legacy quotes and publishes only evidenced reviews', () => {
+    const legacy = REVIEW_DRAFTS.filter((r) => r.source === 'first-party');
     expect(legacy).toHaveLength(3);
     for (const review of legacy) {
       expect(REVIEW_PUBLICATION_EVIDENCE[review.id]).toBeUndefined();
       expect(REVIEWS.find((published) => published.id === review.id)).toBeUndefined();
     }
-    expect(REVIEWS.map((r) => r.id)).toEqual([
+    expect(REVIEWS.filter(r => r.source === 'thumbtack').map((r) => r.id)).toEqual([
       'thumbtack-l-p-2025-12-04',
       'thumbtack-customer-2026-01-14',
     ]);
@@ -135,6 +135,7 @@ describe('thumbtack reviews', () => {
   });
 
   it('never produces Review or AggregateRating JSON-LD', () => {
+    expect(reviewJsonLdNodes(thumbtack)).toEqual([]);
     expect(reviewJsonLdNodes(REVIEWS)).toEqual([]);
     expect(reviewJsonLdNodes(thumbtack.map((r) => ({ ...r, verified: true })))).toEqual([]);
     expect(JSON.stringify(reviewJsonLdNodes(REVIEW_DRAFTS))).not.toContain('AggregateRating');
@@ -150,12 +151,10 @@ describe('thumbtack reviews', () => {
         date: '2026-01-01',
       },
     ]);
-    expect(googleOnly).toHaveLength(1);
-    expect(googleOnly[0]['@type']).toBe('Review');
+    expect(googleOnly).toEqual([]);
     expect(JSON.stringify(googleOnly)).not.toContain('AggregateRating');
     expect(JSON.stringify(googleOnly)).not.toContain('Thumbtack');
 
-    // AggregateRating stays on Google profile fields, which are still unverified.
     expect(aggregateRatingSchema()).toBeUndefined();
   });
 });

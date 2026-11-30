@@ -2,6 +2,14 @@ import { SOCIAL_PROOF } from './constants';
 import type { Review } from './reviews/types';
 
 /**
+ * Google treats reviews of a business on its own site as self-serving markup,
+ * even when mirrored from a verified Google profile. They are ineligible for
+ * review stars and risk a manual action. Keep visible proof, but emit no
+ * AggregateRating or Review JSON-LD; tests/built-claims.test.ts guards every page.
+ */
+export const REVIEW_SCHEMA_ENABLED = false;
+
+/**
  * Derived trust-signal display logic. The UI never hardcodes rating/badge
  * rules — it asks these pure helpers, so every surface degrades gracefully
  * to the existing generic copy until real numbers land in `SOCIAL_PROOF`.
@@ -49,14 +57,13 @@ export function liveBadges(config: SocialProofConfig = SOCIAL_PROOF): Badge[] {
 
 /**
  * Schema.org AggregateRating fragment for the LocalBusiness JSON-LD, emitted
- * ONLY when reviews are verified. Returns `undefined` otherwise so callers can
- * spread it conditionally and never ship self-serving review markup that
- * doesn't mirror the real Google Business Profile.
+ * only when schema is enabled and reviews are verified. Returns `undefined`
+ * otherwise so callers can omit self-serving review markup.
  */
 export function aggregateRatingSchema(
   config: SocialProofConfig = SOCIAL_PROOF
 ): Record<string, unknown> | undefined {
-  if (!hasVerifiedReviews(config)) return undefined;
+  if (!REVIEW_SCHEMA_ENABLED || !hasVerifiedReviews(config)) return undefined;
   return {
     '@type': 'AggregateRating',
     ratingValue: config.googleRating,
@@ -69,10 +76,8 @@ export function aggregateRatingSchema(
 type ReviewJsonLdInput = Pick<Review, 'source' | 'verified' | 'author' | 'quote' | 'rating' | 'date'>;
 
 /**
- * Review JSON-LD is Google-only. Thumbtack and every other source are
- * excluded even if `verified` is flipped. This helper never emits
- * AggregateRating — that fragment comes only from Google profile fields in
- * `aggregateRatingSchema()`, not from review rows.
+ * Source/verification eligibility if review schema is ever enabled. This
+ * predicate does not override the site-wide REVIEW_SCHEMA_ENABLED gate.
  */
 export function isEligibleForReviewJsonLd(
   review: Pick<Review, 'source' | 'verified'>
@@ -83,6 +88,7 @@ export function isEligibleForReviewJsonLd(
 export function reviewJsonLdNodes(
   reviews: readonly ReviewJsonLdInput[]
 ): Record<string, unknown>[] {
+  if (!REVIEW_SCHEMA_ENABLED) return [];
   return reviews.filter(isEligibleForReviewJsonLd).map(review => ({
     '@type': 'Review',
     author: { '@type': 'Person', name: review.author },

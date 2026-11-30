@@ -51,10 +51,10 @@ describe('proof package', () => {
     const ids = new Set(REVIEWS.map((review) => review.id));
     const generalId = 'thumbtack-customer-2026-01-14';
 
-    // No published kitchen or deck review, so the general (non-roof) quote is the fallback.
-    expect(kitchen.map((review) => review.id)).toEqual([generalId]);
+    // Kitchens use the bathroom-family review; decks in another city use the general fallback.
+    expect(kitchen.map((review) => review.id)).toEqual(['google-cesar-m-2026-11']);
     expect(decks.map((review) => review.id)).toEqual([generalId]);
-    expect(martinsburg.map((review) => review.id)).toEqual([generalId]);
+    expect(martinsburg.map((review) => review.id)).toEqual(['google-cesar-m-2026-11', generalId]);
     expect(roofing.map((review) => review.id)).toEqual(['thumbtack-l-p-2025-12-04']);
     for (const review of [...kitchen, ...decks, ...martinsburg, ...roofing]) {
       expect(ids.has(review.id)).toBe(true);

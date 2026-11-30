@@ -148,16 +148,24 @@ describe('service hub FAQs', () => {
 });
 
 describe('homepage reviews line', () => {
-  it('keeps the Thumbtack quote, links Google, and prints no star rating', () => {
+  it('features three sourced Google reviews plus the existing Thumbtack quote', () => {
     render(<Testimonials />);
+    for (const name of ['Tom S.', 'Cesar M.', 'Shahab R.']) {
+      expect(screen.getByText(name)).toBeInTheDocument();
+    }
+    expect(screen.getByText(/I would recommend then to anyone in a minute/)).toBeInTheDocument();
+    expect(screen.getByText(/They truly exceeded my expectations!/)).toBeInTheDocument();
+    expect(screen.getByText(/I have little kids and no longer have to worry about splinters/)).toBeInTheDocument();
+    for (const text of ['Trex deck replacement', 'Winchester, VA', 'Bathroom remodel', 'Composite deck', 'Springfield, VA', 'July 2026', 'November 2026', 'December 2025']) {
+      expect(screen.getByText(text)).toBeInTheDocument();
+    }
+    const links = screen.getAllByRole('link', { name: 'Google review · Read all reviews on Google' });
+    expect(links).toHaveLength(3);
+    for (const link of links) expect(link).toHaveAttribute('href', BUSINESS.social.google);
+    expect(screen.getAllByRole('img', { name: '5 out of 5 stars' }).length).toBeGreaterThanOrEqual(3);
     expect(screen.getByText(/Super fast & easy to schedule with/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'via Thumbtack' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Google reviews' })).toHaveAttribute(
-      'href',
-      BUSINESS.social.google,
-    );
-    expect(screen.queryByRole('img', { name: /out of 5 stars/i })).not.toBeInTheDocument();
-    expect(document.body.textContent).not.toMatch(/repair of roof/);
+    expect(screen.getByRole('link', { name: '5.0 from 7 Google reviews' })).toHaveAttribute('href', BUSINESS.social.google);
+    expect(document.body.textContent).not.toMatch(/Iris Fuentes/);
   });
 });
 

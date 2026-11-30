@@ -45,7 +45,7 @@ export const BUSINESS = {
   social: {
     facebook: 'https://www.facebook.com/realelitecontracting',
     instagram: 'https://www.instagram.com/realelitecontracting',
-    google: 'https://share.google/yuA4SUQ5zDrSKAyHm',
+    google: 'https://www.google.com/maps?cid=13647109271157863950',
     /** UNVERIFIED — see the note above. Not in `VERIFIED_PROFILE_URLS`. */
     yelp: 'https://www.yelp.com/biz/real-elite-contracting',
   },
@@ -113,9 +113,10 @@ export const VERIFIED_PROFILE_URLS = [
 export const SOCIAL_PROOF = {
   /** Gates the rating display AND the review JSON-LD. Keep false until the
    *  numbers below mirror the real Google Business Profile. */
-  verified: false,
-  googleRating: null as number | null, // e.g. 4.9
-  googleReviewCount: null as number | null, // e.g. 127
+  // Read from the live Google Business Profile (5.0, 7 reviews) via OpenSEO on 2026-11-30. Update when the count changes.
+  verified: true,
+  googleRating: 5.0 as number | null,
+  googleReviewCount: 7 as number | null,
   projectsCompleted: null as number | null, // e.g. 500
   /** Third-party trust badges. Each renders ONLY when `href` is a real,
    *  live profile URL — keep `null` for any platform not yet verified. */

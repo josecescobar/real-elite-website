@@ -25,12 +25,55 @@
  */
 
 import type { Review } from './types';
+import { BUSINESS } from '@/lib/constants';
 
 /** Live Thumbtack reviews page. Badge links and publication evidence use this URL only. */
 export const THUMBTACK_REVIEWS_URL =
   'https://www.thumbtack.com/profile/services/560701006958788617/reviews';
 
 export const REVIEW_DRAFTS: readonly Review[] = [
+  {
+    id: 'google-tom-s-2026-07',
+    author: 'Tom S.',
+    location: 'Winchester, VA',
+    rating: 5,
+    quote: 'Hired them to replace my 16x40 wooden deck with a trex deck. A lot involved as it sits high off the ground and they needed to add a joist in between each current one and also added a bunch of braces that were needed. It took longer than anticipated but it looks amazing. ... I would recommend then to anyone in a minute.',
+    date: '2026-07',
+    projectType: 'Trex deck replacement',
+    source: 'google',
+    serviceSlug: 'decks',
+    verified: true,
+    citySlug: 'winchester-va',
+    sourceUrl: BUSINESS.social.google,
+  },
+  {
+    id: 'google-cesar-m-2026-11',
+    author: 'Cesar M.',
+    location: '',
+    rating: 5,
+    quote: 'From start to finish, the entire process was smooth, professional, and stress-free. The quality of their work was outstanding, and they did an incredible job making sure everything was remodeled beautifully and kept extremely clean throughout the project. ... They truly exceeded my expectations!',
+    date: '2026-11',
+    projectType: 'Bathroom remodel',
+    source: 'google',
+    serviceSlug: 'bathrooms',
+    verified: true,
+    sourceUrl: BUSINESS.social.google,
+  },
+  {
+    id: 'google-shahab-r-2025-12',
+    author: 'Shahab R.',
+    location: 'Springfield, VA',
+    citySlug: 'springfield-va',
+    rating: 5,
+    quote: 'I have little kids and no longer have to worry about splinters or broken pieces anymore now that I have composite wood installed. This will last forever. Highly recommend them.',
+    date: '2025-12',
+    projectType: 'Composite deck',
+    source: 'google',
+    serviceSlug: 'decks',
+    verified: true,
+    sourceUrl: BUSINESS.social.google,
+  },
+
   {
     id: 'mike-sarah-t-martinsburg-roofing',
     author: 'Mike & Sarah T.',
@@ -97,6 +140,13 @@ export const REVIEW_DRAFTS: readonly Review[] = [
 
 /** Source/consent evidence must be recorded before a quote is published. */
 export const REVIEW_PUBLICATION_EVIDENCE: Readonly<Record<string, string>> = {
+  'google-tom-s-2026-07':
+    `Text pulled verbatim from the live Google profile via OpenSEO on 2026-11-30; Jose delegated the publish decision that day. Verified against Real Elite Contracting LLC, cid 13647109271157863950, place_id ChIJVVVZ8kutt4kRDvZNnpNFZL0. Profile ${BUSINESS.social.google}; 5.0 from 7 reviews. Month precision retained; excerpt omissions marked with ellipses.`,
+  'google-cesar-m-2026-11':
+    `Text pulled verbatim from the live Google profile via OpenSEO on 2026-11-30; Jose delegated the publish decision that day. Verified against Real Elite Contracting LLC, cid 13647109271157863950, place_id ChIJVVVZ8kutt4kRDvZNnpNFZL0. Profile ${BUSINESS.social.google}; 5.0 from 7 reviews. Month precision retained; excerpt omissions marked with ellipses.`,
+  'google-shahab-r-2025-12':
+    `Text pulled verbatim from the live Google profile via OpenSEO on 2026-11-30; Jose delegated the publish decision that day. Verified against Real Elite Contracting LLC, cid 13647109271157863950, place_id ChIJVVVZ8kutt4kRDvZNnpNFZL0. Profile ${BUSINESS.social.google}; 5.0 from 7 reviews. Month precision retained; excerpt omissions marked with ellipses.`,
+
   'thumbtack-l-p-2025-12-04':
     `Verified 2026-10-09 via the Thumbtack connector. Profile ${THUMBTACK_REVIEWS_URL} (business ID 560701006958788617). Quote copied verbatim.`,
   'thumbtack-customer-2026-01-14':
