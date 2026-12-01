@@ -249,11 +249,15 @@ export default async function ServiceCityPage({
         ? `${serviceData.title} services for ${place} homeowners by Real Elite Contracting.`
         : (richServiceData?.metaDescription ??
           `${serviceData.title} services for ${place} homeowners by Real Elite Contracting.`)),
+    // Same @id as the sitewide GeneralContractor node in layout.tsx, so every
+    // Service points at one business entity instead of declaring a second,
+    // anonymous contractor per page. Phone comes from BUSINESS, never a literal.
     provider: {
       '@type': 'GeneralContractor',
+      '@id': `${BUSINESS.url}/#business`,
       name: BUSINESS.name,
       url: `${BUSINESS.url}/`,
-      telephone: '+1-681-534-5515',
+      telephone: BUSINESS.phoneRaw,
     },
     // `City` was hardcoded, which is wrong twice over: "Northern Virginia" is
     // not a city, and neither are the CDPs already in this list (Reston,

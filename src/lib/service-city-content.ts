@@ -312,6 +312,27 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
 
   'roofing-martinsburg-wv': {
     metaTitle: 'Roof Replacement Cost in Martinsburg, WV | Real Elite',
+    relatedGuideSlugs: [
+      'roof-replacement-cost-eastern-panhandle-2026',
+      'storm-damage-roof-repair-insurance-eastern-panhandle-2026',
+    ],
+    faqs: [
+      {
+        question: 'How much does a new roof cost in Martinsburg, WV?',
+        answer:
+          'Our published Eastern Panhandle figure for a full replacement is roughly $9,000 to $22,000. Roof area, pitch, how many old layers come off, the material, and any rotted decking uncovered at tear-off decide where a Martinsburg house falls. Each of those is its own line on the written estimate.',
+      },
+      {
+        question: 'Are roof estimates in Martinsburg free?',
+        answer:
+          'Yes. The first site visit is free, and what you receive afterward is written and itemized. The instant roof quote on this site gives a ballpark before anyone climbs a ladder.',
+      },
+      {
+        question: 'Can a storm-damaged Martinsburg roof be repaired instead of replaced?',
+        answer:
+          'Sometimes. We look at the roof and photograph the damage first, then tell you plainly whether a repair will hold or the roof is at the end of its life.',
+      },
+    ],
     metaDescription:
       'What a roof replacement really costs in Martinsburg, WV — the $9,000 to $22,000 range, what moves the number, and a free written estimate for your project.',
     paragraphs: [
@@ -324,6 +345,27 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
 
   'roofing-charles-town-wv': {
     metaTitle: 'Roof Replacement Cost in Charles Town, WV | Real Elite',
+    relatedGuideSlugs: [
+      'roof-replacement-cost-eastern-panhandle-2026',
+      'storm-damage-roof-repair-insurance-eastern-panhandle-2026',
+    ],
+    faqs: [
+      {
+        question: 'What does a roof replacement cost in Charles Town, WV?',
+        answer:
+          'Budget inside the $9,000 to $22,000 band our Eastern Panhandle roofing guide publishes. Dormers, a steep pitch, extra tear-off layers, and decking repairs are what push a Charles Town roof toward the top of it.',
+      },
+      {
+        question: 'Is a roofing estimate in Charles Town free?',
+        answer:
+          'Yes. The visit costs nothing, and the price arrives as line items on paper instead of one figure quoted by phone.',
+      },
+      {
+        question: 'Do you repair roofs in Charles Town, or only replace them?',
+        answer:
+          'Both. After a storm we inspect the roof, take photos of what we find, and say whether the job is a repair or a replacement.',
+      },
+    ],
     metaDescription:
       'Roof replacement in Charles Town, WV — the real $9,000 to $22,000 range, storm and insurance claims, and a free written estimate for your project.',
     paragraphs: [
@@ -391,6 +433,24 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
   'decks-martinsburg-wv': {
     metaTitle: 'Deck Builders Martinsburg WV | Real Elite Contracting',
     h1: 'Deck Builders Martinsburg WV',
+    includeLocalBusiness: true,
+    faqs: [
+      {
+        question: 'How much does a deck cost in Martinsburg, WV?',
+        answer:
+          'Our deck-cost guide lists pressure-treated pine at about $15 to $25 per square foot installed and composite at about $30 to $55. Height, stairs, railing, and overall size set the total for a particular yard.',
+      },
+      {
+        question: 'Do I need a permit for a deck in Berkeley County?',
+        answer:
+          'Usually. A deck attached to the house, one standing more than 30 inches off the ground, or one set on permanent footings generally needs a county building permit. A parcel inside Martinsburg city limits may be reviewed by the city instead.',
+      },
+      {
+        question: 'Is composite decking worth it over pressure-treated in Martinsburg?',
+        answer:
+          'That comes down to upkeep. Pine is cheaper on day one but tends to want sanding and stain within its first few years in this climate. Composite costs more at the start and skips that chore.',
+      },
+    ],
     metaDescription:
       'Deck builders Martinsburg WV. Composite about $30 to $55 per square foot; pressure-treated about $15 to $25. Berkeley County permit note below.',
     relatedGuideSlugs: [
@@ -455,6 +515,23 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
 
   'decks-leesburg-va': {
     metaTitle: 'Composite Deck Builder in Leesburg, VA | Real Elite',
+    faqs: [
+      {
+        question: 'Who permits a deck in Leesburg, VA?',
+        answer:
+          'Inside Town limits, the Town of Leesburg approves zoning first and Loudoun County issues the building permit afterward. A Leesburg mailing address outside the Town skips the Town step and files with the county alone.',
+      },
+      {
+        question: 'Does a deck in the Leesburg historic district need extra approval?',
+        answer:
+          'Yes. In the H-1 Old and Historic District a new deck needs a Certificate of Appropriateness before construction. A National Register listing by itself does not trigger that; the Town overlay does.',
+      },
+      {
+        question: 'How do I start a deck estimate in Leesburg?',
+        answer:
+          'Book the free site visit. We check whether the lot is in Town or county, measure the yard, and send a written estimate that names the permit route.',
+      },
+    ],
     metaDescription:
       'Composite decks and outdoor living in Leesburg — Lansdowne, Cascades and Countryside. TimberTech, Azek and Trex, with HOA approvals handled.',
     paragraphs: [
@@ -494,6 +571,23 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     // a dedicated page. The body still mentions Brambleton in passing, which is
     // natural for a neighbouring community and not worth rewriting.
     metaTitle: 'Custom Deck Builder in Ashburn, VA | Real Elite',
+    faqs: [
+      {
+        question: 'Do I need a permit to build a deck in Ashburn, VA?',
+        answer:
+          'Yes. Ashburn is unincorporated Loudoun County, so a deck takes a county building permit plus a county zoning permit, both filed through LandMARC.',
+      },
+      {
+        question: 'What is the Loudoun County Typical Deck Detail?',
+        answer:
+          'It is the quicker county review route for a simple deck: one level, attached to the house, with no roof, screen, hot tub, or gazebo. On that route the county lists a $265 combined building and zoning fee for a deck under 1,000 square feet.',
+      },
+      {
+        question: 'Does a county deck permit cover my Ashburn HOA?',
+        answer:
+          'No. Loudoun County does not enforce covenants, so Broadlands, Ashburn Farm, One Loudoun, and similar associations review the design on their own schedule. We file the association packet alongside the county application.',
+      },
+    ],
     metaDescription:
       'Composite decks in Ashburn — One Loudoun, Broadlands and Ashburn Farm. Trex, TimberTech and Azek, with HOA and Loudoun permits handled.',
     paragraphs: [
@@ -625,9 +719,32 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
   // ── BATHROOMS ────────────────────────────────────────────────────────────
 
   'bathrooms-martinsburg-wv': {
-    metaTitle: 'Martinsburg Bathroom Remodels | Real Elite',
+    // Retitled 2026-12-01. Search Console showed no bathroom query ranking for
+    // this page and the local map results are led by bath specialists, so the
+    // title and H1 now carry the phrase people type.
+    metaTitle: 'Bathroom Remodeling Martinsburg WV | Real Elite Contracting',
+    h1: 'Bathroom Remodeling Martinsburg WV',
     metaDescription:
-      'Bathroom remodels in Martinsburg. The city lists bath remodels as permit work. Berkeley County reviews parcels outside city limits.',
+      'Bathroom remodeling in Martinsburg, WV: tub-to-shower conversions, tile, and vanities. City or Berkeley County permit confirmed. Free site visit.',
+    includeLocalBusiness: true,
+    relatedGuideSlugs: ['walk-in-shower-cost-wv-md-va-2026'],
+    faqs: [
+      {
+        question: 'Who issues the permit for a bathroom remodel in Martinsburg?',
+        answer:
+          'The parcel decides. A house inside city limits goes through the City of Martinsburg Planning Department on MGO Connect. A Martinsburg address beyond the city line goes to Berkeley County Building Permits and Inspections. We look the parcel up before anything is filed.',
+      },
+      {
+        question: 'How is a Martinsburg bathroom remodel priced?',
+        answer:
+          'From a free visit to the house. Wet-area work, fixture moves, and each permitted trade show up as separate lines, so you can see what a tub-to-shower conversion or a vanity relocation adds.',
+      },
+      {
+        question: 'Can an older Martinsburg bathroom take a walk-in shower?',
+        answer:
+          'That is answered at the house. In a small plaster bath with a single wet wall we check the framing, the drain position, and the fan before we draw a shower, and the finding goes into the written scope.',
+      },
+    ],
     paragraphs: [
       "A Martinsburg bathroom is something we assess on the walkthrough. An older primary bath may be a small plaster room with one wet wall and a tub that was never built as a walk-in shower. A later builder bath may have a fiberglass surround, a vanity that does not hold what the room needs, and a fan that does not clear the space. Those are conditions to check at the individual home.",
       "A Martinsburg mailing address is not city limits. Inside the city, the Planning Department at City Hall, 232 N. Queen Street, issues the building permit. The city's published examples of permit work include remodeling bathrooms, plus plumbing and electrical systems. Applications go through MGO Connect. The Planning Department's published number is (304) 264-2131.",
@@ -638,6 +755,18 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
 
   'bathrooms-charles-town-wv': {
     metaTitle: 'Charles Town Bathroom Remodels | Real Elite',
+    faqs: [
+      {
+        question: 'Who permits a bathroom remodel in Charles Town, WV?',
+        answer:
+          'Inside the city, the Building Inspection office at City Hall. A Charles Town address past the city line belongs to the Jefferson County Office of Building Permits and Inspections. Either office accepts the application through MGO.',
+      },
+      {
+        question: 'Is the first bathroom visit in Charles Town free?',
+        answer:
+          'Yes. We look at the layout, the plumbing stack, and the ventilation in person, then write an itemized estimate for that bathroom.',
+      },
+    ],
     metaDescription:
       'Bathroom remodels in Charles Town. City permits cover remodels and plumbing. Jefferson County reviews parcels outside the city limits.',
     paragraphs: [
@@ -658,6 +787,44 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
   },
 
   'bathrooms-leesburg-va': {
+    // Title, H1, FAQs and a planning section added 2026-12-01. Search Console
+    // had "bathroom remodeling leesburg" at position 22-24 on a four-line page.
+    metaTitle: 'Bathroom Remodeling Leesburg VA | Real Elite Contracting',
+    h1: 'Bathroom Remodeling Leesburg VA',
+    metaDescription:
+      'Bathroom remodeling in Leesburg, VA: showers, tile, vanities, and primary-suite rebuilds. Town or county permit route confirmed. Free site visit.',
+    faqs: [
+      {
+        question: 'Do I need a permit to remodel a bathroom in Leesburg, VA?',
+        answer:
+          'When plumbing or electrical is relocated, yes: Loudoun County issues the building permit and the trade permits. For a house inside Town limits, the Town zoning sign-off has to come first.',
+      },
+      {
+        question: 'Will my HOA review a Leesburg bathroom remodel?',
+        answer:
+          'Normally not while everything stays indoors. Adding a window, a skylight, or any new opening in an outside wall is what brings the association in.',
+      },
+      {
+        question: 'How do I get a price for a bathroom in Leesburg?',
+        answer:
+          'Start with the free site visit. We measure the room, look at the existing shower and drain, and follow up with a line-item estimate in writing.',
+      },
+    ],
+    sections: [
+      {
+        id: 'leesburg-bathroom-planning',
+        title: 'Planning a Leesburg bathroom remodel',
+        paragraphs: [
+          'Three questions shape a Leesburg bathroom before any tile is chosen. Is the house inside the Town or in the county? Does a drain, supply line, or circuit have to move? Does anything on the outside of the house change? The answers set the permit route, the inspection count, and whether an association or the historic board sees the plan.',
+          'A shower that stays on its existing drain is a different job from one that shifts across the room. We record which one you have during the walkthrough, so the estimate reflects the real plumbing work and not a guess.',
+        ],
+        links: [
+          { href: '/permit-guides/loudoun-county-va', label: 'Loudoun County permit guide for remodels' },
+          { href: '/blog/primary-bathroom-remodel-cost-loudoun-county-2026', label: 'Primary bathroom cost guide for Loudoun County' },
+          { href: '/service-areas/leesburg-va', label: 'All Leesburg remodeling services' },
+        ],
+      },
+    ],
     paragraphs: [
       "Real Elite Contracting remodels Leesburg bathrooms — showers, tile, vanities, and full primary-suite rebuilds. A Leesburg mailing address is not Town limits. We check the parcel before we file.",
       "Plumbing or electrical relocation needs a Loudoun County building permit (and the matching trade permits). Inside Town, that county permit waits on Town zoning. A purely interior bath with no window or exterior change usually skips HOA review; a new window, skylight, or exterior wall opening does not. H-1 exteriors need a Certificate of Appropriateness.",
@@ -698,6 +865,45 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
   },
 
   'bathrooms-loudoun-county-va': {
+    // Title, H1, FAQs and a community directory added 2026-12-01. "loudoun
+    // county va bathroom remodeling" sat at position 13.8 on a four-line page.
+    metaTitle: 'Bathroom Remodeling Loudoun County VA | Real Elite',
+    h1: 'Bathroom Remodeling in Loudoun County, VA',
+    metaDescription:
+      'Bathroom remodeling across Loudoun County, VA: Leesburg, Ashburn, and Purcellville. Town and county permit steps sorted out. Free site visit.',
+    faqs: [
+      {
+        question: 'Which Loudoun towns add a zoning step before a bathroom permit?',
+        answer:
+          'Leesburg, Purcellville, and Middleburg. When a bathroom there needs a building permit, the town clears zoning before the county will issue it. Ashburn and the other unincorporated communities file directly in LandMARC.',
+      },
+      {
+        question: 'What triggers a permit on a Loudoun County bathroom?',
+        answer:
+          'Relocating plumbing or electrical does, through county trade permits and their inspections. Changing a load-bearing wall additionally calls for stamped drawings.',
+      },
+      {
+        question: 'Where in Loudoun County do you remodel bathrooms?',
+        answer:
+          'Countywide. We start on the western side, around Purcellville, Round Hill, Lovettsville, and Leesburg, and continue east to Ashburn.',
+      },
+    ],
+    sections: [
+      {
+        id: 'loudoun-bathroom-communities',
+        title: 'Bathroom remodeling by Loudoun community',
+        paragraphs: [
+          'Loudoun is one county with several permit routes, so the local detail lives on the community pages. Pick the page that matches your address, then use the county permit guide for the filing order.',
+        ],
+        links: [
+          { href: '/services/bathrooms/leesburg-va', label: 'Bathroom remodeling in Leesburg' },
+          { href: '/services/bathrooms/ashburn-va', label: 'Bathroom remodel in Ashburn' },
+          { href: '/services/bathrooms/purcellville-va', label: 'Purcellville bathroom remodeling' },
+          { href: '/permit-guides/loudoun-county-va', label: 'Loudoun County remodel permit guide' },
+          { href: '/blog/primary-bathroom-remodel-cost-loudoun-county-2026', label: 'What a primary bathroom costs in Loudoun County' },
+        ],
+      },
+    ],
     paragraphs: [
       "Real Elite Contracting remodels Loudoun County bathrooms and we lead the western corridor first. Leesburg, Purcellville, and Middleburg issue town zoning before the county building permit when the work needs one. Unincorporated parcels use LandMARC.",
       "Plumbing or electrical relocation needs county trade permits and inspections. Exterior openings need the association packet in parallel. Historic-district exteriors need a Certificate of Appropriateness. Load-bearing changes need stamped drawings.",
@@ -718,7 +924,29 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
   // ── KITCHENS ─────────────────────────────────────────────────────────────
 
   'kitchens-martinsburg-wv': {
-    metaTitle: 'Martinsburg Kitchen Remodels | Real Elite',
+    // Retitled 2026-12-01 to the phrase the tracker measures ("kitchen
+    // remodeling martinsburg wv" was outside the top 40 on 2026-11-30).
+    metaTitle: 'Kitchen Remodeling Martinsburg WV | Real Elite Contracting',
+    h1: 'Kitchen Remodeling Martinsburg WV',
+    includeLocalBusiness: true,
+    relatedGuideSlugs: ['kitchen-remodel-cost-wv-md-va-2026'],
+    faqs: [
+      {
+        question: 'Do I need a permit to remodel a kitchen in Martinsburg?',
+        answer:
+          'Inside city limits, yes. The City of Martinsburg names kitchen remodeling as permit work, and plumbing or electrical changes ride on that same permit. Past the city line, Berkeley County requires a permit when the building is altered or those systems are replaced.',
+      },
+      {
+        question: 'Can you open the wall between my Martinsburg kitchen and dining room?',
+        answer:
+          'We find out on site. Whether that wall carries load is confirmed at the house before it enters the design, and a wall change is written into both the estimate and the permit.',
+      },
+      {
+        question: 'What does a Martinsburg kitchen estimate include?',
+        answer:
+          'Cabinets and counters are listed apart from any wall, plumbing, or electrical change, so each decision carries its own price. The first visit is free.',
+      },
+    ],
     metaDescription:
       'Kitchen remodels in Martinsburg. City of Martinsburg permits inside city limits; Berkeley County permits the parcels outside them.',
     paragraphs: [
