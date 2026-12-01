@@ -13,7 +13,7 @@ export const OWNER = {
 
 export const BUSINESS = {
   name: 'Real Elite Contracting',
-  tagline: 'Family-Run Remodeling Contractor',
+  tagline: 'Family-run. One project lead, start to finish.',
   phone: '(681) 534-5515',
   phoneRaw: '+16815345515',
   email: 'info@realelitecontracting.com',

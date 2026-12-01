@@ -23,7 +23,7 @@ import { smsConsentPayload } from '@/lib/sms-consent';
  *
  * What it asks, and why:
  *   - Project type, town, budget band, timeline, designer status: the five
- *     facts a project lead needs to know whether a site visit makes sense.
+ *     facts a project lead needs before the call and the free first site visit.
  *   - How they heard about us: the attribution the ad and referral budget is
  *     decided on.
  *   - A preferred call window, so the first contact is a call inside a window
@@ -329,9 +329,9 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
         </div>
         <h3 className="font-heading text-3xl text-navy-900 mb-3">We&apos;ll call you.</h3>
         <p className="text-charcoal-600 leading-relaxed max-w-md mx-auto">
-          Thank you. A project lead will call within your requested window. The first
+          Thank you. A project lead will call you, aiming for the window you picked. The first
           conversation is a short call to review the brief together, answer your questions
-          and decide whether a site visit is the right next step.{' '}
+          and set up your free first site visit.{' '}
           {smsConsent
             ? 'You also agreed we may text this number about your project. Reply STOP to opt out.'
             : "We won't text this number unless you checked the text-message box."}

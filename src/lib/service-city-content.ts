@@ -5958,7 +5958,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     paragraphs: [
       'Bathroom remodeling in Dunn Loring, VA is a wet-area job on a 22027 house at I-66 and the Beltway, and the mailing name does not pick the permit office.',
       'If the home is inside the Town of Vienna, Fairfax County is the building official and the town reviews the application after the county submission. Land Development Services is open Monday through Thursday, 8 a.m. to 4 p.m., and Friday, 9:15 a.m. to 4 p.m. A bathroom remodel needs a permit. A vanity does not. Real Elite does not take electrical work. We confirm the permit steps for the parcel before work starts.',
-      'The written estimate for a Dunn Loring bath comes after a site walk, with no estimate fee. It names the waterproofing and the slope to the drain before tile is ordered.',
+      'The site walk for a Dunn Loring bath is free, and the written estimate comes after it. The estimate names the waterproofing and the slope to the drain before tile is ordered.',
     ],
   },
 
