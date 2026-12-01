@@ -26,19 +26,19 @@ export const metadata: Metadata = {
     path: '/design-consultation',
     title: `Design Consultation | ${BUSINESS.name}`,
     description:
-      'A short call about the house, the rooms and the range. Design-build for Loudoun County: kitchens, primary suites, lower levels, additions and outdoor living.',
+      'A short call about the house, the rooms and the range, then a free first site visit. Design-build in Northern Virginia, Maryland and the Eastern Panhandle.',
     keywords: [
-      'design consultation Loudoun County',
-      'design build consultation Leesburg VA',
-      'kitchen design consultation Ashburn',
-      'basement design consultation Loudoun',
+      'design consultation Northern Virginia',
+      'design build consultation Maryland',
+      'kitchen design consultation Eastern Panhandle WV',
+      'basement design consultation Loudoun County',
       'primary suite consultation Northern Virginia',
       'design build contractor phone consultation',
     ],
   }),
-  title: fitTitle(`Design Consultation — Loudoun County Design-Build | ${BUSINESS.name}`),
+  title: fitTitle(`Design Consultation — VA, MD & WV Design-Build | ${BUSINESS.name}`),
   description:
-    'Start a Loudoun County design-build project with a short call about the house, the rooms and the range, then a site visit if it fits.',
+    'Start a design-build project in Northern Virginia, Maryland or the Eastern Panhandle with a short call about the house, then a free first site visit.',
 };
 
 const HOW_IT_RUNS = [
@@ -50,12 +50,12 @@ const HOW_IT_RUNS = [
   {
     step: 2,
     title: 'The call',
-    body: 'A short conversation inside your window about the house, the rooms and the range. We tell you honestly whether it is a design-build fit or a project the standard estimate serves better.',
+    body: 'A short conversation, at a time that suits you, about the house, the rooms and the range. We tell you honestly whether design-build or the standard estimate serves the project better.',
   },
   {
     step: 3,
-    title: 'The site visit, if it fits',
-    body: 'If the project, the range and the timing line up, we come out to measure, photograph and look at structure and mechanicals before anything is drawn.',
+    title: 'The free site visit',
+    body: 'The first site visit is free. We come out to measure, photograph and look at structure and mechanicals before anything is drawn.',
   },
   {
     step: 4,
@@ -97,7 +97,7 @@ const FAQ_ITEMS = [
   {
     question: 'When will we hear from you?',
     answer:
-      `Inside the call window you choose on the form, during business hours. If you would rather talk now, call ${BUSINESS.phone}.`,
+      `We aim for the call window you choose on the form, during business hours. If you would rather talk now, call ${BUSINESS.phone}.`,
   },
 ];
 
@@ -145,18 +145,17 @@ export default function DesignConsultationPage() {
         <Container size="wide">
           <div className="max-w-3xl">
             <p className="text-brand-red-light text-xs uppercase tracking-[0.22em] font-semibold mb-5">
-              Design consultation · Loudoun County
+              Northern Virginia · Maryland · Eastern Panhandle
             </p>
 
             <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.02]">
               Tell us about the house.
               <br />
-              We&apos;ll call <em>inside your window</em>.
+              We&apos;ll call <em>at a time that suits you</em>.
             </h1>
             <p className="text-charcoal-300 text-lg md:text-xl mt-7 leading-relaxed max-w-2xl">
-              For Loudoun County projects we start with a short call about the rooms, the range
-              and the timing. If the house, the scope and the investment fit, we come out to
-              measure. If the number you have in mind is closer to a repair, we say so on the
+              We start with a short call about the rooms, the range and the timing. Then we
+              come out to measure, and that first site visit is free. If the number you have in mind is closer to a repair, we say so on the
               call and point you to the faster path.
             </p>
 
@@ -166,7 +165,7 @@ export default function DesignConsultationPage() {
               </li>
               <li aria-hidden="true" className="text-white/30">·</li>
               <li className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-brand-red-light" aria-hidden="true" /> Site visit only if it fits
+                <Calendar className="w-3.5 h-3.5 text-brand-red-light" aria-hidden="true" /> First site visit free
               </li>
               <li aria-hidden="true" className="text-white/30">·</li>
               <li className="flex items-center gap-1.5">
@@ -201,7 +200,7 @@ export default function DesignConsultationPage() {
               <SectionHeader
                 eyebrow="Project Brief"
                 title="Tell us about the project."
-                subtitle="Five minutes. The project type, the town and the range let us come to the call prepared, and let us tell you quickly whether a site visit makes sense."
+                subtitle="Five minutes. The project type, the town and the range let us come to the call prepared and make the free first site visit count."
               />
               <div className="mt-10">
                 <Suspense fallback={<div className="h-[800px]" />}>

@@ -329,8 +329,8 @@ export default function InvestmentPage() {
                 Know your lane? Let&rsquo;s talk about the house.
               </h2>
               <p className="text-charcoal-600 mt-3 leading-relaxed">
-                A short conversation about the rooms, the range and the timing. If it fits, we
-                come out to measure. Or call{' '}
+                A short conversation about the rooms, the range and the timing. The first
+                site visit to measure is free. Or call{' '}
                 <PhoneLink location="investment_cta" className="font-medium text-navy-900 link-editorial">
                   {BUSINESS.phone}
                 </PhoneLink>

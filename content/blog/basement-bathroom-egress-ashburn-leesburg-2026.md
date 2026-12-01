@@ -39,8 +39,8 @@ It gives about $2,500–$5,000 per egress window in Northern Virginia and says a
 National figures cover some of the same scope:
 
 - [Fixr](https://www.fixr.com/costs/bathroom-addition), updated January 22, 2026, puts the cost to add a bathroom in a basement at $10,000–$60,000.
-- [HomeAdvisor's ejector pump guide](https://www.homeadvisor.com/cost/plumbing/install-ejector-pump/), updated June 20, 2026, reports $850–$3,500, with an average of $2,300.
-- [HomeAdvisor's egress window guide](https://www.homeadvisor.com/cost/doors-and-windows/install-egress-windows/), updated June 17, 2026, reports $2,723–$5,877, with most homeowners spending around $4,229. It lists $500–$1,000 for the window well and $1,500–$3,000 per window for excavation.
+- HomeAdvisor's ejector pump guide, updated June 20, 2026, reports $850–$3,500, with an average of $2,300.
+- HomeAdvisor's egress window guide, updated June 17, 2026, reports $2,723–$5,877, with most homeowners spending around $4,229. It lists $500–$1,000 for the window well and $1,500–$3,000 per window for excavation.
 
 These are separate publishers with different scopes. Don't add Mayflower's bathroom figure to a national egress figure and call it a budget. Use them to see which parts of the job carry the money, then get one estimate that prices your basement.
 

@@ -278,8 +278,8 @@ export default function MultiStepEstimateForm({ initialService }: Props) {
           Request received.
         </h3>
         <p className="text-charcoal-600 leading-relaxed">
-          Thanks — we&apos;ve got your details. A project lead will reach out within
-          24 business hours to schedule your free on-site estimate.
+          Thanks — we&apos;ve got your details. A project lead will reach out to set up
+          your free first site visit.
         </p>
         <SuccessNextSteps
           guideHref="/resources"

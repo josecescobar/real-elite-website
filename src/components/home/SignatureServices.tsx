@@ -5,7 +5,7 @@ import Container from '@/components/shared/Container';
 import { INVESTMENT_GUIDE } from '@/lib/investment-guide';
 
 /**
- * The five signature project types, in an editorial 12-column grid, with the
+ * The five project types we take on, in an editorial 12-column grid, with the
  * whole-home program as a quiet closing line. Images, taglines and "from"
  * figures come from the investment guide so the homepage and /investment can
  * never disagree about a number.
@@ -30,7 +30,7 @@ export default function SignatureServices() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-end mb-12 md:mb-16">
           <div className="md:col-span-7">
             <p className="text-brand-red text-xs uppercase tracking-[0.22em] font-semibold mb-4">
-              Signature projects
+              Projects we take on
             </p>
             <h2 className="font-heading text-4xl md:text-5xl text-navy-900 leading-[1.05]">
               The rooms that change how a house lives.
