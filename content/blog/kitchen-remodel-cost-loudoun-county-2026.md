@@ -18,7 +18,7 @@ For homeowners in [Ashburn](/service-areas/ashburn-va), [Leesburg](/service-area
 
 ## What the published figures actually cover
 
-[HomeAdvisor's kitchen cost guide](https://www.homeadvisor.com/cost/kitchens/remodel-a-kitchen/), updated June 17, 2026, reports:
+HomeAdvisor's kitchen cost guide, updated June 17, 2026, reports:
 
 - **Typical range:** $14,589–$41,559
 - **Average:** $26,945

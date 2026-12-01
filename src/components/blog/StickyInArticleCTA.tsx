@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, Phone, X } from 'lucide-react';
+import PhoneLink from '@/components/analytics/PhoneLink';
+import { BUSINESS } from '@/lib/constants';
 import { trackEvent } from '@/lib/analytics';
 import type { PrimaryCta } from '@/lib/cta-intent';
 
@@ -58,6 +60,13 @@ export default function StickyInArticleCTA({
           </p>
           <p className="text-charcoal-300 text-xs mt-0.5">{subtext}</p>
         </div>
+        <PhoneLink
+          location="guide_sticky"
+          aria-label={`Call ${BUSINESS.phone}`}
+          className="border border-white/40 text-white p-2.5 rounded-md hover:bg-white/10 transition-colors inline-flex items-center flex-shrink-0"
+        >
+          <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+        </PhoneLink>
         <a
           href={href}
           onClick={() => trackEvent(eventName, { location: 'guide_sticky' })}
