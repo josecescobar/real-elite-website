@@ -8,7 +8,7 @@ Design-build remodeling for Loudoun homes.
 
 Kitchens, primary suites, lower levels, additions and outdoor living for Leesburg, Ashburn, Middleburg and Hunt Country. One design, one contract, one project lead from the first call to the final walkthrough.
 
-Signature projects. The rooms that change how a house lives.
+Projects we take on. The rooms that change how a house lives.
 
 Five project types we design and build as one scope: the drawings, the selections, the approvals and the work itself. Typical investment ranges are published on every page, so the first conversation starts with real numbers.
 

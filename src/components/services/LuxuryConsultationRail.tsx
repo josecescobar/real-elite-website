@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Calendar, Clock, ShieldCheck } from 'lucide-react';
+import { Calendar, Phone, ShieldCheck } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
 import type { ConsultationProjectType } from '@/lib/cta-intent';
 import PhoneLink from '@/components/analytics/PhoneLink';
@@ -39,24 +39,18 @@ export default function LuxuryConsultationRail({ initialProjectType }: Props) {
         <h3 className="font-heading text-2xl lg:text-3xl font-extrabold leading-tight mb-3">
           Schedule a Phone Consultation
         </h3>
-        <p className="text-charcoal-200 text-sm leading-relaxed mb-7">
+        <p className="text-charcoal-200 text-sm leading-relaxed mb-4">
           A 20–30 minute call about the project, the vision, and the fit. Pick a window, we
           call you inside it — no pressure, no obligation.
         </p>
+        <p className="text-white text-sm font-semibold leading-relaxed mb-7">{BUSINESS.tagline}</p>
 
         <ul className="space-y-3 mb-7">
           <li className="flex items-start gap-3 text-sm">
-            <Clock className="w-4 h-4 text-brand-red flex-shrink-0 mt-0.5" />
-            <span className="text-charcoal-200">
-              <span className="text-white font-semibold">4-hour response</span> to qualified
-              inquiries
-            </span>
-          </li>
-          <li className="flex items-start gap-3 text-sm">
             <Calendar className="w-4 h-4 text-brand-red flex-shrink-0 mt-0.5" />
             <span className="text-charcoal-200">
-              <span className="text-white font-semibold">No in-home visit</span> until the brief
-              and budget are right
+              <span className="text-white font-semibold">The first site visit is free.</span> We
+              walk the space with you and talk through scope and budget.
             </span>
           </li>
           <li className="flex items-start gap-3 text-sm">
@@ -75,18 +69,15 @@ export default function LuxuryConsultationRail({ initialProjectType }: Props) {
           Request a Call →
         </Link>
 
-        <div className="mt-5 pt-5 border-t border-white/10 text-center">
-          <p className="text-[0.65rem] uppercase tracking-[0.15em] text-charcoal-300 font-semibold mb-2">
-            Or speak directly
-          </p>
-          <PhoneLink
-            location="luxury_rail"
-            className="inline-flex items-center gap-1.5 text-white font-bold hover:text-brand-red transition-colors"
-          >
-            {BUSINESS.phone}
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </PhoneLink>
-        </div>
+        {/* Same size, weight and padding as the request button: calling is an
+            equal first choice here, not a footnote under it. */}
+        <PhoneLink
+          location="luxury_rail"
+          className="mt-3 flex w-full items-center justify-center gap-2 bg-white text-navy-900 px-6 py-3.5 rounded-md font-bold text-sm hover:bg-brand-red-light transition-colors shadow-lg shadow-navy-950/40 focus-ring-on-navy"
+        >
+          <Phone className="w-4 h-4" aria-hidden="true" />
+          Call {BUSINESS.phone}
+        </PhoneLink>
       </div>
     </aside>
   );

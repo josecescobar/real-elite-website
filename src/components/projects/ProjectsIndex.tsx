@@ -113,11 +113,11 @@ export default function ProjectsIndex({
       </section>
       <GalleryGrid />
 
-      {/* Stock photography, labeled as inspiration. It stays below the photo
+      {/* Stock photography, labeled as ideas. It stays below the photo
           wall so nothing here reads as a Real Elite project. */}
       <LuxuryGallery
-        title="Design inspiration"
-        subtitle="Kitchen, bath, and lower-level ideas we can build for you. These images are inspiration, not Real Elite project photographs."
+        title="Design ideas"
+        subtitle="Kitchen, bath, and lower-level ideas we can build for you. These are stock images, not Real Elite project photographs."
       />
 
       <AssurancesBand />

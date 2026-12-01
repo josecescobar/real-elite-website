@@ -193,7 +193,7 @@ export default async function ServiceCityPage({
   });
   const ctaDescription =
     primaryCta.intent === 'consultation'
-      ? 'Share the brief and choose a call window. A project lead will review the fit before scheduling an in-home consultation.'
+      ? 'Tell us about the project and choose a call window. The call and the first site visit are free.'
       : primaryCta.intent === 'roof-quote'
         ? 'Enter your address, choose a roofing material, and get a ballpark replacement range in about 60 seconds.'
         : 'Three short steps, about 60 seconds — a real project lead reaches out after reviewing your request to schedule your free on-site walkthrough.';
