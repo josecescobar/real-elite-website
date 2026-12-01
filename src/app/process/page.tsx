@@ -38,7 +38,7 @@ const CALENDAR = [
   {
     phase: 'Weeks one to three',
     title: 'Conversation and site visit',
-    body: 'The first call, then the measure-and-photograph visit if the project fits. You see the investment guide range for your project type before we meet.',
+    body: 'The first call, then the measure-and-photograph visit, which is free. You see the investment guide range for your project type before we meet.',
   },
   {
     phase: 'Design phase',
@@ -236,8 +236,8 @@ export default function ProcessPage() {
               See what this looks like for your house.
             </h2>
             <p className="text-charcoal-300 mt-5 leading-relaxed">
-              A short call about the rooms, the range and the timing. If it fits, we come out to
-              measure. Or call{' '}
+              A short call about the rooms, the range and the timing, then a free first site
+              visit to measure. Or call{' '}
               <PhoneLink location="process_cta" className="text-white font-medium link-editorial">
                 {BUSINESS.phone}
               </PhoneLink>

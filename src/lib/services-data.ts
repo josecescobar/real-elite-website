@@ -1276,7 +1276,7 @@ export const SERVICE_DATA: Record<string, ServiceData> = {
       {
         question: 'Can you tackle a list of small jobs in one visit?',
         answer:
-          "Often yes — that's our preferred way to schedule handyman work. Send us the list and we'll quote a single visit if it fits.",
+          "Often yes — that's our preferred way to schedule handyman work. Send us the list and we'll quote it as a single visit when the list allows.",
       },
       {
         question: 'How quickly can I book a handyman visit?',

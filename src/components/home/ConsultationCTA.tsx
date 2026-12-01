@@ -22,13 +22,13 @@ export default function ConsultationCTA() {
             <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl leading-[1.02]">
               Tell us about the house.
               <br />
-              We&rsquo;ll tell you whether it fits.
+              Then we come out and look.
             </h2>
             <p className="text-charcoal-300 text-lg mt-6 leading-relaxed max-w-2xl">
-              A short call about the rooms, the range and the timing. If the project is a
-              design-build fit, we come out to measure and photograph. If it is not, we say so
-              on the call and point you to the right path. The call and the first site visit
-              are free.
+              A short call about the rooms, the range and the timing, then we come out to
+              measure and photograph. The call and the first site visit are free. If the
+              standard estimate suits the project better, we say so on the call and point you
+              there.
             </p>
             <div className="flex flex-wrap items-center gap-4 mt-10">
               <TrackedLink

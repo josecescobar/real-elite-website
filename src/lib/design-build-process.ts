@@ -24,13 +24,13 @@ export const DESIGN_BUILD_PROCESS: readonly ProcessStep[] = [
     step: '01',
     title: 'Conversation',
     summary:
-      'A short call about the house, the rooms in question and the range you have in mind. If it fits, we come out to measure and photograph.',
+      'A short call about the house, the rooms in question and the range you have in mind. Then we come out to measure and photograph, and that first site visit is free.',
     detail: [
       'You tell us what the house is, what is not working and roughly what you expect to invest. We tell you honestly whether it is a design-build project or something the standard estimate serves better.',
       'The first site visit is about the building: structure, mechanicals, access, where the plumbing stacks run, what the HOA or the town will want to see.',
       'If you already have a designer or an architect, we read their set at this stage and build to it.',
     ],
-    deliverable: 'A clear yes or no on fit, and a date to measure.',
+    deliverable: 'A clear read on the right path, and a date to measure.',
   },
   {
     step: '02',
