@@ -32,7 +32,7 @@ The most common residential driveway material, and for good reason.
 - **Climate fit:** Asphalt flexes slightly with temperature swings, which helps it handle our freeze-thaw cycles better than rigid materials.
 - **Maintenance:** Needs **seal coating every few years** (more on that below) and the occasional crack fill.
 
-Asphalt is the right call for most homeowners who want a durable, good-looking driveway without a premium price tag.
+Asphalt is the right call for most homeowners who want a durable, good-looking driveway without a premium price tag. Our [paving and seal coating service](/paving) page covers the asphalt driveway work we do.
 
 ## Concrete
 

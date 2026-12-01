@@ -7,7 +7,9 @@ import ArticleSchema from '@/components/seo/ArticleSchema';
 import FAQSchema from '@/components/seo/FAQSchema';
 import JsonLd from '@/components/seo/JsonLd';
 import EstimateCTACard from '@/components/blog/EstimateCTACard';
+import LocalProjectCTA from '@/components/conversion/LocalProjectCTA';
 import { BUSINESS } from '@/lib/constants';
+import { localCtaForPermitGuide } from '@/lib/local-project-cta';
 import { townPagesForGuide } from '@/lib/permit-guide-links';
 import { buildBreadcrumbSchema, buildMetadata } from '@/lib/seo';
 import { formatDate, getPostBySlug } from '@/lib/blog';
@@ -160,6 +162,9 @@ export default async function PermitGuidePage({ params }: Props) {
           <p className="text-charcoal-800 text-lg md:text-xl leading-relaxed border-l-4 border-brand-red pl-5 mb-12">
             <InlineCitations value={guide.answer} />
           </p>
+
+          {/* Early call + free site visit, right after the answer */}
+          <LocalProjectCTA {...localCtaForPermitGuide(guide)} location="permit_guide_local_cta" />
 
           {/* Who issues */}
           <section aria-labelledby="who-issues" className="mb-14">

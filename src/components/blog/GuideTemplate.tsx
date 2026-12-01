@@ -15,6 +15,8 @@ import InlineTestimonial from './InlineTestimonial';
 import RelatedProjectsInline from './RelatedProjectsInline';
 import RelatedGuides from './RelatedGuides';
 import AnswerText from './AnswerText';
+import LocalProjectCTA from '@/components/conversion/LocalProjectCTA';
+import { localCtaForPost } from '@/lib/local-project-cta';
 import { primaryCtaForPath } from '@/lib/cta-intent';
 import ArticleSchema from '@/components/seo/ArticleSchema';
 import { isUnverifiedImage } from '@/lib/stock-images';
@@ -242,6 +244,10 @@ export default function GuideTemplate({ post }: Props) {
                   <AnswerText text={post.answer} />
                 </p>
               )}
+
+              {/* Early call + free site visit, once per article, right after
+                  the answer block (or above the body when a post has none). */}
+              <LocalProjectCTA {...localCtaForPost(post)} location="guide_local_cta" />
 
               <div
                 className="prose prose-editorial prose-lg max-w-none

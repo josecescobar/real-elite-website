@@ -1,4 +1,6 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
+import PhoneLink from '@/components/analytics/PhoneLink';
+import { BUSINESS } from '@/lib/constants';
 
 /**
  * End-of-article (or mid-article) estimate CTA card.
@@ -34,13 +36,22 @@ export default function EstimateCTACard({
         {heading}
       </h3>
       <p className="text-charcoal-200 leading-relaxed mb-5 max-w-prose">{body}</p>
-      <a
-        href={href}
-        className="inline-flex items-center gap-2 bg-brand-red text-white px-7 py-3.5 rounded-md font-bold text-sm hover:bg-brand-red-dark transition-colors shadow-lg shadow-navy-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-800 focus-visible:ring-brand-red"
-      >
-        {label}
-        <ArrowRight className="w-4 h-4" />
-      </a>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a
+          href={href}
+          className="inline-flex items-center gap-2 bg-brand-red text-white px-7 py-3.5 rounded-md font-bold text-sm hover:bg-brand-red-dark transition-colors shadow-lg shadow-navy-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-800 focus-visible:ring-brand-red"
+        >
+          {label}
+          <ArrowRight className="w-4 h-4" />
+        </a>
+        <PhoneLink
+          location="estimate_cta_card"
+          className="inline-flex items-center gap-2 font-bold text-sm text-white underline decoration-white/40 underline-offset-4 hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-800 focus-visible:ring-brand-red rounded-sm"
+        >
+          <Phone className="w-4 h-4" aria-hidden="true" />
+          Or call {BUSINESS.phone}
+        </PhoneLink>
+      </div>
     </aside>
   );
 }
