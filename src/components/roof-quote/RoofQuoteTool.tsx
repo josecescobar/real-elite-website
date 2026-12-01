@@ -486,8 +486,8 @@ export default function RoofQuoteTool() {
               </p>
               <p className="text-charcoal-600 text-sm mt-1.5 leading-relaxed">
                 Cedar shake, tile, flat roofing, or still deciding — these are best priced after a
-                quick conversation. Leave your info and a project lead will reach out within 24
-                business hours to talk options.
+                quick conversation. Leave your info and a project lead will reach out to talk
+                options.
               </p>
             </div>
           )}

@@ -40,8 +40,8 @@ export default function LuxuryConsultationRail({ initialProjectType }: Props) {
           Schedule a Phone Consultation
         </h3>
         <p className="text-charcoal-200 text-sm leading-relaxed mb-4">
-          A 20–30 minute call about the project, the vision, and the fit. Pick a window, we
-          call you inside it — no pressure, no obligation.
+          A 20–30 minute call about the project, the vision, and the fit. Pick the window that
+          suits you best — no pressure, no obligation.
         </p>
         <p className="text-white text-sm font-semibold leading-relaxed mb-7">{BUSINESS.tagline}</p>
 

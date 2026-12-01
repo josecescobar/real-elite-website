@@ -329,7 +329,7 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
         </div>
         <h3 className="font-heading text-3xl text-navy-900 mb-3">We&apos;ll call you.</h3>
         <p className="text-charcoal-600 leading-relaxed max-w-md mx-auto">
-          Thank you. A project lead will call within your requested window. The first
+          Thank you. A project lead will call you, aiming for the window you picked. The first
           conversation is a short call to review the brief together, answer your questions
           and set up your free first site visit.{' '}
           {smsConsent

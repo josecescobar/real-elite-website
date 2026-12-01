@@ -115,7 +115,7 @@ const FAQ_ITEMS = [
   {
     question: 'How fast can you inspect my roof after a storm?',
     answer:
-      `For confirmed storms in the Eastern Panhandle WV, Frederick County MD, or Loudoun County VA service area, we typically schedule a free inspection within the same week — often within 48 business hours. For active leaks or emergency tarping needs, call ${BUSINESS.phone} immediately and we will prioritize.`,
+      `For confirmed storms in the Eastern Panhandle WV, Frederick County MD, or Loudoun County VA service area, we schedule a free inspection as soon as the crew can get there. For active leaks or emergency tarping needs, call ${BUSINESS.phone} immediately and we will prioritize.`,
   },
   {
     question: 'Do you work directly with my insurance carrier?',
