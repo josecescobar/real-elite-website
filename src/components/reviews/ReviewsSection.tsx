@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
 import ReviewCard from './ReviewCard';
+import GoogleRatingLine from './GoogleRatingLine';
 import type { Review } from '@/lib/reviews';
 
 /**
@@ -16,10 +17,13 @@ export default function ReviewsSection({
   reviews,
   eyebrow = 'What Clients Say',
   title,
+  showGoogleRating = false,
 }: {
   reviews: Review[];
   eyebrow?: string;
   title: string;
+  /** Adds the verified Google rating line under the cards. */
+  showGoogleRating?: boolean;
 }) {
   if (reviews.length === 0) return null;
 
@@ -36,6 +40,7 @@ export default function ReviewsSection({
             <ReviewCard key={review.id} review={review} />
           ))}
         </div>
+        {showGoogleRating && <GoogleRatingLine className="mt-8" />}
         <div className="mt-10 text-center">
           <Link
             href="/reviews"
