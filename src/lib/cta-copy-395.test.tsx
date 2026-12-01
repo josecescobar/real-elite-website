@@ -62,7 +62,7 @@ const VISIT_GATING: RegExp[] = [
   /yes or no on fit/i,
   /(?:scope|range|timing|investment|budget)[^.]{0,40}\b(?:fit|line up)\b[^.]{0,40}\b(?:come out|visit|measure)/i,
   /(?:visit|come out|measure)[^.]{0,60}\b(?:if|when|once|until)\b[^.]{0,40}\b(?:fits?|budget (?:is|are) right|line up)/i,
-  /\b\d+[- ]hour response|(reach out|call you|respond|get back to you|inspection)[^.]{0,40}within \d+ (business )?hours|call you inside it|call within your requested window|Inside the call window/i,
+  /\b\d+[- ]hour response|(reach out|call you|respond|get back to you|inspection)[^.]{0,40}within \d+ (business )?hours|call you inside it|call within your requested window|Inside the call window|inside your window/i,
 ];
 
 /** Sentences that say the first site visit is free, in any of the shipped wordings. */

@@ -50,7 +50,7 @@ const HOW_IT_RUNS = [
   {
     step: 2,
     title: 'The call',
-    body: 'A short conversation inside your window about the house, the rooms and the range. We tell you honestly whether design-build or the standard estimate serves the project better.',
+    body: 'A short conversation, at a time that suits you, about the house, the rooms and the range. We tell you honestly whether design-build or the standard estimate serves the project better.',
   },
   {
     step: 3,
@@ -151,7 +151,7 @@ export default function DesignConsultationPage() {
             <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.02]">
               Tell us about the house.
               <br />
-              We&apos;ll call <em>inside your window</em>.
+              We&apos;ll call <em>at a time that suits you</em>.
             </h1>
             <p className="text-charcoal-300 text-lg md:text-xl mt-7 leading-relaxed max-w-2xl">
               We start with a short call about the rooms, the range and the timing. Then we
