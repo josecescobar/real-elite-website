@@ -70,15 +70,14 @@ export const EXTRA_LOCATED_PHOTOS: readonly LocatedPhoto[] = [
  *
  * docs/PROJECT-PHOTO-SOURCES-2026-09-27.md records the Bethesda job as
  * interior painting in a builder's new townhouse: "The kitchen and bathrooms
- * are the builder's, not ours." These photos were added to the gallery later.
- * Until Jose confirms what Real Elite built there, this module does not put
- * "A Real Elite kitchen project" under them on pages that have no other photo.
- * Remove a row here once it is confirmed.
+ * are the builder's, not ours." Confirmed 2026-12-01 from the signed estimate
+ * (EST-1f42: five painter-labor lines only), so these photos were taken out of
+ * the gallery. The rows stay here as a guard in case they are ever re-added.
  */
 export const HELD_FROM_FALLBACK: Readonly<Record<string, string>> = {
-  '/images/work/bath-bethesda-chevron-shower.jpg': 'Bethesda scope unconfirmed (photo-sources doc says painting only).',
-  '/images/work/kitchen-bethesda-waterfall-island.jpg': 'Bethesda scope unconfirmed (photo-sources doc says painting only).',
-  '/images/work/living-bethesda-lvp-fireplace.jpg': 'Bethesda scope unconfirmed (photo-sources doc says painting only).',
+  '/images/work/bath-bethesda-chevron-shower.jpg': 'Bethesda job was interior painting only; the builder did the kitchen and bath.',
+  '/images/work/kitchen-bethesda-waterfall-island.jpg': 'Bethesda job was interior painting only; the builder did the kitchen and bath.',
+  '/images/work/living-bethesda-lvp-fireplace.jpg': 'Bethesda job was interior painting only; the builder did the kitchen and bath.',
 };
 
 type ServicePhotoRule = {

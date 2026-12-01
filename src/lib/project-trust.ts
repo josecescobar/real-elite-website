@@ -51,8 +51,8 @@ export type TrustPhoto = { src: string; alt: string };
 export const PROJECT_TRUST_PHOTOS: Record<ProjectTrustSlug, readonly TrustPhoto[]> = {
   kitchens: [
     {
-      src: '/images/work/kitchen-bethesda-waterfall-island.jpg',
-      alt: 'White shaker kitchen with a black waterfall-edge quartz island, black pendants, and double wall ovens',
+      src: '/images/work/backsplash-falling-waters-range.jpg',
+      alt: 'Gray glazed subway tile backsplash behind a gas cooktop under a white range hood',
     },
     {
       src: '/images/projects/kitchens/hero.jpg',
