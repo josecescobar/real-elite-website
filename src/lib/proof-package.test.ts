@@ -25,7 +25,8 @@ describe('proof package', () => {
       expect(photo.caption.length).toBeGreaterThan(0);
     }
 
-    expect(kitchens.some((photo) => photo.caption.includes('Maryland'))).toBe(true);
+    expect(kitchens.every((photo) => photo.caption.includes('backsplash'))).toBe(true);
+    expect(kitchens.some((photo) => photo.src.includes('bethesda'))).toBe(false);
     expect(baths.some((photo) => photo.caption.includes('Frederick, MD'))).toBe(true);
   });
 

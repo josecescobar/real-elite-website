@@ -3670,9 +3670,6 @@ export type GalleryImage = {
 };
 
 export const GALLERY_IMAGES: GalleryImage[] = [
-  // Bethesda MD townhome (Bethesda Project folder). Color-corrected and sharpened only.
-  { src: '/images/work/bath-bethesda-chevron-shower.jpg', alt: 'Floor-to-ceiling marble chevron shower with frameless glass, tiled bench, hex floor, and matte black fixtures', category: 'Bathrooms', state: 'MD' },
-  { src: '/images/work/kitchen-bethesda-waterfall-island.jpg', alt: 'White shaker kitchen with a black waterfall-edge quartz island, black pendants, and double wall ovens', category: 'Kitchens', state: 'MD' },
   { src: '/images/work/deck-night-full-house.jpg', alt: 'Composite deck at night with white vinyl railings and glowing post-cap lights below lit French doors', category: 'Decks' },
   // Primary bath remodel, Frederick MD (completed Aug 2026).
   { src: '/images/work/bath-primary-frameless-shower.webp', alt: 'Walk-in shower with frameless glass, blue subway tile, marble-look hex floor, and matte black fixtures', category: 'Bathrooms', state: 'MD', citySlug: 'frederick-md' },
@@ -3687,7 +3684,6 @@ export const GALLERY_IMAGES: GalleryImage[] = [
   { src: '/images/work/backsplash-falling-waters-range.jpg', alt: 'Gray glazed subway tile backsplash behind a gas cooktop under a white range hood', category: 'Kitchens', state: 'WV', citySlug: 'falling-waters-wv' },
   { src: '/images/work/backsplash-falling-waters-after.jpg', alt: 'Gray glazed subway tile backsplash around a window above a white farmhouse sink', category: 'Kitchens', state: 'WV', citySlug: 'falling-waters-wv' },
   { src: '/images/stone-facade-finished.jpg', alt: 'Finished stone veneer porch facade with railings', category: 'Exterior', state: 'WV' },
-  { src: '/images/work/living-bethesda-lvp-fireplace.jpg', alt: 'Open living room with wide-plank luxury vinyl plank flooring, a linear fireplace, and sliding doors to the balcony', category: 'Remodeling', state: 'MD' },
 ];
 
 /**

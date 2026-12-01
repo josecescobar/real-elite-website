@@ -188,10 +188,10 @@ describe('proof fallback: photos', () => {
     expect(locatedPhotosForService('outdoor-living')).toEqual([]);
   });
 
-  it('keeps the Bethesda photos out until their scope is confirmed', () => {
+  it('keeps the Bethesda builder photos (painting-only job) off the site', () => {
     const pool = locatedPhotos().map((photo) => photo.src);
     for (const src of Object.keys(HELD_FROM_FALLBACK)) {
-      expect(GALLERY_IMAGES.some((img) => img.src === src), src).toBe(true);
+      expect(GALLERY_IMAGES.some((img) => img.src === src), src).toBe(false);
       expect(pool, src).not.toContain(src);
     }
   });
