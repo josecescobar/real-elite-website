@@ -33,23 +33,23 @@ function renderDeckConsultation() {
 }
 
 function completeIntake(budget: string, opts: { referral?: string } = {}) {
-  fireEvent.change(screen.getByLabelText('Where is the house?'), { target: { value: 'ashburn' } });
-  fireEvent.change(screen.getByLabelText('Investment range'), { target: { value: budget } });
+  fireEvent.change(screen.getByLabelText('Where is the house? (optional)'), { target: { value: 'ashburn' } });
+  fireEvent.change(screen.getByLabelText('Investment range (optional)'), { target: { value: budget } });
   if (opts.referral) {
     fireEvent.change(screen.getByLabelText(/How did you hear about us/), {
       target: { value: opts.referral },
     });
   }
-  fireEvent.change(screen.getByLabelText('Project timeline'), { target: { value: '3-6' } });
+  fireEvent.change(screen.getByLabelText('Project timeline (optional)'), { target: { value: '3-6' } });
   fireEvent.click(screen.getByRole('button', { name: 'Undecided / open to it' }));
-  fireEvent.change(screen.getByLabelText("When's a good time to call?"), {
+  fireEvent.change(screen.getByLabelText("When's a good time to call? (optional)"), {
     target: { value: 'next-week' },
   });
   fireEvent.change(screen.getByLabelText('Project ZIP code'), { target: { value: '20147' } });
   fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Test Homeowner' } });
   fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '2025550123' } });
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'test@example.com' } });
-  fireEvent.change(screen.getByLabelText(/Project brief/), {
+  fireEvent.change(screen.getByLabelText('What are you planning?'), {
     target: { value: 'A covered deck for our backyard.' },
   });
 }
@@ -172,7 +172,7 @@ describe('outdoor-living consultation submission', () => {
 
   it('starts the budget bands at Under $50K so smaller leads are routed, not rejected', () => {
     renderDeckConsultation();
-    expect(within(screen.getByLabelText('Investment range')).getAllByRole('option').map((option) => [
+    expect(within(screen.getByLabelText('Investment range (optional)')).getAllByRole('option').map((option) => [
       (option as HTMLOptionElement).value, option.textContent,
     ])).toEqual([
       ['', 'Select an investment range…'],
@@ -184,21 +184,21 @@ describe('outdoor-living consultation submission', () => {
       ['unsure', 'Not sure yet'],
     ]);
 
-    fireEvent.change(screen.getByLabelText('Investment range'), { target: { value: 'under-50' } });
+    fireEvent.change(screen.getByLabelText('Investment range (optional)'), { target: { value: 'under-50' } });
     const note = screen.getByText(/usually move faster through our/);
     expect(note).toBeInTheDocument();
     expect(within(note).getByRole('link', { name: 'standard estimate' })).toHaveAttribute('href', '/estimate');
   });
 
-  it('requires a town before submitting', async () => {
+  it('requires a ZIP before submitting', async () => {
     vi.mocked(fetch).mockResolvedValue(new Response('{}', { status: 200 }));
     renderDeckConsultation();
     completeIntake('100-200');
-    fireEvent.change(screen.getByLabelText('Where is the house?'), { target: { value: '' } });
+    fireEvent.change(screen.getByLabelText('Project ZIP code'), { target: { value: '' } });
 
     fireEvent.click(screen.getByRole('button', { name: 'Request Phone Consultation' }));
 
-    expect(await screen.findByText('Tell us where the house is.')).toBeInTheDocument();
+    expect(await screen.findByText('ZIP code is required.')).toBeInTheDocument();
     expect(fetch).not.toHaveBeenCalled();
   });
 
@@ -214,7 +214,7 @@ describe('outdoor-living consultation submission', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong. Please call');
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
-    expect(screen.getByLabelText('Investment range')).toHaveValue('50-100');
+    expect(screen.getByLabelText('Investment range (optional)')).toHaveValue('50-100');
     expect(screen.getByLabelText('Full name')).toHaveValue('Test Homeowner');
     expect(trackLead).not.toHaveBeenCalled();
     expect(trackEvent).not.toHaveBeenCalledWith('form_submit', expect.anything());
@@ -226,5 +226,55 @@ describe('outdoor-living consultation submission', () => {
     await screen.findByRole('status');
     await waitFor(() => expect(trackLead).toHaveBeenCalledOnce());
     expect(fetch).toHaveBeenCalledTimes(2);
+  });
+});
+
+
+describe('six essential consultation fields', () => {
+  function fillEssentials() {
+    fireEvent.change(screen.getByLabelText('Project ZIP code'), { target: { value: '17201' } });
+    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Test Homeowner' } });
+    fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '2025550123' } });
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'test@example.com' } });
+    fireEvent.change(screen.getByLabelText('What are you planning?'), { target: { value: 'A covered deck.' } });
+  }
+
+  it('marks exactly six essentials and labels the other intake fields optional', () => {
+    const { container } = render(<LuxuryConsultationFormClient />);
+    expect(container.querySelectorAll('[required], [aria-required="true"]')).toHaveLength(6);
+    for (const label of ['Where is the house?', 'Investment range', 'Project timeline', "When's a good time to call?"]) {
+      expect(screen.getByLabelText(`${label} (optional)`)).not.toBeRequired();
+    }
+    expect(screen.getByRole('group', { name: /designer or architect.*optional/ })).toBeInTheDocument();
+    expect(screen.getByLabelText(/How did you hear about us.*optional/)).not.toBeRequired();
+  });
+
+  it('submits with every optional field blank and preserves lead analytics', async () => {
+    vi.mocked(fetch).mockResolvedValue(new Response('{}', { status: 200 }));
+    renderDeckConsultation();
+    fillEssentials();
+    fireEvent.click(screen.getByRole('button', { name: 'Request Phone Consultation' }));
+    await screen.findByRole('status');
+    const body = JSON.parse(vi.mocked(fetch).mock.calls[0][1]?.body as string);
+    expect(body).toMatchObject({ zip: '17201', message: 'A covered deck.', town: '', budgetRange: '', timeline: '', propertyType: '', smsConsent: false });
+    expect(trackEvent).toHaveBeenCalledWith('form_submit', { form: 'luxury_consultation', projectType: 'outdoor-living', budget: '', town: '' });
+    expect(trackLead).toHaveBeenCalledExactlyOnceWith({ lead_type: 'luxury_consultation', service: 'Outdoor Living / Custom Deck', value_band: undefined });
+  });
+
+  it.each(['Full name', 'Phone', 'Email', 'Project ZIP code', 'What are you planning?'])('blocks a missing %s', (label) => {
+    renderDeckConsultation();
+    fillEssentials();
+    fireEvent.change(screen.getByLabelText(label), { target: { value: '   ' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Request Phone Consultation' }));
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('blocks a missing project type', () => {
+    render(<LuxuryConsultationFormClient />);
+    fillEssentials();
+    fireEvent.click(screen.getByRole('button', { name: 'Request Phone Consultation' }));
+    expect(screen.getByText('Select the project type.')).toBeInTheDocument();
+    expect(fetch).not.toHaveBeenCalled();
   });
 });

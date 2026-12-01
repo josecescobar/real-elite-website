@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     path: '/design-consultation',
     title: `Design Consultation | ${BUSINESS.name}`,
     description:
-      'A short call about the house, the rooms and the range, then a free first site visit. Design-build in Northern Virginia, Maryland and the Eastern Panhandle.',
+      'A short call about the house, the rooms and the range, then a free first site visit. Design-build in West Virginia, Virginia, Maryland and nearby Pennsylvania.',
     keywords: [
       'design consultation Northern Virginia',
       'design build consultation Maryland',
@@ -36,16 +36,16 @@ export const metadata: Metadata = {
       'design build contractor phone consultation',
     ],
   }),
-  title: fitTitle(`Design Consultation — VA, MD & WV Design-Build | ${BUSINESS.name}`),
+  title: fitTitle(`Design Consultation — WV, VA, MD & PA Design-Build | ${BUSINESS.name}`),
   description:
-    'Start a design-build project in Northern Virginia, Maryland or the Eastern Panhandle with a short call about the house, then a free first site visit.',
+    'Start a design-build project in West Virginia, Virginia, Maryland or nearby Pennsylvania with a short call about the house, then a free first site visit.',
 };
 
 const HOW_IT_RUNS = [
   {
     step: 1,
     title: 'The brief',
-    body: 'You share the project type, the town, an investment range, a timeline, and the best window to be called. Five minutes.',
+    body: 'You share the project type, the ZIP code, a short brief and your contact details. Add a range, timeline or preferred call window if you have them.',
   },
   {
     step: 2,
@@ -65,9 +65,8 @@ const HOW_IT_RUNS = [
 ];
 
 const FIT_ITEMS = [
-  'Loudoun County first: Leesburg, Ashburn, Brambleton, Lansdowne, Middleburg, Purcellville, Waterford and Round Hill',
-  'Fairfax County by conversation, and the Eastern Panhandle of West Virginia, where the company is based',
-  'Arlington, and Montgomery, Howard and Frederick counties in Maryland, by conversation',
+  'Serving West Virginia, Virginia, Maryland and nearby Pennsylvania',
+  'From the Eastern Panhandle to Loudoun and Fairfax, Montgomery and Howard counties, and the Chambersburg area',
   'Kitchens · primary suites and baths · lower levels · additions · outdoor living · whole-home renovation',
   `Projects of ${CONSULTATION_THRESHOLD_LABEL}. Smaller projects and repairs are welcome through the standard estimate, which is faster for that work`,
   'Working with a designer or architect, considering one, or not sure whether the project needs one',
@@ -90,14 +89,14 @@ const FAQ_ITEMS = [
       `The consultation is calibrated for projects of ${CONSULTATION_THRESHOLD_LABEL}: kitchens, primary suites, lower levels, additions and outdoor living. If the number you have in mind is closer to a repair, we will say so on the call and point you to the standard estimate, which is the faster path for that work.`,
   },
   {
-    question: 'How do Loudoun HOA and permit reviews affect the timeline?',
+    question: 'How do HOA and permit reviews affect the timeline?',
     answer:
-      'They sit between design and construction. The county permit and the HOA architectural application run in parallel, and inside Leesburg, Purcellville and Middleburg the town zoning approval comes first. We sequence both before demolition so the start date is real.',
+      'They sit between design and construction. Requirements depend on the town, county and scope of work. We discuss the permit, zoning and HOA reviews your project needs and sequence those approvals before demolition.',
   },
   {
     question: 'When will we hear from you?',
     answer:
-      `We aim for the call window you choose on the form, during business hours. If you would rather talk now, call ${BUSINESS.phone}.`,
+      `A project lead will review your brief and call during business hours. If you choose a call window, we aim for that window. If you would rather talk now, call ${BUSINESS.phone}.`,
   },
 ];
 
@@ -115,17 +114,9 @@ export default function DesignConsultationPage() {
             url: BUSINESS.url,
             telephone: BUSINESS.phone,
           },
-          areaServed: [
-            'Loudoun County, VA',
-            'Fairfax County, VA',
-            'Arlington, VA',
-            'Montgomery County, MD',
-            'Howard County, MD',
-            'Frederick, MD',
-            'Eastern Panhandle, WV',
-          ],
+          areaServed: ['West Virginia', 'Virginia', 'Maryland', 'Nearby Pennsylvania'],
           description:
-            'Design-build consultation for kitchens, primary suites, lower levels, additions and outdoor living in Loudoun County, Virginia.',
+            'Design-build consultation for kitchens, primary suites, lower levels, additions and outdoor living in West Virginia, Virginia, Maryland and nearby Pennsylvania.',
         }}
       />
       <JsonLd
@@ -145,7 +136,7 @@ export default function DesignConsultationPage() {
         <Container size="wide">
           <div className="max-w-3xl">
             <p className="text-brand-red-light text-xs uppercase tracking-[0.22em] font-semibold mb-5">
-              Northern Virginia · Maryland · Eastern Panhandle
+              West Virginia · Virginia · Maryland · Nearby Pennsylvania
             </p>
 
             <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.02]">
@@ -200,7 +191,7 @@ export default function DesignConsultationPage() {
               <SectionHeader
                 eyebrow="Project Brief"
                 title="Tell us about the project."
-                subtitle="Five minutes. The project type, the town and the range let us come to the call prepared and make the free first site visit count."
+                subtitle="Start with six essentials. The project type, ZIP code and a short brief help us come to the call prepared. The first site visit is free."
               />
               <div className="mt-10">
                 <Suspense fallback={<div className="h-[800px]" />}>
@@ -280,7 +271,7 @@ export default function DesignConsultationPage() {
                 <Link href="/investment" className="link-editorial font-medium text-navy-900">
                   investment guide
                 </Link>{' '}
-                shows typical Loudoun ranges for each project type before you decide.
+                offers a starting point for the budget conversation. Scope, selections and location shape the range for your house.
               </p>
             </div>
             <div className="lg:col-span-7">

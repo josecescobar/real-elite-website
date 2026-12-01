@@ -180,7 +180,7 @@ describe('rendered pages welcome the free first site visit', () => {
     expect(text).not.toMatch(/Site visit only/i);
 
     const meta = JSON.stringify(mod.metadata);
-    expect(meta).toMatch(/Northern Virginia, Maryland (?:and|or) the Eastern Panhandle/);
+    expect(meta).toMatch(/West Virginia, Virginia, Maryland (?:and|or) nearby Pennsylvania/);
     expect(meta).toMatch(/free first site visit/);
     expect(String(mod.metadata.title)).not.toMatch(/Loudoun/);
     expect(String(mod.metadata.description)).not.toMatch(/Loudoun/);

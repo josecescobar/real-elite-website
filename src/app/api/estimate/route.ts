@@ -191,6 +191,13 @@ export async function POST(request: Request) {
       values[key] = v.trim();
     }
 
+    // Consultation briefs require six essentials; the standard estimate contract stays unchanged.
+    if (values.service!.startsWith('[Luxury Consultation]')) {
+      if (!values.zip || !values.message || values.service === '[Luxury Consultation]') {
+        return NextResponse.json({ error: 'Required fields are missing' }, { status: 400 });
+      }
+    }
+
     if (!EMAIL_RE.test(values.email!)) {
       return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
     }

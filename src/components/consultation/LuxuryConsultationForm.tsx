@@ -19,11 +19,11 @@ import { smsConsentPayload } from '@/lib/sms-consent';
 /* ─────────────────────────────────────────────────────────────────────────
  * LuxuryConsultationForm
  *
- * The qualifying intake for design-build projects, Loudoun County first.
+ * The project brief for design-build work across WV, VA, MD and nearby PA.
  *
  * What it asks, and why:
- *   - Project type, town, budget band, timeline, designer status: the five
- *     facts a project lead needs before the call and the free first site visit.
+ *   - Project type, ZIP, a short brief and contact details: six essentials.
+ *   - Town, budget band, timeline and designer status: optional call context.
  *   - How they heard about us: the attribution the ad and referral budget is
  *     decided on.
  *   - A preferred call window, so the first contact is a call inside a window
@@ -50,6 +50,12 @@ export const BUDGET_TIERS = [
 ] as const;
 
 export const TOWNS = [
+  { value: 'martinsburg', label: 'Martinsburg, WV' },
+  { value: 'inwood', label: 'Inwood, WV' },
+  { value: 'charles-town', label: 'Charles Town, WV' },
+  { value: 'winchester', label: 'Winchester, VA' },
+  { value: 'chambersburg', label: 'Chambersburg, PA' },
+  { value: 'pennsylvania-other', label: 'Elsewhere in nearby Pennsylvania' },
   { value: 'leesburg', label: 'Leesburg' },
   { value: 'ashburn', label: 'Ashburn' },
   { value: 'brambleton', label: 'Brambleton' },
@@ -233,11 +239,6 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
   const validate = (): boolean => {
     const e: Partial<Record<keyof FormData, string>> = {};
     if (!data.projectType) e.projectType = 'Select the project type.';
-    if (!data.town) e.town = 'Tell us where the house is.';
-    if (!data.budget) e.budget = 'Select an investment range.';
-    if (!data.timeline) e.timeline = 'Select a timeline.';
-    if (!data.designer) e.designer = 'Let us know your designer status.';
-    if (!data.callWindow) e.callWindow = 'When should we call?';
     if (!data.zip.trim()) e.zip = 'ZIP code is required.';
     else if (!ZIP_RE.test(data.zip.trim())) e.zip = 'Enter a valid ZIP code.';
     if (!data.fullName.trim()) e.fullName = 'Name is required.';
@@ -245,6 +246,7 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
     else if (!PHONE_RE.test(data.phone)) e.phone = 'Enter a valid phone number.';
     if (!data.email.trim()) e.email = 'Email is required.';
     else if (!EMAIL_RE.test(data.email)) e.email = 'Enter a valid email.';
+    if (!data.scope.trim()) e.scope = 'Tell us what you are planning.';
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -269,7 +271,10 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
           service: `[Luxury Consultation] ${labelFor(PROJECT_TYPES, data.projectType)}`,
           zip: data.zip,
           town: labelFor(TOWNS, data.town),
-          propertyType: `Designer: ${labelFor(DESIGNER_OPTIONS, data.designer)} · Call window: ${labelFor(CALL_WINDOWS, data.callWindow)}`,
+          propertyType: [
+            data.designer && `Designer: ${labelFor(DESIGNER_OPTIONS, data.designer)}`,
+            data.callWindow && `Call window: ${labelFor(CALL_WINDOWS, data.callWindow)}`,
+          ].filter(Boolean).join(' · '),
           timeline: labelFor(TIMELINES, data.timeline),
           budgetRange: labelFor(BUDGET_TIERS, data.budget),
           ...(data.referral ? { referralSource: labelFor(REFERRAL_SOURCES, data.referral) } : {}),
@@ -329,14 +334,14 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
         </div>
         <h3 className="font-heading text-3xl text-navy-900 mb-3">We&apos;ll call you.</h3>
         <p className="text-charcoal-600 leading-relaxed max-w-md mx-auto">
-          Thank you. A project lead will call you, aiming for the window you picked. The first
+          Thank you. A project lead will call you{data.callWindow ? ', aiming for the window you picked' : ''}. The first
           conversation is a short call to review the brief together, answer your questions
           and set up your free first site visit.{' '}
           {smsConsent
             ? 'You also agreed we may text this number about your project. Reply STOP to opt out.'
             : "We won't text this number unless you checked the text-message box."}
         </p>
-        <SuccessNextSteps guideHref="/investment" guideLabel="Read the Loudoun investment guide" />
+        <SuccessNextSteps guideHref="/investment" guideLabel="Read the investment guide" />
       </div>
     );
   }
@@ -370,8 +375,9 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
       </div>
 
       <div className="space-y-7">
+        <p className="text-sm text-charcoal-600">Six essentials to get started. Everything marked optional can wait for the call.</p>
         {/* Project type */}
-        <fieldset>
+        <fieldset aria-required="true">
           <legend className="block text-sm font-medium text-navy-900 mb-3">Project type</legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {PROJECT_TYPES.map((opt) => {
@@ -400,7 +406,7 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
           <div className="sm:col-span-8">
             <label htmlFor="town" className={LABEL_CLASS}>
-              Where is the house?
+              Where is the house? (optional)
             </label>
             <select
               id="town"
@@ -430,6 +436,7 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
             </label>
             <input
               id="zip"
+              required
               name="zip"
               aria-invalid={errors.zip ? true : undefined}
               aria-describedby={errors.zip ? 'zip-error' : undefined}
@@ -454,7 +461,7 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="budget" className={LABEL_CLASS}>
-              Investment range
+              Investment range (optional)
             </label>
             <select
               id="budget"
@@ -490,7 +497,7 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
 
           <div>
             <label htmlFor="timeline" className={LABEL_CLASS}>
-              Project timeline
+              Project timeline (optional)
             </label>
             <select
               id="timeline"
@@ -519,7 +526,7 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
         {/* Designer status */}
         <fieldset>
           <legend className="block text-sm font-medium text-navy-900 mb-3">
-            Are you working with a designer or architect?
+            Are you working with a designer or architect? (optional)
           </legend>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {DESIGNER_OPTIONS.map((opt) => {
@@ -569,7 +576,7 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
 
           <div>
             <label htmlFor="callWindow" className={LABEL_CLASS}>
-              When&apos;s a good time to call?
+              When&apos;s a good time to call? (optional)
             </label>
             <select
               id="callWindow"
@@ -608,6 +615,7 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
               </label>
               <input
                 id="fullName"
+                required
                 name="fullName"
                 aria-invalid={errors.fullName ? true : undefined}
                 aria-describedby={errors.fullName ? 'fullName-error' : undefined}
@@ -631,6 +639,7 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
                 </label>
                 <input
                   id="phone"
+                  required
                   name="phone"
                   aria-invalid={errors.phone ? true : undefined}
                   aria-describedby={errors.phone ? 'phone-error' : undefined}
@@ -646,6 +655,7 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
                     {errors.phone}
                   </p>
                 )}
+                <p className="mt-3 text-xs text-charcoal-500">Text updates (optional)</p>
                 <SmsConsentField
                   id="luxury-sms-consent"
                   checked={smsConsent}
@@ -659,6 +669,7 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
                 </label>
                 <input
                   id="email"
+                  required
                   name="email"
                   aria-invalid={errors.email ? true : undefined}
                   aria-describedby={errors.email ? 'email-error' : undefined}
@@ -678,18 +689,26 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
 
             <div>
               <label htmlFor="scope" className={LABEL_CLASS}>
-                Project brief <span className="text-charcoal-400 font-normal">(optional)</span>
+                What are you planning?
               </label>
               <textarea
                 id="scope"
+                required
+                aria-invalid={errors.scope ? true : undefined}
+                aria-describedby={errors.scope ? 'scope-error' : undefined}
                 name="scope"
-                rows={4}
+                rows={3}
                 maxLength={2000}
-                placeholder="The rooms, the house, what is not working, and anything we should know before a site visit."
+                placeholder="A sentence or two about the rooms and what you want to change."
                 value={data.scope}
                 onChange={(e) => update('scope', e.target.value)}
-                className={`${fieldClass(false)} resize-none`}
+                className={`${fieldClass(Boolean(errors.scope))} resize-none`}
               />
+              {errors.scope && (
+                <p id="scope-error" role="alert" className="text-brand-red text-sm mt-2">
+                  {errors.scope}
+                </p>
+              )}
             </div>
           </div>
         </div>
