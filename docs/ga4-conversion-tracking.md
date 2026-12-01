@@ -134,3 +134,75 @@ The flag still needs fixing: it drives the owner's own dashboard, anything
 Google Ads optimises toward, and every future reader of GA4 who does not have
 this document open beside them. It simply is not what stands between Phase 5
 and a lead comparison.
+
+---
+
+## 2026-11-30 — GA4 was receiving almost nothing: the site's own CSP blocked it
+
+**Correction to "The tracking itself works" and "the tag is fine and the data
+is flowing" above.** Both were true on 2026-09-18. They stopped being true
+some time after, and nothing in the repo changed to cause it.
+
+### What was measured
+
+Chrome, a production build with the live Content-Security-Policy, arriving
+with a `https://www.google.com/` referrer. Then the same against
+`https://www.realelitecontracting.com/contact`, with every analytics request
+intercepted so nothing reached GA4 or Clarity.
+
+| Hit | Where gtag.js sent it | Result |
+| --- | --- | --- |
+| `page_view` (session start, `dr=https://www.google.com/`) | `https://analytics.google.com/g/collect` | refused by `connect-src` |
+| same hit, gtag's retry | `https://www.google.com/g/collect` | refused by `connect-src` |
+| companion ping | `https://stats.g.doubleclick.net/g/collect` | refused by `connect-src` |
+| `scroll`, second `page_view`, `user_engagement` | same two hosts | refused |
+
+Every hit in the visit was refused. `connect-src` allowed
+`https://*.google-analytics.com` and `https://*.analytics.google.com`; a CSP
+wildcard matches subdomains only, so the bare `analytics.google.com` gtag.js
+now posts to was never covered.
+
+This is why GA4 showed 114 sessions and 1 organic session in three months
+against 157 organic clicks in Search Console. The referrer was never
+stripped: the hit that carries it never left the browser. What GA4 did record
+came from browsers or tag versions still using an allowed
+`*.google-analytics.com` endpoint; which ones is not known.
+
+### Second fault: events queued ahead of `config` were discarded
+
+Since the 2026-08-23 deferral (#99) the dataLayer read
+`[event …, js, config]` on any page with an estimate form, because the form's
+`estimate_step_view` fired before the deferred loader queued `config`. gtag.js
+sent no hit for those events at all.
+
+### What changed in the repo (2026-11-30)
+
+- `next.config.ts`: `connect-src` now allows `https://analytics.google.com`,
+  `https://www.google.com` and `https://stats.g.doubleclick.net`.
+  `next.config.test.ts` pins them.
+- `src/lib/analytics.ts` `initGtag()`: `js`, `config` and the landing
+  `page_view` (URL, referrer and title read at page load) are queued when the
+  page mounts. Only the download of gtag.js still waits for first interaction
+  or 6 s. Events fired earlier are held and sent after `config`.
+- Every `tel:` and `sms:` link fires `phone_click` / `sms_click`: `PhoneLink`,
+  the new `SmsLink`, and `ContactLinkTracker` for any other link, including
+  taps made before React hydrates.
+- `generate_lead` now carries `form` as well as `page_path`.
+
+Re-measured after the change: `page_view` (`_ss=1`, `dr=https://www.google.com/`)
+sent to `analytics.google.com`, no CSP violations, `estimate_step_view` sent,
+and a phone tap 1.2 s after load with no earlier interaction sent
+`phone_click`.
+
+### Still to do in GA4 Admin (unchanged, and still not done)
+
+The public tag config on 2026-11-30 still lists `purchase`,
+`close_convert_lead` and `qualify_lead` as the only key events. Mark
+`generate_lead`, `phone_click` and `sms_click` (steps under "Fix" above).
+
+### Reading the numbers across this date
+
+Sessions, organic sessions and every event count will jump on the day this
+deploys. That is the block lifting, not a traffic change. Do not compare GA4
+figures across the deploy date; use Search Console clicks for the
+before/after, and the "Source" line on lead emails for where leads came from.

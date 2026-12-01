@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import { Camera } from 'lucide-react';
-import TrackedLink from '@/components/analytics/TrackedLink';
+import SmsLink from '@/components/analytics/SmsLink';
 import { BUSINESS } from '@/lib/constants';
-import { ESTIMATE_SMS_HREF } from '@/lib/estimate-sms';
 
 type SendPhotosBlockProps = {
   /** GA4 slot for the sms_click event, e.g. `service_kitchens_photos`. */
@@ -18,8 +17,7 @@ type SendPhotosBlockProps = {
  *
  * The site already advertises texting the main business number (header,
  * sticky mobile bar, contact page, homepage CTA), so this block uses the same
- * ESTIMATE_SMS_HREF and fires the same `sms_click` event, with its own
- * location. It deliberately makes NO reply-time promise: a response window is
+ * SmsLink and fires the same `sms_click` event, with its own location. It deliberately makes NO reply-time promise: a response window is
  * an operational claim and is not registered in src/lib/claims.ts.
  */
 export default function SendPhotosBlock({
@@ -46,14 +44,12 @@ export default function SendPhotosBlock({
         <p className="text-charcoal-600 mt-2 leading-relaxed">
           A few phone photos of the room, the roof or the yard help us understand the project before
           the site visit. Text them to{' '}
-          <TrackedLink
-            href={ESTIMATE_SMS_HREF}
-            eventName="sms_click"
-            eventParams={{ location }}
+          <SmsLink
+            location={location}
             className="font-semibold text-navy-900 underline underline-offset-2 hover:text-brand-red transition-colors"
           >
             {BUSINESS.phone}
-          </TrackedLink>
+          </SmsLink>
           , or send the details through{' '}
           <Link
             href={formHref}

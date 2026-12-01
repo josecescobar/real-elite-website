@@ -6,6 +6,7 @@ import { rateLimit, getClientIp, reserveCustomerConfirmation, reserveOwnerSms } 
 import { verifyTurnstile } from '@/lib/turnstile';
 import { redactForLog } from '@/lib/redact';
 import { recordLead, inferLeadType } from '@/lib/leads';
+import { describeLeadSource, leadSourceNote } from '@/lib/lead-source';
 import { summarizeLead } from '@/lib/ai-lead-summary';
 import { readSmsConsent } from '@/lib/sms-consent';
 import { sendSmsConsentConfirmation } from '@/lib/sms-confirmation';
@@ -246,12 +247,17 @@ export async function POST(request: Request) {
     if (safe.budgetRange) rows.push({ label: 'Budget', html: safe.budgetRange });
     if (safe.referralSource) rows.push({ label: 'Heard about us', html: safe.referralSource });
 
-    // Attribution: where this lead came from — the number that makes paid
-    // spend optimizable. Falls back to the referring host, then "(direct)".
-    const sourceLabel = safe.utmSource
-      ? [safe.utmSource, safe.utmMedium, safe.utmCampaign].filter(Boolean).join(' / ')
-      : safe.referrer || '(direct)';
-    rows.push({ label: 'Source', html: sourceLabel });
+    // Attribution: where this lead came from, first-touch, captured in the
+    // browser (src/lib/attribution.ts). It does not depend on GA4. The owner
+    // email, the ledger and the Job Board summary all carry it.
+    const attribution = {
+      utmSource: values.utmSource,
+      utmMedium: values.utmMedium,
+      utmCampaign: values.utmCampaign,
+      referrer: values.referrer,
+      landingPath: values.landingPath,
+    };
+    rows.push({ label: 'Source', html: escapeHtml(describeLeadSource(attribution)) });
     if (safe.landingPath) rows.push({ label: 'Landing page', html: safe.landingPath });
 
     const rowsHtml = rows
@@ -432,13 +438,7 @@ export async function POST(request: Request) {
       propertyType: values.propertyType,
       message: ledgerMessage,
       aiSummary: aiSummary ?? undefined,
-      attribution: {
-        utmSource: values.utmSource,
-        utmMedium: values.utmMedium,
-        utmCampaign: values.utmCampaign,
-        referrer: values.referrer,
-        landingPath: values.landingPath,
-      },
+      attribution,
       consent,
     });
 
@@ -452,7 +452,9 @@ export async function POST(request: Request) {
           phone: values.phone!,
           email: values.email!,
           service: values.service!,
-          message: values.message,
+          // The Job Board intake has no attribution fields, so the source
+          // and landing page ride at the end of the summary text.
+          message: [values.message, leadSourceNote(attribution)].filter(Boolean).join('\n\n'),
           zip: values.zip,
           town: values.town,
           address: values.address,

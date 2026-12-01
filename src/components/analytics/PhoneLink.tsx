@@ -2,6 +2,7 @@
 
 import type { ComponentPropsWithoutRef } from 'react';
 import TrackedLink from '@/components/analytics/TrackedLink';
+import { ANALYTICS_EVENTS } from '@/lib/analytics-events';
 import { BUSINESS } from '@/lib/constants';
 
 type PhoneLinkProps = Omit<ComponentPropsWithoutRef<'a'>, 'href'> & {
@@ -29,7 +30,7 @@ export default function PhoneLink({ location, children, ...props }: PhoneLinkPro
   return (
     <TrackedLink
       href={`tel:${BUSINESS.phoneRaw}`}
-      eventName="phone_click"
+      eventName={ANALYTICS_EVENTS.phoneClick}
       eventParams={{ location }}
       {...props}
     >

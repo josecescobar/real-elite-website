@@ -1,5 +1,10 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { captureFirstTouch, getAttribution, attributionPayload } from '@/lib/attribution';
+import {
+  captureFirstTouch,
+  getAttribution,
+  attributionPayload,
+  resetAttributionMemoryForTests,
+} from '@/lib/attribution';
 
 /** Minimal in-memory sessionStorage stand-in. */
 function makeStorage() {
@@ -34,6 +39,7 @@ function stubEnv(opts: {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  resetAttributionMemoryForTests();
 });
 
 describe('captureFirstTouch', () => {
@@ -59,7 +65,9 @@ describe('captureFirstTouch', () => {
     captureFirstTouch();
     expect(getAttribution()?.referrer).toBe('www.bing.com');
 
+    // A different visit: new document, new session.
     vi.unstubAllGlobals();
+    resetAttributionMemoryForTests();
     stubEnv({ referrer: 'https://www.realelitecontracting.com/about', host: 'www.realelitecontracting.com' });
     captureFirstTouch();
     expect(getAttribution()?.referrer).toBeUndefined();
@@ -79,6 +87,55 @@ describe('captureFirstTouch', () => {
     stubEnv({ search: `?utm_campaign=${'x'.repeat(500)}` });
     captureFirstTouch();
     expect(getAttribution()?.utmCampaign).toHaveLength(200);
+  });
+});
+
+describe('captureFirstTouch — ad clicks and blocked storage', () => {
+  it('reads a Google Ads click ID as google / cpc when there is no utm tag', () => {
+    stubEnv({ search: '?gclid=abc123', referrer: 'https://www.google.com/', pathname: '/services/roofing' });
+    captureFirstTouch();
+    expect(getAttribution()).toMatchObject({
+      utmSource: 'google',
+      utmMedium: 'cpc',
+      referrer: 'www.google.com',
+      landingPath: '/services/roofing?gclid=abc123',
+    });
+  });
+
+  it('lets an explicit utm tag win over the click ID', () => {
+    stubEnv({ search: '?utm_source=newsletter&utm_medium=email&gclid=abc123' });
+    captureFirstTouch();
+    expect(getAttribution()).toMatchObject({ utmSource: 'newsletter', utmMedium: 'email' });
+  });
+
+  it('leaves an organic Google visit untagged, with the referrer', () => {
+    stubEnv({ referrer: 'https://www.google.com/', pathname: '/services/decks/ashburn-va' });
+    captureFirstTouch();
+    const a = getAttribution();
+    expect(a?.utmSource).toBeUndefined();
+    expect(attributionPayload()).toEqual({
+      referrer: 'www.google.com',
+      landingPath: '/services/decks/ashburn-va',
+    });
+  });
+
+  it('keeps the first touch for this document when sessionStorage is blocked', () => {
+    const blocked = {
+      ...makeStorage(),
+      getItem: (_k: string): string | null => {
+        throw new Error('blocked');
+      },
+      setItem: (_k: string, _v: string): undefined => {
+        throw new Error('blocked');
+      },
+    };
+    stubEnv({ referrer: 'https://www.google.com/', pathname: '/landing', storage: blocked });
+    captureFirstTouch();
+    // A client navigation later in the same document: no params, own referrer.
+    vi.unstubAllGlobals();
+    stubEnv({ pathname: '/contact', storage: blocked });
+    captureFirstTouch();
+    expect(attributionPayload()).toEqual({ referrer: 'www.google.com', landingPath: '/landing' });
   });
 });
 

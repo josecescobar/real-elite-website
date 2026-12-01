@@ -1,12 +1,24 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { trackEvent, trackEstimateStep, trackLead } from '@/lib/analytics';
+import {
+  ANALYTICS_EVENTS,
+  initGtag,
+  trackEvent,
+  trackEstimateStep,
+  trackLead,
+} from '@/lib/analytics';
 
 function stubWindow(gtag?: unknown) {
   vi.stubGlobal('window', {
     gtag,
     dataLayer: [],
-    location: { pathname: '/test-page' },
+    location: { pathname: '/test-page', href: 'https://www.realelitecontracting.com/test-page' },
   });
+  vi.stubGlobal('document', { referrer: '', title: 'Test page' });
+}
+
+/** dataLayer entries are `arguments` objects; make them comparable. */
+function commands(): unknown[][] {
+  return (window.dataLayer ?? []).map((entry) => Array.from(entry as ArrayLike<unknown>));
 }
 
 afterEach(() => {
@@ -18,11 +30,14 @@ describe('trackEvent', () => {
     expect(() => trackEvent('estimate_submit')).not.toThrow();
   });
 
-  it('queues the event on dataLayer when gtag.js has not loaded yet', () => {
+  it('holds an event fired before gtag is configured instead of dropping it', () => {
     stubWindow(undefined);
     expect(() => trackEvent('estimate_submit')).not.toThrow();
-    expect(typeof window.gtag).toBe('function');
-    expect(window.dataLayer?.length).toBeGreaterThan(0);
+    // Not on the dataLayer yet: gtag.js discards an event that precedes config.
+    expect(window.dataLayer).toHaveLength(0);
+    expect(window.__reaPendingGaEvents).toEqual([
+      { name: 'estimate_submit', params: { page_path: '/test-page' } },
+    ]);
   });
 
   it('forwards the event name and current path to gtag', () => {
@@ -92,8 +107,10 @@ describe('trackLead', () => {
     const gtag = vi.fn();
     stubWindow(gtag);
     trackLead({ lead_type: 'estimate', service: 'roofing', value_band: '$25k – $50k' });
+    expect(gtag).toHaveBeenCalledTimes(1);
     expect(gtag).toHaveBeenCalledWith('event', 'generate_lead', {
       page_path: '/test-page',
+      form: 'estimate_multistep',
       lead_type: 'estimate',
       service: 'roofing',
       value_band: '$25k – $50k',
@@ -106,7 +123,72 @@ describe('trackLead', () => {
     trackLead({ lead_type: 'roof_quote' });
     expect(gtag).toHaveBeenCalledWith('event', 'generate_lead', {
       page_path: '/test-page',
+      form: 'roof_quote',
       lead_type: 'roof_quote',
     });
+  });
+});
+
+describe('initGtag', () => {
+  it('queues js, config and the landing page_view, in that order', () => {
+    stubWindow(undefined);
+    vi.stubGlobal('document', { referrer: 'https://www.google.com/', title: 'Landing' });
+    initGtag('G-TEST');
+    const queued = commands();
+    expect(queued[0][0]).toBe('js');
+    expect(queued[1]).toEqual(['config', 'G-TEST', { send_page_view: false }]);
+    expect(queued[2]).toEqual([
+      'event',
+      'page_view',
+      {
+        page_location: 'https://www.realelitecontracting.com/test-page',
+        page_referrer: 'https://www.google.com/',
+        page_title: 'Landing',
+      },
+    ]);
+  });
+
+  it('leaves page_referrer off when the visitor arrived with none', () => {
+    stubWindow(undefined);
+    initGtag('G-TEST');
+    expect(commands()[2][2]).not.toHaveProperty('page_referrer');
+  });
+
+  it('sends events that fired earlier after config, keeping their order and path', () => {
+    stubWindow(undefined);
+    trackEvent(ANALYTICS_EVENTS.phoneClick, { location: 'hero' });
+    trackEvent('estimate_step_view', { step: 1 });
+    initGtag('G-TEST');
+    const queued = commands();
+    const names = queued.map((c) => (c[0] === 'event' ? c[1] : c[0]));
+    expect(names).toEqual(['js', 'config', 'page_view', 'phone_click', 'estimate_step_view']);
+    expect(queued[3][2]).toEqual({ page_path: '/test-page', location: 'hero' });
+    expect(window.__reaPendingGaEvents).toEqual([]);
+  });
+
+  it('puts later events straight on the dataLayer, where they wait for gtag.js', () => {
+    stubWindow(undefined);
+    initGtag('G-TEST');
+    trackEvent(ANALYTICS_EVENTS.smsClick, { location: 'sticky_mobile' });
+    expect(commands().at(-1)).toEqual([
+      'event',
+      'sms_click',
+      { page_path: '/test-page', location: 'sticky_mobile' },
+    ]);
+  });
+
+  it('configures once, however many times it is called', () => {
+    stubWindow(undefined);
+    initGtag('G-TEST');
+    initGtag('G-TEST');
+    expect(commands().filter((c) => c[0] === 'config')).toHaveLength(1);
+    expect(commands().filter((c) => c[1] === 'page_view')).toHaveLength(1);
+  });
+
+  it('keeps only the most recent 100 events while unconfigured', () => {
+    stubWindow(undefined);
+    for (let i = 0; i < 130; i += 1) trackEvent('estimate_step_view', { step: i });
+    expect(window.__reaPendingGaEvents).toHaveLength(100);
+    expect(window.__reaPendingGaEvents?.at(-1)?.params.step).toBe(129);
   });
 });

@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { ensureGtagStub } from '@/lib/analytics';
+import { initGtag, trackPageView } from '@/lib/analytics';
 import { isAnalyticsExcludedPath } from '@/lib/analytics-exclusions';
 
 type DeferredAnalyticsProps = {
@@ -44,14 +44,24 @@ function loadClarity(id: string) {
   injectScript(src);
 }
 
+/** True once gtag.js has run; from then on it tracks navigations itself. */
+function gtagLibraryLoaded() {
+  return (window as Window & { google_tag_manager?: unknown }).google_tag_manager !== undefined;
+}
+
 /**
  * Loads GA4 (gtag, not GTM) and Microsoft Clarity after first paint.
  *
  * `next/script strategy="afterInteractive"` preloads gtag.js in `<head>`,
  * which contended with the LCP hero on Slow 4G and showed up as unused JS
  * in the Aug 22 2026 mobile PSI lab. We keep the tags — we just wait for
- * first input or 6s — and `ensureGtagStub()` queues events so estimate /
- * lead hits still fire once gtag.js lands.
+ * first input or 6s before downloading them.
+ *
+ * Only the download waits. `initGtag()` queues `js`, `config` and the
+ * landing `page_view` on the dataLayer at mount, so the landing URL and
+ * referrer are the ones the visitor arrived with, and every event fired
+ * before the library arrives (a phone tap in the first seconds, a form
+ * impression) sits behind `config` and is sent when it loads.
  *
  * Neither tag loads in a document that starts on an internal tool
  * (/sales, /review-request): they show lead PII and take an access key
@@ -60,16 +70,17 @@ function loadClarity(id: string) {
  * AnalyticsFreeDocumentGuard, which reloads into a fresh document.
  */
 export default function DeferredAnalytics({ gaId, clarityId }: DeferredAnalyticsProps) {
+  const pathname = usePathname();
   // A boolean dep (not the pathname) so ordinary client navigations don't
-  // re-run the effect and re-send gtag('config').
-  const excluded = isAnalyticsExcludedPath(usePathname());
+  // re-run the load effect.
+  const excluded = isAnalyticsExcludedPath(pathname);
 
   useEffect(() => {
     if (excluded) return;
     if (!gaId && !clarityId) return;
 
     if (gaId) {
-      ensureGtagStub();
+      initGtag(gaId);
     }
 
     let loaded = false;
@@ -78,10 +89,7 @@ export default function DeferredAnalytics({ gaId, clarityId }: DeferredAnalytics
       loaded = true;
       cleanup();
 
-      if (gaId && !document.querySelector(`script[src="${gtagScriptSrc(gaId)}"]`)) {
-        ensureGtagStub();
-        window.gtag!('js', new Date());
-        window.gtag!('config', gaId);
+      if (gaId) {
         injectScript(gtagScriptSrc(gaId));
       }
 
@@ -106,6 +114,21 @@ export default function DeferredAnalytics({ gaId, clarityId }: DeferredAnalytics
 
     return cleanup;
   }, [gaId, clarityId, excluded]);
+
+  // Client navigations that happen before gtag.js has loaded. Enhanced
+  // measurement only sees history changes after the library is running, so
+  // a visitor who clicks a link as their first interaction would have no
+  // page_view for the second page. Once gtag.js is up this does nothing.
+  const lastUrl = useRef<string | null>(null);
+  useEffect(() => {
+    if (excluded || !gaId) return;
+    const url = window.location.href;
+    const previous = lastUrl.current;
+    lastUrl.current = url;
+    if (previous === null || previous === url) return; // landing page: initGtag sent it
+    if (gtagLibraryLoaded()) return;
+    trackPageView({ location: url, referrer: previous, title: document.title });
+  }, [pathname, gaId, excluded]);
 
   return null;
 }
