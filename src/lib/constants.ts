@@ -748,12 +748,53 @@ export const CITY_DATA: Record<string, CityDataEntry> = {
     marketEmphasis: ['roofing', 'kitchens', 'bathrooms', 'basements', 'decks', 'additions', 'remodeling', 'siding'],
   },
   'inwood-wv': {
+    faqs: [
+      {
+        question: 'Who permits a remodel in Inwood, WV?',
+        answer:
+          'Inwood is unincorporated, so there is no town permit desk. Applications go to Berkeley County Building Permits and Inspections in Martinsburg.',
+      },
+      {
+        question: 'Do you finish basements in Inwood?',
+        answer:
+          'Yes. Inwood has its own basement finishing page with the published egress-window range, and the first site visit is free.',
+      },
+    ],
+    relatedLinks: [
+      { href: '/services/basements/inwood-wv', label: 'Basement finishing and remodeling in Inwood' },
+      { href: '/services/bathrooms/martinsburg-wv', label: 'Bathroom remodeling near Inwood (Martinsburg page)' },
+    ],
     description:
       "Inwood is an unincorporated community in Berkeley County experiencing a remarkable residential boom. Located near I-81 and just minutes from Martinsburg, Inwood offers a blend of rural charm and convenient access to regional amenities. The Route 51 corridor has become a focal point of new housing development, with subdivisions and single-family homes replacing farmland as the area transitions from a quiet rural crossroads to a thriving suburban community. Real Elite Contracting understands the specific building codes and conditions in this part of Berkeley County and brings that local knowledge to every project.",
     neighborhoods: ['Route 51 Corridor', 'Ridge Road Area', 'Highway 9 Community', 'Inwood Orchards', 'Gerrardstown Road Area'],
     marketEmphasis: ['roofing', 'decks', 'siding', 'remodeling', 'additions', 'bathrooms'],
   },
   'charles-town-wv': {
+    // 2026-12-01: Search Console showed this page answering 20+ Charles Town
+    // roofing queries at positions 13-19 while the roofing page sat unused.
+    // The title now names roofing and the links hand those visitors on.
+    seoTitle: 'Charles Town WV Roofing & Remodeling Contractor | Real Elite',
+    seoDescription:
+      'Roofing, siding, kitchens, baths, basements, and decks in Charles Town, WV. City or Jefferson County permit route confirmed. Free site visit.',
+    faqs: [
+      {
+        question: 'Do you do roofing in Charles Town, WV?',
+        answer:
+          'Yes. Roof replacement, storm repairs, and siding are part of our Charles Town work, next to kitchens, baths, basements, and decks. The Charles Town roofing page carries the published price range.',
+      },
+      {
+        question: 'Does a Charles Town address mean a city permit?',
+        answer:
+          'Not always. A parcel inside city limits uses the Building Inspection office at City Hall, and an address outside them falls under Jefferson County. We confirm which one before applying.',
+      },
+    ],
+    relatedLinks: [
+      { href: '/services/roofing/charles-town-wv', label: 'Roof replacement and repair in Charles Town' },
+      { href: '/blog/roof-replacement-cost-eastern-panhandle-2026', label: 'Eastern Panhandle roof replacement cost guide' },
+      { href: '/services/decks/charles-town-wv', label: 'Composite decks in Charles Town' },
+      { href: '/services/bathrooms/charles-town-wv', label: 'Charles Town bathroom remodels' },
+      { href: '/services/basements/charles-town-wv', label: 'Basement finishing in Charles Town' },
+    ],
     description:
       "Charles Town is the county seat of Jefferson County and boasts a rich historical downtown dating back to its founding by Charles Washington, brother of George Washington. Jefferson County has seen significant growth as a commuter destination, with many residents working in Northern Virginia while enjoying the lower cost of living and scenic beauty of the Eastern Panhandle. Many properties in the historic downtown require contractors who understand period-appropriate materials and techniques. Real Elite Contracting is proud to serve this community — helping preserve the character of historic homes while modernizing living spaces.",
     neighborhoods: ['Historic Downtown', 'Ranson Border', 'Jefferson Orchards Area', 'Cavaland', 'Flowing Springs Road Area'],
@@ -883,6 +924,14 @@ export const CITY_DATA: Record<string, CityDataEntry> = {
 
   /* ---------- Frederick County MD ---------- */
   'frederick-md': {
+    // 2026-12-01 audit: Ijamsville, Monrovia and New Market sat five clicks
+    // from the home page. Linking them from the Frederick page shortens that.
+    nearbySlugs: ['urbana-md', 'ijamsville-md', 'monrovia-md', 'new-market-md', 'mount-airy-md', 'middletown-md'],
+    relatedLinks: [
+      { href: '/services/basements/frederick-md', label: 'Basement finishing in Frederick, MD' },
+      { href: '/services/bathrooms/frederick-md', label: 'Frederick bathroom remodeling' },
+      { href: '/services/decks/frederick-md', label: 'Deck building in Frederick' },
+    ],
     description:
       "Frederick is the county seat and largest city in Frederick County, Maryland — a rapidly growing community of over 75,000 residents that has transformed from a historic market town into one of the Mid-Atlantic's most desirable places to live. The revitalization of Carroll Creek and the Market Street corridor has breathed new life into Frederick's historic downtown, while the I-70 growth corridor continues to attract new developments in Urbana, Jefferson, and New Market. Real Elite Contracting serves Frederick homeowners who want professional-grade results on bathrooms, kitchens, basements, and roofing — the projects that drive the most value in this market.",
     neighborhoods: ['Historic Downtown Frederick', 'Ballenger Creek', 'Urbana', 'Jefferson', 'New Market', 'Buckeystown'],
@@ -1060,6 +1109,10 @@ export const CITY_DATA: Record<string, CityDataEntry> = {
     ],
   },
   'hagerstown-md': {
+    relatedLinks: [
+      { href: '/services/bathrooms', label: 'Bathroom remodeling services' },
+      { href: '/services/decks', label: 'Deck building services' },
+    ],
     description:
       'Hagerstown is the county seat of Washington County and the largest city in Maryland’s Cumberland Valley, at the crossing of I-81 and I-70. The city issues its own building permits. That is a different office from Washington County’s Division of Permits and Inspections, which covers the county outside the city, and a different sequence from Boonsboro, Funkstown, and Williamsport, where the town zones and the county reviews the building code. A Hagerstown mailing address is not always inside the city. Williamsport is south on US 11. Boonsboro is east on US 40 Alternate. Falling Waters and Martinsburg, West Virginia are south and southwest on I-81. The drive from Martinsburg is I-81 south, about half an hour. Real Elite remodels kitchens, bathrooms, basements, roofing, and additions.',
     neighborhoods: ['Downtown Hagerstown', 'I-81 and I-70', 'US 11 south toward Williamsport', 'East end toward US 40 Alternate'],
@@ -1138,12 +1191,41 @@ export const CITY_DATA: Record<string, CityDataEntry> = {
 
   /* ---------- Northern Shenandoah Valley + Loudoun County VA ---------- */
   'winchester-va': {
+    relatedLinks: [
+      { href: '/services/decks/winchester-va', label: 'Deck builder in Winchester, VA' },
+      { href: '/services/bathrooms/winchester-va', label: 'Winchester bathroom remodeling' },
+      { href: '/services/kitchens/winchester-va', label: 'Kitchen remodel in Winchester' },
+      { href: '/services/siding/winchester-va', label: 'Siding replacement in Winchester' },
+    ],
     description:
       "Winchester is the historic gateway to Virginia's Shenandoah Valley — a city that blends a vibrant, walkable Old Town with rapidly growing residential neighborhoods along Route 7, Route 522, and the Senseny Road corridor. As the largest city in the Northern Shenandoah Valley, Winchester draws families and professionals who appreciate its small-city character, proximity to the mountains, and access to both Northern Virginia jobs and a lower cost of living. Real Elite Contracting is proud to serve Winchester homeowners with the high-quality craftsmanship we deliver throughout the region.",
     neighborhoods: ['Old Town Winchester', 'Shawnee District', 'Senseny Road Corridor', 'Millwood Avenue Area', 'Route 7 Corridor'],
     marketEmphasis: ['decks', 'kitchens', 'roofing', 'remodeling', 'siding', 'bathrooms', 'additions'],
   },
   'leesburg-va': {
+    // 2026-12-01: "home remodeling leesburg va" (124 impressions, position 17)
+    // and "general contractor leesburg va" (84, position 24) land here.
+    seoTitle: 'Home Remodeling Contractor in Leesburg, VA | Real Elite',
+    seoDescription:
+      'Home remodeling in Leesburg, VA: kitchens, bathrooms, basements, additions, and decks. Town versus county permits confirmed. Free site visit.',
+    faqs: [
+      {
+        question: 'Are you licensed to remodel homes in Leesburg, VA?',
+        answer:
+          'Yes. Real Elite Contracting holds Virginia Class A Contractor license 2705198604, which covers residential remodeling in Leesburg and elsewhere in Loudoun County.',
+      },
+      {
+        question: 'Is my Leesburg address inside Town limits?',
+        answer:
+          'The mailing address alone cannot answer that. Lansdowne and River Creek carry Leesburg addresses yet sit in unincorporated Loudoun County, so we look up the parcel before choosing a permit route.',
+      },
+    ],
+    relatedLinks: [
+      { href: '/services/bathrooms/leesburg-va', label: 'Bathroom remodeling in Leesburg, VA' },
+      { href: '/services/kitchens/leesburg-va', label: 'Leesburg kitchen remodeling' },
+      { href: '/services/basements/leesburg-va', label: 'Basement finishing in Leesburg' },
+      { href: '/services/decks/leesburg-va', label: 'Composite deck builder in Leesburg' },
+    ],
     description:
       "Leesburg is Loudoun County's seat and an incorporated town. Town limits cover Old Town and the streets around it. A Leesburg mailing address is not Town zoning: Lansdowne and River Creek sit in unincorporated county. Exterior work in the Old and Historic District goes through the Town Board of Architectural Review. Inside town limits, town zoning is approved before Loudoun County issues the building permit. The drive from Martinsburg is Route 9, which meets Route 7 in Leesburg. Real Elite remodels kitchens, primary suites, finished lower levels, additions, and outdoor living.",
     neighborhoods: ['Historic Old Town Leesburg', 'West of Route 15', 'Lansdowne on the Potomac', 'River Creek'],
