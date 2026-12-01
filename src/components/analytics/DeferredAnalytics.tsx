@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { initGtag, trackPageView } from '@/lib/analytics';
+import { initGtag, scrubAddressBar, setPageContext, trackPageView } from '@/lib/analytics';
 import { isAnalyticsExcludedPath } from '@/lib/analytics-exclusions';
 
 type DeferredAnalyticsProps = {
@@ -80,6 +80,8 @@ export default function DeferredAnalytics({ gaId, clarityId }: DeferredAnalytics
     if (!gaId && !clarityId) return;
 
     if (gaId) {
+      // Personal query params leave the address bar before any tag can read it.
+      scrubAddressBar();
       initGtag(gaId);
     }
 
@@ -115,17 +117,21 @@ export default function DeferredAnalytics({ gaId, clarityId }: DeferredAnalytics
     return cleanup;
   }, [gaId, clarityId, excluded]);
 
-  // Client navigations that happen before gtag.js has loaded. Enhanced
-  // measurement only sees history changes after the library is running, so
-  // a visitor who clicks a link as their first interaction would have no
-  // page_view for the second page. Once gtag.js is up this does nothing.
+  // Client navigations. Always: refresh the sanitized page_location /
+  // page_referrer gtag sends with every hit. And, only before gtag.js has
+  // loaded: send the page_view. Enhanced measurement only sees history
+  // changes after the library is running, so a visitor who clicks a link as
+  // their first interaction would have no page_view for the second page.
   const lastUrl = useRef<string | null>(null);
   useEffect(() => {
     if (excluded || !gaId) return;
+    scrubAddressBar();
     const url = window.location.href;
     const previous = lastUrl.current;
     lastUrl.current = url;
     if (previous === null || previous === url) return; // landing page: initGtag sent it
+    // Every later hit on this page carries the sanitized URL, not the raw one.
+    setPageContext({ location: url, referrer: previous });
     if (gtagLibraryLoaded()) return;
     trackPageView({ location: url, referrer: previous, title: document.title });
   }, [pathname, gaId, excluded]);

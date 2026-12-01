@@ -95,7 +95,7 @@ describe('DeferredAnalytics', () => {
       render(<DeferredAnalytics gaId="G-W9QH965H3Y" />);
 
       expect(document.querySelector(GTAG_SCRIPT)).toBeNull();
-      expect(queuedNames()).toEqual(['js', 'config', 'page_view']);
+      expect(queuedNames()).toEqual(['js', 'set', 'config', 'page_view']);
     });
 
     it('records a phone tap made in the first seconds with no earlier interaction', () => {
@@ -113,7 +113,7 @@ describe('DeferredAnalytics', () => {
         expect(document.querySelector(GTAG_SCRIPT)).toBeTruthy();
         // The library has not run: the event is sitting on the dataLayer,
         // behind config, for gtag.js to send when it arrives.
-        expect(queuedNames()).toEqual(['js', 'config', 'page_view', 'phone_click']);
+        expect(queuedNames()).toEqual(['js', 'set', 'config', 'page_view', 'phone_click']);
         const tap = Array.from(window.dataLayer!.at(-1) as ArrayLike<unknown>);
         expect(tap[2]).toEqual({ page_path: '/', location: 'sticky_mobile' });
       } finally {
@@ -127,7 +127,7 @@ describe('DeferredAnalytics', () => {
       expect(window.dataLayer).toBeUndefined();
 
       render(<DeferredAnalytics gaId="G-W9QH965H3Y" />);
-      expect(queuedNames()).toEqual(['js', 'config', 'page_view', 'estimate_step_view']);
+      expect(queuedNames()).toEqual(['js', 'set', 'config', 'page_view', 'estimate_step_view']);
     });
 
     it('still downloads gtag.js after 6 s when the visitor never interacts', () => {
@@ -153,7 +153,7 @@ describe('DeferredAnalytics', () => {
       nav.pathname = '/about';
       view.rerender(<DeferredAnalytics gaId="G-W9QH965H3Y" />);
 
-      expect(queuedNames()).toEqual(['js', 'config', 'page_view', 'page_view']);
+      expect(queuedNames()).toEqual(['js', 'set', 'config', 'page_view', 'set', 'page_view']);
       const second = Array.from(window.dataLayer!.at(-1) as ArrayLike<unknown>)[2];
       expect(second).toMatchObject({
         page_location: new URL('/about', landing).href,
@@ -166,11 +166,57 @@ describe('DeferredAnalytics', () => {
       const view = render(<DeferredAnalytics gaId="G-W9QH965H3Y" />);
       (window as unknown as Record<string, unknown>).google_tag_manager = {};
 
-      window.history.pushState(null, '', '/about');
+      window.history.pushState(null, '', '/about?email=jane%40example.com');
       nav.pathname = '/about';
       view.rerender(<DeferredAnalytics gaId="G-W9QH965H3Y" />);
 
-      expect(queuedNames()).toEqual(['js', 'config', 'page_view']);
+      // No page_view of ours, but the sanitized URL for gtag's own hits.
+      expect(queuedNames()).toEqual(['js', 'set', 'config', 'page_view', 'set']);
+      const context = Array.from(window.dataLayer!.at(-1) as ArrayLike<unknown>)[1];
+      expect(context).toEqual({
+        page_location: new URL('/about', window.location.href).href,
+        page_referrer: new URL('/', window.location.href).href,
+      });
     });
+  });
+
+  it('never puts a personal query parameter or fragment on the dataLayer', () => {
+    nav.pathname = '/contact';
+    window.history.replaceState(
+      null,
+      '',
+      '/contact?email=customer%40example.com&phone=2025550142&utm_source=google&gclid=abc123#estimate'
+    );
+    render(<DeferredAnalytics gaId="G-W9QH965H3Y" />);
+
+    const everything = JSON.stringify(
+      window.dataLayer!.map((entry) => Array.from(entry as ArrayLike<unknown>))
+    );
+    expect(everything).not.toMatch(/customer|example\.com|2025550142|estimate"/);
+    expect(everything).toContain('utm_source=google');
+    expect(everything).toContain('gclid=abc123');
+
+    // The address bar is cleaned too (GA4's own history tracking reads it);
+    // the anchor and the attribution parameters stay.
+    expect(window.location.pathname + window.location.search + window.location.hash).toBe(
+      '/contact?utm_source=google&gclid=abc123#estimate'
+    );
+
+    // The global override is queued before config, so gtag.js never falls
+    // back to reading location.href for itself.
+    expect(queuedNames().slice(0, 3)).toEqual(['js', 'set', 'config']);
+    const context = Array.from(window.dataLayer![1] as ArrayLike<unknown>)[1];
+    expect(context).toEqual({
+      page_location: new URL('/contact?utm_source=google&gclid=abc123', window.location.href).href,
+    });
+  });
+
+  it('leaves an address bar without personal data exactly as it was', () => {
+    nav.pathname = '/reviews';
+    window.history.replaceState({ keep: 1 }, '', '/reviews?service=roofing%20repair&utm_source=google#top');
+    const replace = vi.spyOn(window.history, 'replaceState');
+    render(<DeferredAnalytics gaId="G-W9QH965H3Y" />);
+    expect(replace).not.toHaveBeenCalled();
+    expect(window.location.search).toBe('?service=roofing%20repair&utm_source=google');
   });
 });

@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import type { ReactNode } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ContactLinkTracker from './ContactLinkTracker';
@@ -160,5 +161,65 @@ describe('taps made before hydration', () => {
   it('does nothing when the inline script never ran', () => {
     expect(() => render(<ContactLinkTracker />)).not.toThrow();
     expect(trackEvent).not.toHaveBeenCalled();
+  });
+});
+
+describe('a tap that lands while React is hydrating', () => {
+  /**
+   * Codex review 2026-11-30 (P2): the inline script and React's own handler
+   * both saw a click made right after hydrateRoot started, so one tap sent
+   * two phone_click events.
+   */
+  it('is counted once', async () => {
+    // The repo has no @types/react-dom, so these two are typed by hand.
+    type Root = { unmount(): void };
+    // @ts-expect-error untyped module
+    const server = (await import('react-dom/server')) as {
+      renderToString: (node: ReactNode) => string;
+    };
+    // @ts-expect-error untyped module
+    const client = (await import('react-dom/client')) as {
+      hydrateRoot: (container: Element, node: ReactNode) => Root;
+    };
+    const { renderToString } = server;
+    const { hydrateRoot } = client;
+    const { act } = await import('react');
+
+    const tree = (
+      <>
+        <ContactLinkTracker />
+        <PhoneLink location="sticky_mobile">Call</PhoneLink>
+      </>
+    );
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    container.innerHTML = renderToString(tree); // what the server sent
+    new Function(EARLY_CONTACT_CLICK_SCRIPT)(); // the inline script in <body>
+
+    let root: Root | undefined;
+    await act(async () => {
+      root = hydrateRoot(container, tree);
+      // Same task as hydrateRoot: React has its root listener, the early
+      // script still has its own, and no effect has run yet.
+      container.querySelector('a')!.click();
+    });
+
+    const phoneClicks = vi
+      .mocked(trackEvent)
+      .mock.calls.filter(([name]) => name === 'phone_click');
+    expect(phoneClicks).toHaveLength(1);
+    expect(phoneClicks[0][1]).toMatchObject({ location: 'sticky_mobile' });
+
+    // And the next tap, after hydration, is counted once by PhoneLink alone.
+    vi.mocked(trackEvent).mockClear();
+    await act(async () => {
+      container.querySelector('a')!.click();
+    });
+    expect(trackEvent).toHaveBeenCalledExactlyOnceWith('phone_click', {
+      location: 'sticky_mobile',
+    });
+
+    await act(async () => root?.unmount());
+    container.remove();
   });
 });

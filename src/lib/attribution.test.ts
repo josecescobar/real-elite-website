@@ -102,6 +102,12 @@ describe('captureFirstTouch — ad clicks and blocked storage', () => {
     });
   });
 
+  it('does not store a personal query parameter in the landing path', () => {
+    stubEnv({ search: '?email=jane%40example.com&utm_source=google', pathname: '/contact' });
+    captureFirstTouch();
+    expect(getAttribution()?.landingPath).toBe('/contact?utm_source=google');
+  });
+
   it('lets an explicit utm tag win over the click ID', () => {
     stubEnv({ search: '?utm_source=newsletter&utm_medium=email&gclid=abc123' });
     captureFirstTouch();

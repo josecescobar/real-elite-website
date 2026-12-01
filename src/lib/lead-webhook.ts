@@ -27,8 +27,41 @@ export type WebsiteLeadForWebhook = {
   town?: string;
   address?: string;
   howHeard?: string;
+  /** One line of first-touch attribution (see src/lib/lead-source.ts). */
+  sourceNote?: string | null;
   consent: StoredSmsConsent;
 };
+
+/**
+ * The Job Board intake builds its stored message as
+ * `summary + "\njob: <job_type>" + "\ncall_sid: <sid>"` and cuts the result
+ * at this many characters (job-board src/lead-intake.ts). Anything past it
+ * is silently lost.
+ */
+export const JOB_BOARD_MESSAGE_MAX = 2000;
+
+/**
+ * The summary sent to the Job Board: the customer's message, then the
+ * source note. The message is shortened when needed so that the note, the
+ * job line and the call_sid line all survive the intake's cut — a long
+ * message used to push the source note off the end.
+ */
+export function buildWebhookSummary(input: {
+  message?: string;
+  sourceNote?: string | null;
+  service: string;
+  callSid: string;
+}): string {
+  const message = input.message ?? '';
+  const note = input.sourceNote ?? '';
+  if (!note) return message;
+  const tail = `\njob: ${input.service}`.length + `\ncall_sid: ${input.callSid}`.length;
+  const separator = '\n\n';
+  const room = JOB_BOARD_MESSAGE_MAX - tail - note.length - separator.length;
+  if (!message || room <= 0) return note.slice(0, Math.max(0, JOB_BOARD_MESSAGE_MAX - tail));
+  const body = message.length > room ? `${message.slice(0, room - 1).trimEnd()}…` : message;
+  return `${body}${separator}${note}`;
+}
 
 export function websiteLeadCallSid(): string {
   return `web-${crypto.randomUUID()}`;
@@ -53,7 +86,12 @@ export function buildLeadWebhookPayload(
     job_type: input.service,
     urgency: 'normal',
     how_heard: input.howHeard || 'website',
-    summary: input.message ?? '',
+    summary: buildWebhookSummary({
+      message: input.message,
+      sourceNote: input.sourceNote,
+      service: input.service,
+      callSid,
+    }),
     spam: false,
     urgent: false,
     outcome: 'website_form',

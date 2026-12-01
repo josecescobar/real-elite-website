@@ -452,9 +452,11 @@ export async function POST(request: Request) {
           phone: values.phone!,
           email: values.email!,
           service: values.service!,
+          message: values.message,
           // The Job Board intake has no attribution fields, so the source
-          // and landing page ride at the end of the summary text.
-          message: [values.message, leadSourceNote(attribution)].filter(Boolean).join('\n\n'),
+          // and landing page ride at the end of the summary text;
+          // buildWebhookSummary keeps them inside the intake's 2,000 cut.
+          sourceNote: leadSourceNote(attribution),
           zip: values.zip,
           town: values.town,
           address: values.address,

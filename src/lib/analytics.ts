@@ -1,5 +1,11 @@
 import { ANALYTICS_EVENTS } from './analytics-events';
 import { isAnalyticsExcludedPath } from './analytics-exclusions';
+import {
+  queryHasPersonalData,
+  sanitizeEventParams,
+  sanitizePathForAnalytics,
+  sanitizeUrlForAnalytics,
+} from './analytics-sanitize';
 
 type GtagParams = Record<string, string | number | boolean | undefined>;
 
@@ -50,6 +56,14 @@ export function ensureGtagStub() {
  * interaction; a visitor whose first interaction is a link click is on the
  * second page by then, and the landing URL (with its `utm_*` / `gclid`) would
  * be lost. Later navigations are tracked by GA4 enhanced measurement.
+ *
+ * No raw URL reaches GA. `setPageContext` puts the sanitized `page_location`
+ * (and referrer) on gtag's global parameters ahead of `config`, which
+ * replaces the `location.href` / `document.referrer` gtag.js would otherwise
+ * read for itself on every hit; DeferredAnalytics refreshes it on each client
+ * navigation. It is a `set`, not a `config` field, because a `config` field
+ * outranks `set` and could not be updated afterwards without a second
+ * `config` call, which this property's tag ignores.
  */
 export function initGtag(gaId: string) {
   if (typeof window === 'undefined') return;
@@ -58,6 +72,7 @@ export function initGtag(gaId: string) {
 
   ensureGtagStub();
   window.gtag!('js', new Date());
+  setPageContext({ location: window.location.href, referrer: document.referrer });
   window.gtag!('config', gaId, { send_page_view: false });
   trackPageView({
     location: window.location.href,
@@ -73,14 +88,53 @@ export function initGtag(gaId: string) {
 }
 
 /**
+ * Remove personal query parameters from the address bar itself (the fragment
+ * and every other parameter stay). `setPageContext` covers the hits we and
+ * gtag.js send for the current page, but GA4's enhanced measurement reads
+ * the browser's own URL when a client navigation happens and reports the
+ * page being left as `page_referrer` — measured 2026-11-30, a `?phone=` on
+ * the landing URL reached GA that way. With the address bar clean there is
+ * no raw URL left for it to read. A URL without personal data is not touched.
+ */
+export function scrubAddressBar() {
+  if (typeof window === 'undefined') return;
+  try {
+    const { pathname, search, hash } = window.location;
+    if (!queryHasPersonalData(search)) return;
+    window.history.replaceState(
+      window.history.state,
+      '',
+      sanitizePathForAnalytics(pathname + search) + hash
+    );
+  } catch {
+    /* history unavailable — setPageContext still covers our own hits */
+  }
+}
+
+/**
+ * Set the sanitized URL and referrer every later hit is sent with, in place
+ * of the raw `location.href` / `document.referrer` gtag.js reads by default.
+ */
+export function setPageContext(page: { location: string; referrer?: string }) {
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  const referrer = sanitizeUrlForAnalytics(page.referrer);
+  window.gtag('set', {
+    page_location: sanitizeUrlForAnalytics(page.location),
+    ...(referrer ? { page_referrer: referrer } : {}),
+  });
+}
+
+/**
  * A `page_view` with explicit URL and referrer. Only for the landing page and
- * for client navigations that happen before `gtag.js` has loaded.
+ * for client navigations that happen before `gtag.js` has loaded. The URL
+ * and referrer are sanitized here (see analytics-sanitize.ts).
  */
 export function trackPageView(page: { location: string; referrer?: string; title?: string }) {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  const referrer = sanitizeUrlForAnalytics(page.referrer);
   window.gtag('event', 'page_view', {
-    page_location: page.location,
-    ...(page.referrer ? { page_referrer: page.referrer } : {}),
+    page_location: sanitizeUrlForAnalytics(page.location),
+    ...(referrer ? { page_referrer: referrer } : {}),
     ...(page.title ? { page_title: page.title } : {}),
   });
 }
@@ -97,7 +151,8 @@ export function trackEvent(name: string, params: GtagParams = {}) {
   if (typeof window === 'undefined') return;
   // Internal tools never create GA globals (audit M1).
   if (isAnalyticsExcludedPath(window.location.pathname)) return;
-  const payload = { page_path: window.location.pathname, ...params };
+  // Strings are cleaned of emails, phone numbers and personal query params.
+  const payload = sanitizeEventParams({ page_path: window.location.pathname, ...params });
   if (typeof window.gtag === 'function') {
     window.gtag('event', name, payload);
     return;

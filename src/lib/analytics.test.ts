@@ -136,8 +136,15 @@ describe('initGtag', () => {
     initGtag('G-TEST');
     const queued = commands();
     expect(queued[0][0]).toBe('js');
-    expect(queued[1]).toEqual(['config', 'G-TEST', { send_page_view: false }]);
-    expect(queued[2]).toEqual([
+    expect(queued[1]).toEqual([
+      'set',
+      {
+        page_location: 'https://www.realelitecontracting.com/test-page',
+        page_referrer: 'https://www.google.com/',
+      },
+    ]);
+    expect(queued[2]).toEqual(['config', 'G-TEST', { send_page_view: false }]);
+    expect(queued[3]).toEqual([
       'event',
       'page_view',
       {
@@ -151,7 +158,8 @@ describe('initGtag', () => {
   it('leaves page_referrer off when the visitor arrived with none', () => {
     stubWindow(undefined);
     initGtag('G-TEST');
-    expect(commands()[2][2]).not.toHaveProperty('page_referrer');
+    expect(commands()[3][2]).not.toHaveProperty('page_referrer');
+    expect(commands()[1][1]).not.toHaveProperty('page_referrer');
   });
 
   it('sends events that fired earlier after config, keeping their order and path', () => {
@@ -161,8 +169,8 @@ describe('initGtag', () => {
     initGtag('G-TEST');
     const queued = commands();
     const names = queued.map((c) => (c[0] === 'event' ? c[1] : c[0]));
-    expect(names).toEqual(['js', 'config', 'page_view', 'phone_click', 'estimate_step_view']);
-    expect(queued[3][2]).toEqual({ page_path: '/test-page', location: 'hero' });
+    expect(names).toEqual(['js', 'set', 'config', 'page_view', 'phone_click', 'estimate_step_view']);
+    expect(queued[4][2]).toEqual({ page_path: '/test-page', location: 'hero' });
     expect(window.__reaPendingGaEvents).toEqual([]);
   });
 
@@ -190,5 +198,56 @@ describe('initGtag', () => {
     for (let i = 0; i < 130; i += 1) trackEvent('estimate_step_view', { step: i });
     expect(window.__reaPendingGaEvents).toHaveLength(100);
     expect(window.__reaPendingGaEvents?.at(-1)?.params.step).toBe(129);
+  });
+});
+
+describe('personal data never reaches gtag', () => {
+  function stubLanding(href: string, referrer = '') {
+    const url = new URL(href);
+    vi.stubGlobal('window', {
+      gtag: undefined,
+      dataLayer: undefined,
+      location: { pathname: url.pathname, href },
+    });
+    vi.stubGlobal('document', { referrer, title: 'Contact' });
+  }
+
+  it('strips email and phone from the landing URL and the referrer', () => {
+    stubLanding(
+      'https://www.realelitecontracting.com/contact?email=customer%40example.com&phone=2025550142&utm_source=google&gclid=abc#estimate',
+      'https://partner.example/thanks?email=customer@example.com&ref=1'
+    );
+    initGtag('G-TEST');
+    const sent = JSON.stringify(commands());
+    expect(sent).not.toMatch(/customer|2025550142|%40|estimate/);
+
+    const clean = 'https://www.realelitecontracting.com/contact?utm_source=google&gclid=abc';
+    const [, context] = commands()[1];
+    expect(context).toEqual({
+      page_location: clean,
+      page_referrer: 'https://partner.example/thanks?ref=1',
+    });
+    expect(commands()[3][2]).toMatchObject({
+      page_location: clean,
+      page_referrer: 'https://partner.example/thanks?ref=1',
+    });
+  });
+
+  it('redacts email, phone and URL values passed as event params', () => {
+    const gtag = vi.fn();
+    stubWindow(gtag);
+    trackEvent('post_lead_click', {
+      action: 'call',
+      link_url: 'https://www.realelitecontracting.com/thanks?name=Jane&utm_source=google#top',
+      note: 'reach me at jane@example.com or (202) 555-0142',
+      step: 2,
+    });
+    expect(gtag).toHaveBeenCalledWith('event', 'post_lead_click', {
+      page_path: '/test-page',
+      action: 'call',
+      link_url: 'https://www.realelitecontracting.com/thanks?utm_source=google',
+      note: 'reach me at (redacted) or (redacted)',
+      step: 2,
+    });
   });
 });

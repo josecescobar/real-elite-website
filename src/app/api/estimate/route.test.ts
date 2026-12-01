@@ -908,6 +908,36 @@ describe('POST /api/estimate — lead source without GA4', () => {
     expect(payload.how_heard).toBe('www.google.com');
   });
 
+  it('keeps the source note when the message is at the 2,000-character limit', async () => {
+    process.env.LEAD_WEBHOOK_URL = 'https://job-board.example/api/leads';
+    const fetchMock = mockResendOk();
+    const POST = await loadPOST();
+    const res = await POST(
+      makeRequest(
+        {
+          ...validBody,
+          message: 'm'.repeat(2000),
+          referrer: 'www.google.com',
+          landingPath: '/services/decks/ashburn-va',
+        },
+        '203.0.113.93'
+      )
+    );
+    expect(res.status).toBe(200);
+    const webhookCall = fetchMock.mock.calls.find(
+      ([url]) => url === 'https://job-board.example/api/leads'
+    );
+    const payload = JSON.parse(webhookCall![1].body as string);
+    // The Job Board stores summary + job + call_sid, cut at 2,000.
+    const stored = [payload.summary, `job: ${payload.job_type}`, `call_sid: ${payload.call_sid}`]
+      .join('\n')
+      .slice(0, 2000);
+    expect(stored).toContain(
+      'Website source: Organic search (www.google.com) · Landing page: /services/decks/ashburn-va'
+    );
+    expect(stored).toContain(`call_sid: ${payload.call_sid}`);
+  });
+
   it('leaves the summary untouched when the browser sent no attribution', async () => {
     process.env.LEAD_WEBHOOK_URL = 'https://job-board.example/api/leads';
     const fetchMock = mockResendOk();

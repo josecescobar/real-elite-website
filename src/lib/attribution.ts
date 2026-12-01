@@ -18,6 +18,8 @@
  * Client-only (reads `window`); safe no-op during SSR.
  */
 
+import { sanitizePathForAnalytics } from './analytics-sanitize';
+
 const STORAGE_KEY = 'realelite-attribution';
 
 /**
@@ -95,7 +97,8 @@ export function captureFirstTouch(): void {
       utmTerm: pick('utm_term'),
       utmContent: pick('utm_content'),
       referrer,
-      landingPath: clip(window.location.pathname + window.location.search),
+      // Personal query params (?email=…) are stripped; utm_* / click IDs stay.
+      landingPath: clip(sanitizePathForAnalytics(window.location.pathname + window.location.search)),
     };
 
     memoryRecord = record;
