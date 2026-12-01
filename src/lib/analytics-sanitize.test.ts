@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   redactPii,
+  redactPiiInAttributionValue,
   sanitizeEventParams,
   sanitizePathForAnalytics,
   sanitizeUrlForAnalytics,
@@ -24,9 +25,23 @@ describe('sanitizeUrlForAnalytics', () => {
     }
   );
 
-  it('keeps attribution parameters untouched', () => {
-    const url = `${SITE}/paving?utm_source=google&utm_medium=cpc&utm_campaign=spring&gclid=Cj0KCQ1234567890123&gbraid=1&wbraid=2&msclkid=3&fbclid=4`;
+  it('keeps attribution parameters, including click IDs with long digit runs', () => {
+    const url = `${SITE}/paving?utm_source=google&utm_medium=cpc&utm_campaign=spring2026&gclid=Cj0KCQ1234567890123xYz&gbraid=0AAAAAB12345678901&wbraid=2&msclkid=12345678901234567890abcdef012345&fbclid=IwAR0123456789012`;
     expect(sanitizeUrlForAnalytics(url)).toBe(url);
+  });
+
+  /** Codex review 2026-11-30 (P1): PII inside an allowlisted key got through. */
+  it('redacts an email or phone inside a utm_* or click-ID value', () => {
+    const clean = sanitizeUrlForAnalytics(
+      `${SITE}/contact?utm_term=jane%40example.com&utm_content=2025550142&utm_campaign=call-(202)%20555-0142&gclid=jane%40example.com&utm_source=google`
+    );
+    expect(clean).not.toMatch(/jane|example\.com|2025550142|555/);
+    const q = new URL(clean).searchParams;
+    expect(q.get('utm_term')).toBe('(redacted)');
+    expect(q.get('utm_content')).toBe('(redacted)');
+    expect(q.get('utm_campaign')).toBe('call-(redacted)');
+    expect(q.get('gclid')).toBe('(redacted)');
+    expect(q.get('utm_source')).toBe('google');
   });
 
   it('redacts an email or phone hiding under an unknown key', () => {
@@ -83,5 +98,19 @@ describe('redactPii / sanitizeEventParams', () => {
     expect(
       sanitizeEventParams({ step: 2, ok: true, none: undefined, who: 'jane@example.com', page_path: '/a?tel=1' })
     ).toEqual({ step: 2, ok: true, none: undefined, who: '(redacted)', page_path: '/a' });
+  });
+});
+
+describe('redactPiiInAttributionValue', () => {
+  it('redacts a standalone phone and any email', () => {
+    expect(redactPiiInAttributionValue('2025550142')).toBe('(redacted)');
+    expect(redactPiiInAttributionValue('+1 (202) 555-0142')).toBe('(redacted)');
+    expect(redactPiiInAttributionValue('x_jane@example.com_y')).not.toContain('jane');
+  });
+
+  it('leaves digits inside an opaque token alone', () => {
+    for (const id of ['12345678901234567890abcdef012345', 'Cj0KCQ1234567890123xYz', 'spring2026']) {
+      expect(redactPiiInAttributionValue(id)).toBe(id);
+    }
   });
 });

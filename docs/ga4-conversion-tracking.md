@@ -188,17 +188,47 @@ sent no hit for those events at all.
   the new `SmsLink`, and `ContactLinkTracker` for any other link, including
   taps made before React hydrates.
 - `generate_lead` now carries `form` as well as `page_path`.
+- `src/lib/analytics-sanitize.ts`: every URL and string parameter is cleaned
+  of personal data before it reaches gtag, and the sanitized `page_location`
+  replaces the raw one gtag.js would read for itself.
+- `DeferredAnalytics` sends the `page_view` for every client navigation
+  (see the required GA4 setting below).
 
 Re-measured after the change: `page_view` (`_ss=1`, `dr=https://www.google.com/`)
 sent to `analytics.google.com`, no CSP violations, `estimate_step_view` sent,
 and a phone tap 1.2 s after load with no earlier interaction sent
 `phone_click`.
 
-### Still to do in GA4 Admin (unchanged, and still not done)
+### Still to do in GA4 Admin — two settings, both required
 
-The public tag config on 2026-11-30 still lists `purchase`,
-`close_convert_lead` and `qualify_lead` as the only key events. Mark
-`generate_lead`, `phone_click` and `sms_click` (steps under "Fix" above).
+**1. Key events (unchanged, and still not done).** The public tag config on
+2026-11-30 still lists `purchase`, `close_convert_lead` and `qualify_lead` as
+the only key events. Mark `generate_lead`, `phone_click` and `sms_click`
+(steps under "Fix" above).
+
+**2. Turn off "Page changes based on browser history events".**
+
+1. GA4 → **Admin** → **Data collection and modification** → **Data streams**
+   → the web stream (`G-W9QH965H3Y`)
+2. **Enhanced measurement** → the gear icon
+3. Under **Page views** → **Show advanced settings**
+4. Untick **Page changes based on browser history events** (leave "Page
+   loads" ticked) → **Save**
+
+Why it is required: the site now sends its own `page_view` for every client
+navigation (any change of path or query string), with the URL and referrer
+sanitized — personal query parameters (`email`, `phone`, `name`, `address`,
+…) removed, and anything shaped like an email or phone number redacted, even
+inside a `utm_*` value. GA4's history setting sends a second `page_view` for
+the same navigation, built from the raw browser URL. Until it is off:
+
+- every client navigation is counted as two page views, and
+- that second hit can carry an unsanitized URL or referrer (measured
+  2026-11-30: a `?phone=` on the landing URL reached GA as `page_referrer`
+  on the next navigation).
+
+Nothing is lost by turning it off. The site does not rewrite the address bar
+to work around this; the setting is the fix.
 
 ### Reading the numbers across this date
 

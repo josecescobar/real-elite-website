@@ -141,3 +141,31 @@ describe('contact and CTA surfaces use the canonical names', () => {
     expect(layout.indexOf('<DeferredAnalytics')).toBeLessThan(layout.indexOf('<ContactLinkTracker />'));
   });
 });
+
+/**
+ * Analytics never rewrites the address bar. A history.replaceState from here
+ * bypasses the Next.js router's own history state, so a refresh could bring
+ * the old URL back (Codex review 2026-11-30). URLs are sanitized on the way
+ * to gtag instead; see analytics-sanitize.ts.
+ */
+describe('analytics code leaves browser history alone', () => {
+  const FILES = [
+    'src/lib/analytics.ts',
+    'src/lib/analytics-events.ts',
+    'src/lib/analytics-sanitize.ts',
+    'src/lib/analytics-exclusions.ts',
+    'src/lib/attribution.ts',
+    'src/lib/contact-link-tracking.ts',
+    'src/components/analytics/AttributionTracker.tsx',
+    'src/components/analytics/ContactLinkTracker.tsx',
+    'src/components/analytics/DeferredAnalytics.tsx',
+    'src/components/analytics/GoogleTagManager.tsx',
+    'src/components/analytics/PhoneLink.tsx',
+    'src/components/analytics/SmsLink.tsx',
+    'src/components/analytics/TrackedLink.tsx',
+  ];
+
+  it.each(FILES)('%s calls neither replaceState nor pushState', (file) => {
+    expect(read(file)).not.toMatch(/replaceState|pushState/);
+  });
+});

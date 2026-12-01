@@ -7,7 +7,7 @@
 
 export const REDACTED = '(redacted)';
 
-/** Query keys that are attribution, never personal data. Values kept as-is. */
+/** Attribution query keys. Always kept; values pass redactPiiInAttributionValue. */
 const KEEP_KEY = /^(utm_[a-z_]+|gclid|gbraid|wbraid|msclkid|fbclid|gad_source|srsltid)$/;
 
 /** Query keys that name personal data. The whole parameter is dropped. */
@@ -28,10 +28,31 @@ export function redactPii(text: string): string {
   return text.replace(EMAIL, REDACTED).replace(PHONE, REDACTED);
 }
 
+const ALNUM = /[A-Za-z0-9]/;
+
+/**
+ * The rule for attribution values (`utm_*`, click IDs). Emails are redacted
+ * anywhere. A digit run is redacted only when it stands alone, not when it is
+ * part of a longer letters-and-digits token: click IDs are opaque strings
+ * (an `msclkid` is 32 hex characters) and routinely contain ten digits in a
+ * row, and rewriting one would break ad attribution.
+ * (Neighbour check by hand: a regex lookbehind fails to parse on old Safari.)
+ */
+export function redactPiiInAttributionValue(text: string): string {
+  return text
+    .replace(EMAIL, REDACTED)
+    .replace(PHONE, (match: string, offset: number, whole: string) => {
+      const before = whole[offset - 1] ?? '';
+      const after = whole[offset + match.length] ?? '';
+      return ALNUM.test(before) || ALNUM.test(after) ? match : REDACTED;
+    });
+}
+
 /**
  * A URL that is safe to send to analytics: no fragment, no personal-data
  * query parameters, and no email / phone shaped value anywhere else.
- * Attribution parameters (`utm_*`, click IDs) are kept untouched.
+ * Attribution parameters (`utm_*`, click IDs) are kept, with any email or
+ * phone shaped value inside them redacted.
  * A string that will not parse loses its query and fragment entirely.
  */
 export function sanitizeUrlForAnalytics(raw: string | null | undefined): string {
@@ -49,7 +70,9 @@ export function sanitizeUrlForAnalytics(raw: string | null | undefined): string 
   const kept: [string, string][] = [];
   for (const [key, value] of new URLSearchParams(url.search)) {
     const k = key.toLowerCase();
-    if (KEEP_KEY.test(k)) kept.push([key, value]);
+    // Attribution keys are kept, but a value shaped like an email or a phone
+    // number is still redacted (utm_term=jane%40example.com).
+    if (KEEP_KEY.test(k)) kept.push([key, redactPiiInAttributionValue(value)]);
     else if (PII_KEYS.has(k)) continue;
     else kept.push([redactPii(key), redactPii(value)]);
   }
@@ -65,18 +88,6 @@ export function sanitizeUrlForAnalytics(raw: string | null | undefined): string 
   if (cleanPath !== path) url.pathname = cleanPath;
 
   return url.toString();
-}
-
-/** True when a query string holds something the rules above would remove. */
-export function queryHasPersonalData(search: string | null | undefined): boolean {
-  if (!search) return false;
-  for (const [key, value] of new URLSearchParams(search)) {
-    const k = key.toLowerCase();
-    if (KEEP_KEY.test(k)) continue;
-    if (PII_KEYS.has(k)) return true;
-    if (redactPii(key) !== key || redactPii(value) !== value) return true;
-  }
-  return false;
 }
 
 /** The same rules for a path + query such as `/contact?email=…`. */

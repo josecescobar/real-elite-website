@@ -108,6 +108,22 @@ describe('captureFirstTouch — ad clicks and blocked storage', () => {
     expect(getAttribution()?.landingPath).toBe('/contact?utm_source=google');
   });
 
+  it('redacts an email or phone inside a utm value before it is stored or posted', () => {
+    stubEnv({
+      search: '?utm_source=jane%40example.com&utm_medium=cpc&utm_campaign=2025550142&utm_term=jane%40example.com',
+      pathname: '/contact',
+    });
+    captureFirstTouch();
+    const payload = attributionPayload();
+    expect(JSON.stringify(payload)).not.toMatch(/jane|example\.com|2025550142/);
+    expect(payload).toMatchObject({
+      utmSource: '(redacted)',
+      utmMedium: 'cpc',
+      utmCampaign: '(redacted)',
+    });
+    expect(JSON.stringify(getAttribution())).not.toMatch(/jane|2025550142/);
+  });
+
   it('lets an explicit utm tag win over the click ID', () => {
     stubEnv({ search: '?utm_source=newsletter&utm_medium=email&gclid=abc123' });
     captureFirstTouch();

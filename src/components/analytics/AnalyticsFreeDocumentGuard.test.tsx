@@ -14,7 +14,10 @@ import { isAnalyticsExcludedPath } from '@/lib/analytics-exclusions';
  */
 
 const nav = vi.hoisted(() => ({ pathname: '/' }));
-vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname }));
+vi.mock('next/navigation', () => ({
+  usePathname: () => nav.pathname,
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock('next/script', () => ({
   // Mirrors what the real GTM snippet leaves behind once it runs.
   default: ({ id }: { id?: string; children?: ReactNode }) => {

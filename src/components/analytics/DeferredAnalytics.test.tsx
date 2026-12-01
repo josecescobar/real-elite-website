@@ -3,8 +3,11 @@ import { render, waitFor } from '@testing-library/react';
 import { trackEvent } from '@/lib/analytics';
 import DeferredAnalytics from './DeferredAnalytics';
 
-const nav = vi.hoisted(() => ({ pathname: null as string | null }));
-vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname }));
+const nav = vi.hoisted(() => ({ pathname: null as string | null, search: '' }));
+vi.mock('next/navigation', () => ({
+  usePathname: () => nav.pathname,
+  useSearchParams: () => new URLSearchParams(nav.search),
+}));
 
 /** dataLayer entries are `arguments` objects; reduce each to its name. */
 function queuedNames(): unknown[] {
@@ -25,6 +28,7 @@ afterEach(() => {
   resetGaGlobals();
   window.history.replaceState(null, '', '/');
   nav.pathname = null;
+  nav.search = '';
   document.head.querySelectorAll('script').forEach((node) => node.remove());
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -160,23 +164,61 @@ describe('DeferredAnalytics', () => {
         page_referrer: landing,
       });
     });
+  });
 
-    it('leaves later navigations to gtag.js once it is running', () => {
+  describe('client navigations', () => {
+    const last = (n: number) => Array.from(window.dataLayer!.at(n) as ArrayLike<unknown>);
+
+    it('sends its own sanitized page_view after gtag.js is running too', () => {
       nav.pathname = '/';
       const view = render(<DeferredAnalytics gaId="G-W9QH965H3Y" />);
       (window as unknown as Record<string, unknown>).google_tag_manager = {};
 
       window.history.pushState(null, '', '/about?email=jane%40example.com');
       nav.pathname = '/about';
+      nav.search = 'email=jane%40example.com';
       view.rerender(<DeferredAnalytics gaId="G-W9QH965H3Y" />);
 
-      // No page_view of ours, but the sanitized URL for gtag's own hits.
-      expect(queuedNames()).toEqual(['js', 'set', 'config', 'page_view', 'set']);
-      const context = Array.from(window.dataLayer!.at(-1) as ArrayLike<unknown>)[1];
-      expect(context).toEqual({
+      expect(queuedNames()).toEqual(['js', 'set', 'config', 'page_view', 'set', 'page_view']);
+      const clean = {
         page_location: new URL('/about', window.location.href).href,
         page_referrer: new URL('/', window.location.href).href,
-      });
+      };
+      expect(last(-2)[1]).toEqual(clean);
+      expect(last(-1)[2]).toMatchObject(clean);
+    });
+
+    /** Codex review 2026-11-30 (P1): /contact → /contact?phone=… was skipped. */
+    it('treats a query-only change as a navigation, and sanitizes it', () => {
+      window.history.replaceState(null, '', '/contact');
+      nav.pathname = '/contact';
+      const view = render(<DeferredAnalytics gaId="G-W9QH965H3Y" />);
+
+      window.history.pushState(null, '', '/contact?phone=2025550142&service=decks#estimate');
+      nav.search = 'phone=2025550142&service=decks';
+      view.rerender(<DeferredAnalytics gaId="G-W9QH965H3Y" />);
+
+      expect(queuedNames()).toEqual(['js', 'set', 'config', 'page_view', 'set', 'page_view']);
+      const clean = {
+        page_location: new URL('/contact?service=decks', window.location.href).href,
+        page_referrer: new URL('/contact', window.location.href).href,
+      };
+      expect(last(-2)[1]).toEqual(clean);
+      expect(last(-1)[2]).toMatchObject(clean);
+      expect(JSON.stringify(window.dataLayer!.map((e) => Array.from(e as ArrayLike<unknown>)))).not.toMatch(
+        /2025550142|estimate"/
+      );
+    });
+
+    it('does not count a hash-only change as a page', () => {
+      window.history.replaceState(null, '', '/contact');
+      nav.pathname = '/contact';
+      const view = render(<DeferredAnalytics gaId="G-W9QH965H3Y" />);
+
+      window.history.pushState(null, '', '/contact#estimate');
+      view.rerender(<DeferredAnalytics gaId="G-W9QH965H3Y" />);
+
+      expect(queuedNames()).toEqual(['js', 'set', 'config', 'page_view']);
     });
   });
 
@@ -196,11 +238,8 @@ describe('DeferredAnalytics', () => {
     expect(everything).toContain('utm_source=google');
     expect(everything).toContain('gclid=abc123');
 
-    // The address bar is cleaned too (GA4's own history tracking reads it);
-    // the anchor and the attribution parameters stay.
-    expect(window.location.pathname + window.location.search + window.location.hash).toBe(
-      '/contact?utm_source=google&gclid=abc123#estimate'
-    );
+    // The address bar is the visitor's: analytics never rewrites it.
+    expect(window.location.search).toContain('email=customer%40example.com');
 
     // The global override is queued before config, so gtag.js never falls
     // back to reading location.href for itself.
@@ -209,14 +248,5 @@ describe('DeferredAnalytics', () => {
     expect(context).toEqual({
       page_location: new URL('/contact?utm_source=google&gclid=abc123', window.location.href).href,
     });
-  });
-
-  it('leaves an address bar without personal data exactly as it was', () => {
-    nav.pathname = '/reviews';
-    window.history.replaceState({ keep: 1 }, '', '/reviews?service=roofing%20repair&utm_source=google#top');
-    const replace = vi.spyOn(window.history, 'replaceState');
-    render(<DeferredAnalytics gaId="G-W9QH965H3Y" />);
-    expect(replace).not.toHaveBeenCalled();
-    expect(window.location.search).toBe('?service=roofing%20repair&utm_source=google');
   });
 });

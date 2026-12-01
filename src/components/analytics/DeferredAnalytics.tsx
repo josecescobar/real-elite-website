@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { usePathname } from 'next/navigation';
-import { initGtag, scrubAddressBar, setPageContext, trackPageView } from '@/lib/analytics';
+import { Suspense, useEffect, useRef } from 'react';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { initGtag, setPageContext, trackPageView } from '@/lib/analytics';
 import { isAnalyticsExcludedPath } from '@/lib/analytics-exclusions';
 
 type DeferredAnalyticsProps = {
@@ -44,9 +44,35 @@ function loadClarity(id: string) {
   injectScript(src);
 }
 
-/** True once gtag.js has run; from then on it tracks navigations itself. */
-function gtagLibraryLoaded() {
-  return (window as Window & { google_tag_manager?: unknown }).google_tag_manager !== undefined;
+/**
+ * One sanitized `page_view` for every client navigation: a change of path
+ * OR of query string (a hash-only change is not a new page). It also
+ * refreshes the sanitized page_location / page_referrer that gtag sends with
+ * every other hit on the new page.
+ *
+ * This is the site's only source of navigation page_views. GA4's "Page
+ * changes based on browser history events" must be OFF in the GA4 admin
+ * (docs/ga4-conversion-tracking.md): left on, it sends a second page_view
+ * for the same navigation, built from the raw browser URL.
+ *
+ * A separate component because `useSearchParams` needs a Suspense boundary
+ * on statically rendered pages; DeferredAnalytics itself must not suspend.
+ */
+function NavigationPageViews() {
+  const pathname = usePathname();
+  const search = useSearchParams()?.toString() ?? '';
+  const lastUrl = useRef<string | null>(null);
+
+  useEffect(() => {
+    const url = window.location.href.split('#', 1)[0];
+    const previous = lastUrl.current;
+    lastUrl.current = url;
+    if (previous === null || previous === url) return; // landing page: initGtag sent it
+    setPageContext({ location: url, referrer: previous });
+    trackPageView({ location: url, referrer: previous, title: document.title });
+  }, [pathname, search]);
+
+  return null;
 }
 
 /**
@@ -80,8 +106,6 @@ export default function DeferredAnalytics({ gaId, clarityId }: DeferredAnalytics
     if (!gaId && !clarityId) return;
 
     if (gaId) {
-      // Personal query params leave the address bar before any tag can read it.
-      scrubAddressBar();
       initGtag(gaId);
     }
 
@@ -117,24 +141,10 @@ export default function DeferredAnalytics({ gaId, clarityId }: DeferredAnalytics
     return cleanup;
   }, [gaId, clarityId, excluded]);
 
-  // Client navigations. Always: refresh the sanitized page_location /
-  // page_referrer gtag sends with every hit. And, only before gtag.js has
-  // loaded: send the page_view. Enhanced measurement only sees history
-  // changes after the library is running, so a visitor who clicks a link as
-  // their first interaction would have no page_view for the second page.
-  const lastUrl = useRef<string | null>(null);
-  useEffect(() => {
-    if (excluded || !gaId) return;
-    scrubAddressBar();
-    const url = window.location.href;
-    const previous = lastUrl.current;
-    lastUrl.current = url;
-    if (previous === null || previous === url) return; // landing page: initGtag sent it
-    // Every later hit on this page carries the sanitized URL, not the raw one.
-    setPageContext({ location: url, referrer: previous });
-    if (gtagLibraryLoaded()) return;
-    trackPageView({ location: url, referrer: previous, title: document.title });
-  }, [pathname, gaId, excluded]);
-
-  return null;
+  if (excluded || !gaId) return null;
+  return (
+    <Suspense fallback={null}>
+      <NavigationPageViews />
+    </Suspense>
+  );
 }

@@ -18,7 +18,7 @@
  * Client-only (reads `window`); safe no-op during SSR.
  */
 
-import { sanitizePathForAnalytics } from './analytics-sanitize';
+import { redactPiiInAttributionValue, sanitizePathForAnalytics } from './analytics-sanitize';
 
 const STORAGE_KEY = 'realelite-attribution';
 
@@ -74,7 +74,8 @@ export function captureFirstTouch(): void {
     const params = new URLSearchParams(window.location.search);
     const pick = (k: string) => {
       const v = params.get(k);
-      return v ? clip(v) : undefined;
+      // A campaign tag can carry an email or phone (utm_term=jane@…): redact.
+      return v ? clip(redactPiiInAttributionValue(v)) : undefined;
     };
 
     let referrer: string | undefined;
