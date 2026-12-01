@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   }),
   title: fitTitle(`Storm Damage Roof Inspection (Free) — WV / MD / VA | ${BUSINESS.name}`),
   description:
-    'Free post-storm roof inspection from a family-run local roofer. Hail and wind damage documented for your insurance carrier. Same-week appointments.',
+    `Free post-storm roof inspection from a family-run local roofer. Hail and wind damage documented for your insurance carrier. Call ${BUSINESS.phone}.`,
 };
 
 const WHAT_WE_CHECK = [
@@ -75,7 +75,7 @@ const PROCESS = [
     step: '1',
     title: 'Call or book online',
     body:
-      `One call to ${BUSINESS.phone} or the form below. We schedule a free inspection — usually same-week in the Eastern Panhandle.`,
+      `One call to ${BUSINESS.phone} or the form below. We schedule a free inspection as soon as the crew can get there.`,
   },
   {
     icon: Camera,
@@ -213,7 +213,7 @@ export default function StormDamagePage() {
               <li aria-hidden="true" className="text-white/30">·</li>
               <li>Insurance-Friendly</li>
               <li aria-hidden="true" className="text-white/30">·</li>
-              <li className="text-brand-red-light">Same-Week Inspections</li>
+              <li className="text-brand-red-light">Free Inspections</li>
             </ul>
           </div>
         </Container>
@@ -392,7 +392,7 @@ export default function StormDamagePage() {
             <span className="text-brand-red-light">Free storm inspection.</span>
           </h2>
           <p className="text-charcoal-300 mb-8 max-w-2xl mx-auto">
-            Same-week appointments across Martinsburg, Frederick, Winchester,
+            Free inspections across Martinsburg, Frederick, Winchester,
             Leesburg, and the surrounding tri-state.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
