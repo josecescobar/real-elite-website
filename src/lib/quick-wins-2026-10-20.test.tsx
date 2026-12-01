@@ -176,8 +176,8 @@ describe('consultation town list', () => {
     for (const t of TOWNS) {
       const label = t.label as string;
       if (generic.test(label)) continue;
-      const city = label.replace(/^City of /, '').replace(/, MD$/, '');
-      const state = label.endsWith(', MD') ? 'MD' : 'VA';
+      const city = label.replace(/^City of /, '').replace(/, (WV|VA|MD|PA)$/, '');
+      const state = label.match(/, (WV|VA|MD|PA)$/)?.[1] ?? 'VA';
       const match = ALL_SERVICE_AREAS.find((a) => a.city === city && a.state === state);
       expect(match, label).toBeDefined();
     }

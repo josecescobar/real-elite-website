@@ -565,6 +565,8 @@ describe('POST /api/estimate — consultation intake fields (town, referralSourc
         {
           ...validBody,
           service: '[Luxury Consultation] Kitchen Renovation',
+          zip: '20147',
+          message: 'Kitchen renovation.',
           town: 'Ashburn',
           referralSource: 'A real estate agent',
         },
@@ -972,5 +974,37 @@ describe('POST /api/estimate — lead source without GA4', () => {
       referrer: null,
       landing_path: '/paving?gclid=abc',
     });
+  });
+});
+
+
+describe('POST /api/estimate — six consultation essentials', () => {
+  const essentials = { ...validBody, service: '[Luxury Consultation] Kitchen Renovation', zip: '25401', message: 'Update the kitchen layout.' };
+
+  it('accepts only the six required fields', async () => {
+    mockResendOk();
+    const POST = await loadPOST();
+    expect((await POST(makeRequest(essentials))).status).toBe(200);
+  });
+
+  it.each(['fullName', 'email', 'phone', 'service', 'zip', 'message'])('rejects missing or blank %s', async (field) => {
+    const POST = await loadPOST();
+    for (const value of [undefined, '   ']) {
+      expect((await POST(makeRequest({ ...essentials, [field]: value }))).status).toBe(400);
+    }
+  });
+
+  it('rejects a consultation prefix without a project type', async () => {
+    const POST = await loadPOST();
+    expect((await POST(makeRequest({ ...essentials, service: '[Luxury Consultation] ' }))).status).toBe(400);
+  });
+
+  it.each([
+    ['email', 'invalid'], ['phone', '123'], ['zip', 'ABCDE'],
+    ['town', 123], ['timeline', 'a'.repeat(61)], ['budgetRange', 'a'.repeat(61)],
+    ['propertyType', 'a'.repeat(201)], ['message', 'a'.repeat(2001)],
+  ])('still validates supplied %s', async (field, value) => {
+    const POST = await loadPOST();
+    expect((await POST(makeRequest({ ...essentials, [field]: value }))).status).toBe(400);
   });
 });
