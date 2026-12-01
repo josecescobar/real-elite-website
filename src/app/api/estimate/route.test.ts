@@ -246,6 +246,21 @@ describe('POST /api/estimate — delivery', () => {
     expect(owner.html).toContain('/services/roofing');
   });
 
+  it('names an organic search lead and its landing page in the owner email', async () => {
+    const fetchMock = mockResendOk();
+    const POST = await loadPOST();
+    await POST(
+      makeRequest(
+        { ...validBody, referrer: 'www.google.com', landingPath: '/services/decks/ashburn-va' },
+        '203.0.113.48'
+      )
+    );
+    const owner = JSON.parse(fetchMock.mock.calls[0][1].body as string);
+    expect(owner.html).toContain('Organic search (www.google.com)');
+    expect(owner.html).toContain('Landing page');
+    expect(owner.html).toContain('/services/decks/ashburn-va');
+  });
+
   it('labels the owner email source "(direct)" when no attribution is present', async () => {
     const fetchMock = mockResendOk();
     const POST = await loadPOST();
@@ -863,5 +878,99 @@ describe('POST /api/estimate — independent delivery channels and log redaction
     expect(logged).not.toContain('6815550142');
     expect(logged).not.toContain('jane@example.com');
     expect(logged).toContain('***0142');
+  });
+});
+
+describe('POST /api/estimate — lead source without GA4', () => {
+  it('carries the source and landing page into the Job Board summary', async () => {
+    process.env.LEAD_WEBHOOK_URL = 'https://job-board.example/api/leads';
+    const fetchMock = mockResendOk();
+    const POST = await loadPOST();
+    const res = await POST(
+      makeRequest(
+        {
+          ...validBody,
+          message: 'Deck is rotting',
+          referrer: 'www.google.com',
+          landingPath: '/services/decks/ashburn-va',
+        },
+        '203.0.113.90'
+      )
+    );
+    expect(res.status).toBe(200);
+    const webhookCall = fetchMock.mock.calls.find(
+      ([url]) => url === 'https://job-board.example/api/leads'
+    );
+    const payload = JSON.parse(webhookCall![1].body as string);
+    expect(payload.summary).toBe(
+      'Deck is rotting\n\nWebsite source: Organic search (www.google.com) · Landing page: /services/decks/ashburn-va'
+    );
+    expect(payload.how_heard).toBe('www.google.com');
+  });
+
+  it('keeps the source note when the message is at the 2,000-character limit', async () => {
+    process.env.LEAD_WEBHOOK_URL = 'https://job-board.example/api/leads';
+    const fetchMock = mockResendOk();
+    const POST = await loadPOST();
+    const res = await POST(
+      makeRequest(
+        {
+          ...validBody,
+          message: 'm'.repeat(2000),
+          referrer: 'www.google.com',
+          landingPath: '/services/decks/ashburn-va',
+        },
+        '203.0.113.93'
+      )
+    );
+    expect(res.status).toBe(200);
+    const webhookCall = fetchMock.mock.calls.find(
+      ([url]) => url === 'https://job-board.example/api/leads'
+    );
+    const payload = JSON.parse(webhookCall![1].body as string);
+    // The Job Board stores summary + job + call_sid, cut at 2,000.
+    const stored = [payload.summary, `job: ${payload.job_type}`, `call_sid: ${payload.call_sid}`]
+      .join('\n')
+      .slice(0, 2000);
+    expect(stored).toContain(
+      'Website source: Organic search (www.google.com) · Landing page: /services/decks/ashburn-va'
+    );
+    expect(stored).toContain(`call_sid: ${payload.call_sid}`);
+  });
+
+  it('leaves the summary untouched when the browser sent no attribution', async () => {
+    process.env.LEAD_WEBHOOK_URL = 'https://job-board.example/api/leads';
+    const fetchMock = mockResendOk();
+    const POST = await loadPOST();
+    await POST(makeRequest({ ...validBody, message: 'Deck is rotting' }, '203.0.113.91'));
+    const webhookCall = fetchMock.mock.calls.find(
+      ([url]) => url === 'https://job-board.example/api/leads'
+    );
+    const payload = JSON.parse(webhookCall![1].body as string);
+    expect(payload.summary).toBe('Deck is rotting');
+    expect(payload.how_heard).toBe('website');
+  });
+
+  it('writes the same attribution to the lead ledger row', async () => {
+    process.env.SUPABASE_URL = 'https://ledger.example';
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-key';
+    const fetchMock = mockResendOk();
+    const POST = await loadPOST();
+    await POST(
+      makeRequest(
+        { ...validBody, utmSource: 'google', utmMedium: 'cpc', landingPath: '/paving?gclid=abc' },
+        '203.0.113.92'
+      )
+    );
+    const ledgerCall = fetchMock.mock.calls.find(
+      ([url]) => url === 'https://ledger.example/rest/v1/leads'
+    );
+    const row = JSON.parse(ledgerCall![1].body as string);
+    expect(row).toMatchObject({
+      utm_source: 'google',
+      utm_medium: 'cpc',
+      referrer: null,
+      landing_path: '/paving?gclid=abc',
+    });
   });
 });

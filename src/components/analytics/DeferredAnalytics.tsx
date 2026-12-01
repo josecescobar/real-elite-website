@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect } from 'react';
-import { usePathname } from 'next/navigation';
-import { ensureGtagStub } from '@/lib/analytics';
+import { Suspense, useEffect, useRef } from 'react';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { initGtag, setPageContext, trackPageView } from '@/lib/analytics';
 import { isAnalyticsExcludedPath } from '@/lib/analytics-exclusions';
 
 type DeferredAnalyticsProps = {
@@ -45,13 +45,49 @@ function loadClarity(id: string) {
 }
 
 /**
+ * One sanitized `page_view` for every client navigation: a change of path
+ * OR of query string (a hash-only change is not a new page). It also
+ * refreshes the sanitized page_location / page_referrer that gtag sends with
+ * every other hit on the new page.
+ *
+ * This is the site's only source of navigation page_views. GA4's "Page
+ * changes based on browser history events" must be OFF in the GA4 admin
+ * (docs/ga4-conversion-tracking.md): left on, it sends a second page_view
+ * for the same navigation, built from the raw browser URL.
+ *
+ * A separate component because `useSearchParams` needs a Suspense boundary
+ * on statically rendered pages; DeferredAnalytics itself must not suspend.
+ */
+function NavigationPageViews() {
+  const pathname = usePathname();
+  const search = useSearchParams()?.toString() ?? '';
+  const lastUrl = useRef<string | null>(null);
+
+  useEffect(() => {
+    const url = window.location.href.split('#', 1)[0];
+    const previous = lastUrl.current;
+    lastUrl.current = url;
+    if (previous === null || previous === url) return; // landing page: initGtag sent it
+    setPageContext({ location: url, referrer: previous });
+    trackPageView({ location: url, referrer: previous, title: document.title });
+  }, [pathname, search]);
+
+  return null;
+}
+
+/**
  * Loads GA4 (gtag, not GTM) and Microsoft Clarity after first paint.
  *
  * `next/script strategy="afterInteractive"` preloads gtag.js in `<head>`,
  * which contended with the LCP hero on Slow 4G and showed up as unused JS
  * in the Aug 22 2026 mobile PSI lab. We keep the tags — we just wait for
- * first input or 6s — and `ensureGtagStub()` queues events so estimate /
- * lead hits still fire once gtag.js lands.
+ * first input or 6s before downloading them.
+ *
+ * Only the download waits. `initGtag()` queues `js`, `config` and the
+ * landing `page_view` on the dataLayer at mount, so the landing URL and
+ * referrer are the ones the visitor arrived with, and every event fired
+ * before the library arrives (a phone tap in the first seconds, a form
+ * impression) sits behind `config` and is sent when it loads.
  *
  * Neither tag loads in a document that starts on an internal tool
  * (/sales, /review-request): they show lead PII and take an access key
@@ -60,16 +96,17 @@ function loadClarity(id: string) {
  * AnalyticsFreeDocumentGuard, which reloads into a fresh document.
  */
 export default function DeferredAnalytics({ gaId, clarityId }: DeferredAnalyticsProps) {
+  const pathname = usePathname();
   // A boolean dep (not the pathname) so ordinary client navigations don't
-  // re-run the effect and re-send gtag('config').
-  const excluded = isAnalyticsExcludedPath(usePathname());
+  // re-run the load effect.
+  const excluded = isAnalyticsExcludedPath(pathname);
 
   useEffect(() => {
     if (excluded) return;
     if (!gaId && !clarityId) return;
 
     if (gaId) {
-      ensureGtagStub();
+      initGtag(gaId);
     }
 
     let loaded = false;
@@ -78,10 +115,7 @@ export default function DeferredAnalytics({ gaId, clarityId }: DeferredAnalytics
       loaded = true;
       cleanup();
 
-      if (gaId && !document.querySelector(`script[src="${gtagScriptSrc(gaId)}"]`)) {
-        ensureGtagStub();
-        window.gtag!('js', new Date());
-        window.gtag!('config', gaId);
+      if (gaId) {
         injectScript(gtagScriptSrc(gaId));
       }
 
@@ -107,5 +141,10 @@ export default function DeferredAnalytics({ gaId, clarityId }: DeferredAnalytics
     return cleanup;
   }, [gaId, clarityId, excluded]);
 
-  return null;
+  if (excluded || !gaId) return null;
+  return (
+    <Suspense fallback={null}>
+      <NavigationPageViews />
+    </Suspense>
+  );
 }

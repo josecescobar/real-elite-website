@@ -2,7 +2,7 @@ import dynamic from 'next/dynamic';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
 import { BUSINESS } from '@/lib/constants';
-import { ESTIMATE_SMS_HREF } from '@/lib/estimate-sms';
+import SmsLink from '@/components/analytics/SmsLink';
 import PhoneLink from '@/components/analytics/PhoneLink';
 
 const MultiStepEstimateForm = dynamic(
@@ -64,12 +64,12 @@ export default function HomeEstimate() {
                   {BUSINESS.phone}
                 </PhoneLink>{' '}
                 or{' '}
-                <a
-                  href={ESTIMATE_SMS_HREF}
+                <SmsLink
+                  location="home_estimate"
                   className="text-white hover:text-brand-red-light font-semibold underline transition-colors"
                 >
                   text the same number
-                </a>
+                </SmsLink>
                 . A real person picks up — leave a voicemail if we miss you and include your contact details.
               </p>
             </div>

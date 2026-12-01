@@ -28,7 +28,18 @@ there, not inline.
   never a bare `<a href="tel:...">`. A guard test in `PhoneLink.test.tsx` fails
   the build otherwise. 34 of 41 phone links once fired nothing, which made
   phone conversions unreadable — see `docs/ga4-conversion-tracking.md`.
+- **Text links go through `SmsLink`** (`src/components/analytics/SmsLink.tsx`),
+  never a bare `sms:` href. `SmsLink.test.tsx` guards it.
 - Other tracked links go through `TrackedLink`.
+- Nothing reaches gtag unsanitized: URLs and string params go through
+  `src/lib/analytics-sanitize.ts`. Analytics code never calls
+  `history.replaceState` / `pushState` (a test enforces it).
+- The site sends its own `page_view` on every client navigation, so GA4's
+  "Page changes based on browser history events" must stay OFF in the GA4
+  admin (`docs/ga4-conversion-tracking.md`).
+- gtag.js posts hits to `analytics.google.com` (bare host) and falls back to
+  `www.google.com`. Both must stay in the CSP `connect-src` in
+  `next.config.ts`; without them every GA4 hit is refused (found 2026-11-30).
 - `estimate_step_view` fires on render, not engagement. Measure the funnel from
   `estimate_step_start`.
 

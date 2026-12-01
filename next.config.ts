@@ -16,7 +16,8 @@ import { RETIRED_COMBOS, splitComboKey } from './src/lib/retired-combos';
  * The allowlist still blocks scripts from any unlisted origin.
  *
  * Allowed third parties (all env-gated in src/app/layout.tsx):
- *  - Google Tag Manager / GA4: googletagmanager.com, google-analytics.com
+ *  - Google Tag Manager / GA4: googletagmanager.com, google-analytics.com,
+ *    plus the three hosts in GA4_COLLECT_ORIGINS below
  *  - Microsoft Clarity: clarity.ms (+ c.bing.com beacons)
  *  - vercel.live / pusher.com: the preview-deployment feedback toolbar
  *  - www.google.com: the Google Maps embed on /contact. This is a frame-src
@@ -27,6 +28,22 @@ import { RETIRED_COMBOS, splitComboKey } from './src/lib/retired-combos';
  *    (lazy-loaded script, challenge iframe, and siteverify is server-side;
  *    the widget still connects to Cloudflare from the browser).
  */
+/**
+ * Where gtag.js actually sends GA4 hits (connect-src only).
+ *
+ * Measured 2026-11-30 against the live site in Chrome: every hit goes to
+ * `https://analytics.google.com/g/collect`, and when that fails gtag retries
+ * on `https://www.google.com/g/collect`. Neither was allowed, so every GA4
+ * hit from Chrome was refused by this policy and the property recorded almost
+ * no traffic. `https://*.analytics.google.com` does NOT cover the bare host:
+ * a CSP wildcard matches subdomains only.
+ *
+ * `stats.g.doubleclick.net` is the companion ping gtag sends with the first
+ * hit of a session. `next.config.test.ts` pins all three.
+ */
+const GA4_COLLECT_ORIGINS =
+  'https://analytics.google.com https://www.google.com https://stats.g.doubleclick.net';
+
 /** Cloudflare Turnstile (estimate form): needed in every environment. */
 const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
 
@@ -48,7 +65,7 @@ export function buildContentSecurityPolicy({
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com${previewFeedback}`,
     "font-src 'self' data:",
-    `connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com${previewFeedback}${previewSocket} ${TURNSTILE_ORIGIN}`,
+    `connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com ${GA4_COLLECT_ORIGINS} https://*.clarity.ms https://c.bing.com${previewFeedback}${previewSocket} ${TURNSTILE_ORIGIN}`,
     `frame-src https://www.googletagmanager.com https://www.google.com${previewFeedback} ${TURNSTILE_ORIGIN}`,
     "object-src 'none'",
     "base-uri 'self'",

@@ -2,11 +2,10 @@
 
 import { usePathname } from 'next/navigation';
 import { BUSINESS } from '@/lib/constants';
-import { ESTIMATE_SMS_HREF } from '@/lib/estimate-sms';
 import { trackEvent } from '@/lib/analytics';
 import { primaryCtaForPath } from '@/lib/cta-intent';
 import PhoneLink from '@/components/analytics/PhoneLink';
-import TrackedLink from '@/components/analytics/TrackedLink';
+import SmsLink from '@/components/analytics/SmsLink';
 
 /**
  * Mobile-only sticky CTA bar.
@@ -38,14 +37,12 @@ export default function StickyMobileCTA() {
           >
             Call {BUSINESS.phone}
           </PhoneLink>
-          <TrackedLink
-            href={ESTIMATE_SMS_HREF}
-            eventName="sms_click"
-            eventParams={{ location: 'sticky_mobile' }}
+          <SmsLink
+            location="sticky_mobile"
             className="flex items-center justify-center border border-navy-800 text-navy-800 font-semibold py-3 rounded-md text-sm hover:bg-steel-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-400"
           >
             Text {BUSINESS.phone}
-          </TrackedLink>
+          </SmsLink>
         </div>
         <a
           href={primaryCta.href}

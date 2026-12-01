@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Phone, MessageSquare, Mail, MapPin, Clock, ArrowRight, ShieldCheck } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
-import { ESTIMATE_SMS_HREF } from '@/lib/estimate-sms';
 import { buildMetadata } from '@/lib/seo';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
 import MultiStepEstimateForm from '@/components/shared/MultiStepEstimateForm';
 import AssurancesBand from '@/components/home/AssurancesBand';
 import PhoneLink from '@/components/analytics/PhoneLink';
+import SmsLink from '@/components/analytics/SmsLink';
 import TrackedLink from '@/components/analytics/TrackedLink';
 
 export const metadata: Metadata = {
@@ -35,20 +35,21 @@ const CONTACT_BLOCKS = [
     icon: Phone,
     label: 'Call',
     primary: BUSINESS.phone,
-    href: `tel:${BUSINESS.phoneRaw}`,
+    kind: 'phone',
     sub: "Real person, no call center. If I don't pick up, leave a voicemail and include your contact details.",
   },
   {
     icon: MessageSquare,
     label: 'Text',
     primary: BUSINESS.phone,
-    href: ESTIMATE_SMS_HREF,
+    kind: 'sms',
     sub: 'Same number — texts often get the fastest reply.',
   },
   {
     icon: Mail,
     label: 'Email',
     primary: BUSINESS.email,
+    kind: 'email',
     href: `mailto:${BUSINESS.email}`,
     sub: 'Send your project details by email.',
   },
@@ -101,26 +102,31 @@ export default function ContactPage() {
                   const Icon = b.icon;
                   const linkClass =
                     'text-navy-800 font-semibold text-base md:text-lg hover:text-brand-red transition-colors break-words';
-                  // The blocks are data-driven across tel:, sms: and mailto:, so
-                  // the phone one branches out to keep every call on one event.
-                  const wrapper = !b.href ? (
-                    <span className="text-navy-800 font-semibold text-base md:text-lg break-words">
-                      {b.primary}
-                    </span>
-                  ) : b.href.startsWith('tel:') ? (
-                    <PhoneLink location="contact_blocks" className={linkClass}>
-                      {b.primary}
-                    </PhoneLink>
-                  ) : (
-                    <TrackedLink
-                      href={b.href}
-                      eventName="contact_method_click"
-                      eventParams={{ location: 'contact_blocks', method: b.label.toLowerCase() }}
-                      className={linkClass}
-                    >
-                      {b.primary}
-                    </TrackedLink>
-                  );
+                  // Phone and text go through PhoneLink / SmsLink so every call
+                  // and text lands on phone_click / sms_click.
+                  const wrapper =
+                    b.kind === 'phone' ? (
+                      <PhoneLink location="contact_blocks" className={linkClass}>
+                        {b.primary}
+                      </PhoneLink>
+                    ) : b.kind === 'sms' ? (
+                      <SmsLink location="contact_blocks" className={linkClass}>
+                        {b.primary}
+                      </SmsLink>
+                    ) : b.kind === 'email' && b.href ? (
+                      <TrackedLink
+                        href={b.href}
+                        eventName="contact_method_click"
+                        eventParams={{ location: 'contact_blocks', method: 'email' }}
+                        className={linkClass}
+                      >
+                        {b.primary}
+                      </TrackedLink>
+                    ) : (
+                      <span className="text-navy-800 font-semibold text-base md:text-lg break-words">
+                        {b.primary}
+                      </span>
+                    );
                   return (
                     <div key={b.label} className="flex gap-4">
                       <div className="flex items-center justify-center h-11 w-11 rounded-md bg-brand-red/10 flex-shrink-0">
@@ -146,7 +152,7 @@ export default function ContactPage() {
                   Call <PhoneLink location="contact_body" className="text-navy-800 hover:text-brand-red font-semibold underline transition-colors">{BUSINESS.phone}</PhoneLink> and a real person picks up. If I miss you, leave a voicemail — include your contact details.
                 </p>
                 <p className="text-sm text-charcoal-700 leading-relaxed mt-3">
-                  You can also <a href={ESTIMATE_SMS_HREF} className="text-navy-800 hover:text-brand-red font-semibold underline transition-colors">text the same number</a> — quick texts usually get the fastest reply.
+                  You can also <SmsLink location="contact_body" className="text-navy-800 hover:text-brand-red font-semibold underline transition-colors">text the same number</SmsLink> — quick texts usually get the fastest reply.
                 </p>
               </div>
 

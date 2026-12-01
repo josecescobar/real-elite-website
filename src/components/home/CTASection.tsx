@@ -1,5 +1,5 @@
 import { BUSINESS } from '@/lib/constants';
-import { ESTIMATE_SMS_HREF } from '@/lib/estimate-sms';
+import SmsLink from '@/components/analytics/SmsLink';
 import TrackedLink from '@/components/analytics/TrackedLink';
 import PhoneLink from '@/components/analytics/PhoneLink';
 
@@ -35,14 +35,12 @@ export const CTASection = () => {
 
         <p className="text-xs text-charcoal-400 mt-6">
           Or{' '}
-          <TrackedLink
-            href={ESTIMATE_SMS_HREF}
-            eventName="sms_click"
-            eventParams={{ location: 'cta_section' }}
+          <SmsLink
+            location="cta_section"
             className="text-white hover:text-brand-red-light underline transition-colors font-semibold"
           >
             text {BUSINESS.phone} →
-          </TrackedLink>
+          </SmsLink>
         </p>
       </div>
     </section>

@@ -7,6 +7,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import StickyMobileCTA from '@/components/layout/StickyMobileCTA';
 import AttributionTracker from '@/components/analytics/AttributionTracker';
+import ContactLinkTracker from '@/components/analytics/ContactLinkTracker';
 import DeferredAnalytics from '@/components/analytics/DeferredAnalytics';
 import GoogleTagManager from '@/components/analytics/GoogleTagManager';
 import JsonLd from '@/components/seo/JsonLd';
@@ -15,6 +16,7 @@ import {
   GENERAL_CONTRACTOR_AREA_SERVED,
   VERIFIED_PROFILE_URLS,
 } from '@/lib/constants';
+import { EARLY_CONTACT_CLICK_SCRIPT } from '@/lib/contact-link-tracking';
 import { env } from '@/lib/env';
 import { aggregateRatingSchema, reviewJsonLdNodes } from '@/lib/social-proof';
 import { REVIEWS } from '@/lib/reviews';
@@ -198,12 +200,19 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        {/* Records tel:/sms: taps made before React hydrates; first-party,
+            no network. ContactLinkTracker sends them. Must stay ahead of the
+            page content so it is listening before a link can be tapped. */}
+        <script dangerouslySetInnerHTML={{ __html: EARLY_CONTACT_CLICK_SCRIPT }} />
         {/* GTM, GA4 and Clarity skip documents that start on /sales or
             /review-request (internal tools with lead PII — audit M1);
             AnalyticsFreeDocumentGuard on those pages covers soft navs. */}
         <GoogleTagManager gtmId={GTM_ID} />
         <AttributionTracker />
+        {/* DeferredAnalytics first: it puts `config` on the dataLayer before
+            ContactLinkTracker replays any early tap. */}
         <DeferredAnalytics gaId={GA_MEASUREMENT_ID} clarityId={CLARITY_ID} />
+        <ContactLinkTracker />
         <Header />
         <main id="main">{children}</main>
         <Footer />

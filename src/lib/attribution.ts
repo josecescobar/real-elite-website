@@ -13,10 +13,33 @@
  *
  * Privacy: this stores only campaign tags, the referring host, and the landing
  * path — never anything the visitor types, and it clears when the tab closes.
+ * (The landing path keeps its query string, so an ad click ID in the URL is
+ * stored with it, as before.)
  * Client-only (reads `window`); safe no-op during SSR.
  */
 
+import { redactPiiInAttributionValue, sanitizePathForAnalytics } from './analytics-sanitize';
+
 const STORAGE_KEY = 'realelite-attribution';
+
+/**
+ * Same-document copy of the record. Used when sessionStorage is blocked
+ * (private mode, cookies off): the site navigates client-side, so the landing
+ * page's source still reaches a form on a later page instead of being lost.
+ */
+let memoryRecord: Attribution | null = null;
+
+/**
+ * Ad click IDs. A paid click often carries only one of these and no `utm_*`,
+ * and its referrer is the search engine, so without this it would read as
+ * organic.
+ */
+const CLICK_ID_SOURCES: [param: string, source: string][] = [
+  ['gclid', 'google'],
+  ['gbraid', 'google'],
+  ['wbraid', 'google'],
+  ['msclkid', 'bing'],
+];
 
 export type Attribution = {
   utmSource?: string;
@@ -40,13 +63,19 @@ const clip = (s: string) => s.slice(0, MAX_LEN);
  */
 export function captureFirstTouch(): void {
   if (typeof window === 'undefined') return;
+  if (memoryRecord) return; // first-touch wins
   try {
-    if (window.sessionStorage.getItem(STORAGE_KEY)) return; // first-touch wins
+    try {
+      if (window.sessionStorage.getItem(STORAGE_KEY)) return; // first-touch wins
+    } catch {
+      /* storage blocked — fall through and keep the record in memory */
+    }
 
     const params = new URLSearchParams(window.location.search);
     const pick = (k: string) => {
       const v = params.get(k);
-      return v ? clip(v) : undefined;
+      // A campaign tag can carry an email or phone (utm_term=jane@…): redact.
+      return v ? clip(redactPiiInAttributionValue(v)) : undefined;
     };
 
     let referrer: string | undefined;
@@ -60,20 +89,25 @@ export function captureFirstTouch(): void {
       }
     }
 
+    const clickIdSource = CLICK_ID_SOURCES.find(([param]) => params.get(param))?.[1];
+
     const record: Attribution = {
-      utmSource: pick('utm_source'),
-      utmMedium: pick('utm_medium'),
+      utmSource: pick('utm_source') ?? clickIdSource,
+      utmMedium: pick('utm_medium') ?? (clickIdSource && !pick('utm_source') ? 'cpc' : undefined),
       utmCampaign: pick('utm_campaign'),
       utmTerm: pick('utm_term'),
       utmContent: pick('utm_content'),
       referrer,
-      landingPath: clip(window.location.pathname + window.location.search),
+      // Personal query params (?email=…) are stripped; utm_* / click IDs stay.
+      landingPath: clip(sanitizePathForAnalytics(window.location.pathname + window.location.search)),
     };
 
+    memoryRecord = record;
     window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(record));
   } catch {
-    /* sessionStorage blocked (private mode / cookies off) — attribution is
-       best-effort and must never break the page. */
+    /* sessionStorage blocked (private mode / cookies off) — the in-memory
+       copy above still serves this document. Attribution is best-effort and
+       must never break the page. */
   }
 }
 
@@ -86,12 +120,17 @@ export function getAttribution(): Attribution | null {
   if (typeof window === 'undefined') return null;
   try {
     const raw = window.sessionStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
+    if (!raw) return memoryRecord;
     const parsed = JSON.parse(raw) as Attribution;
-    return parsed && typeof parsed === 'object' ? parsed : null;
+    return parsed && typeof parsed === 'object' ? parsed : memoryRecord;
   } catch {
-    return null;
+    return memoryRecord;
   }
+}
+
+/** Test hook: forget the in-memory copy. */
+export function resetAttributionMemoryForTests(): void {
+  memoryRecord = null;
 }
 
 /**
