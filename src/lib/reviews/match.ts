@@ -35,7 +35,8 @@ function cityOk(review: Review, citySlug?: string): boolean {
   return review.citySlug === citySlug;
 }
 
-function sameFamily(pageSlug: string, reviewSlug: string): boolean {
+/** True when both services sit in the same interior or outdoor family. */
+export function sameFamily(pageSlug: string, reviewSlug: string): boolean {
   const pageFamily = familyOf(pageSlug);
   const reviewFamily = familyOf(reviewSlug);
   return pageFamily !== null && pageFamily === reviewFamily;

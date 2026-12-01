@@ -40,12 +40,14 @@ import ProofGallery from '@/components/services/ProofGallery';
 import PermitGuideLink from '@/components/PermitGuideLink';
 import ReviewsSection from '@/components/reviews/ReviewsSection';
 import { FairfaxBasementDetailsNote } from '@/components/services/LuxuryTownRound16';
+import { reviewsMatchCity } from '@/lib/proof-package';
+import ProofFallbackPhoto from '@/components/services/ProofFallbackPhoto';
 import {
-  proofPhotosForService,
-  proofPhotosForTown,
-  proofReviewsFor,
-  reviewsMatchCity,
-} from '@/lib/proof-package';
+  fallbackPhotoFor,
+  fallbackReviewFor,
+  ownProofPhotosFor,
+  ownProofReviewsFor,
+} from '@/lib/proof-fallback';
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -208,10 +210,15 @@ export default async function ServiceCityPage({
   // it was vacuous AND blind to the route's filter being weakened from `every`
   // to `some`. Same mistake serviceHrefForArea was extracted to fix.
   const trustPoints = selectTrustBullets(cityData, service, serviceData.title);
-  const proofPhotos = content.townTaggedPhotosOnly
-    ? proofPhotosForTown(city)
-    : proofPhotosForService(service, service === 'decks' ? 8 : 6);
-  const proofReviews = proofReviewsFor({ serviceSlug: service, citySlug: city });
+  const proofPhotos = ownProofPhotosFor(service, city);
+  // A page with no photo of its own shows one real job photo of the same
+  // service, captioned with where that job actually was. A page whose own
+  // reviews are not about any service leads with one published Google review.
+  // Both are null when the page has its own, or when nothing real exists.
+  const fallbackPhoto = fallbackPhotoFor(service, city);
+  const fallbackReview = fallbackReviewFor(service, city);
+  const ownReviews = ownProofReviewsFor(service, city);
+  const proofReviews = fallbackReview ? [fallbackReview, ...ownReviews] : ownReviews;
   const DeckPermitHoaBlock =
     service === 'decks' ? (await import('@/components/services/DeckPermitHoaBlock')).default : null;
 
@@ -462,6 +469,7 @@ export default async function ServiceCityPage({
               ))}
 
               <ProofGallery photos={proofPhotos} heading={`${serviceData.title} photos`} />
+              <ProofFallbackPhoto photo={fallbackPhoto} />
 
               {/* Investment ranges (when SERVICE_DATA has them) */}
               {richServiceData?.investment && showGenericInvestment && (
@@ -623,6 +631,7 @@ export default async function ServiceCityPage({
             ? `What ${cityData.city} homeowners say.`
             : 'Published reviews.'
         }
+        showGoogleRating={Boolean(fallbackReview)}
       />
 
       {/* Related guides — authored per combo, and rendered ONLY when authored.
