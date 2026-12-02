@@ -458,7 +458,7 @@ export const SERVICE_DATA: Record<string, ServiceData> = {
     ],
     whyChooseUs: [
       'Premium materials from industry-leading manufacturers (GAF, Owens Corning).',
-      'Family-run and insured, serving West Virginia, Virginia, Maryland and Pennsylvania; request insurance documentation.',
+      'Serving West Virginia, Virginia, Maryland and Pennsylvania; request insurance documentation.',
       'Review warranty terms before signing.',
     ],
     faqs: [
