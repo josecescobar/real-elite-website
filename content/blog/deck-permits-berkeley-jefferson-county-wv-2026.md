@@ -132,7 +132,7 @@ If all six of those are squared away, you're ready to break ground.
 
 Real Elite Contracting handles the entire permitting process for every deck we build in Berkeley and Jefferson County. We pull the permit, draw up the plans, schedule every inspection, and handle any corrections the inspector flags — so you can focus on picking out your grill instead of making trips to Stephen Street.
 
-We're insured and licensed in West Virginia (WV062432), Virginia and Pennsylvania, and we build decks across the Eastern Panhandle. We know both county processes inside and out.
+We're insured, hold West Virginia contractor license WV062432, serve West Virginia, Virginia, Maryland and Pennsylvania, and build decks across the Eastern Panhandle. We know both county processes inside and out.
 
 **Call (681) 534-5515** or [request a free estimate online](/contact#estimate). We serve Martinsburg, Charles Town, Inwood, Ranson, Hedgesville, Shepherdstown, Falling Waters, Spring Mills, Berkeley Springs, and the surrounding Eastern Panhandle. See [deck builders Martinsburg WV](/services/decks/martinsburg-wv).
 

@@ -118,7 +118,7 @@ function homeTwin(): TwinFile {
     signature.join('\n'),
     'Martinsburg and Charles Town, WV. Get an estimate: ' + pageUrl('/estimate'),
     'Schedule a design consultation: ' + pageUrl('/design-consultation'),
-    'Licensed WV · VA · PA. Family-Run.',
+    'Serving WV · VA · MD · PA. Family-Run.',
     FAMILY_RUN.sentence,
     FREE_FIRST_VISIT_SENTENCE,
     `Phone: ${BUSINESS.phone}. Email: ${BUSINESS.email}.`,

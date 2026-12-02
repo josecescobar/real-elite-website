@@ -151,7 +151,7 @@ If they can't answer the first one clearly, stop there.
 
 ## Our Pricing Philosophy
 
-Full disclosure: Real Elite Contracting is an insured contractor, licensed in West Virginia (WV062432), Virginia and Pennsylvania. Our rates sit in the upper end of the Tier 2 / lower Tier 3 range depending on the scope of work. We're not the cheapest quote you'll get. We're not the most expensive either.
+Full disclosure: Real Elite Contracting is an insured contractor with West Virginia contractor license WV062432, serving West Virginia, Virginia, Maryland and Pennsylvania. Our rates sit in the upper end of the Tier 2 / lower Tier 3 range depending on the scope of work. We're not the cheapest quote you'll get. We're not the most expensive either.
 
 What we are is accountable. Every job is written up in advance, every dollar is itemized, and we're insured. If a repair fails six months from now, we're still here, still at the same number.
 
