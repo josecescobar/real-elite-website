@@ -49,11 +49,48 @@ describe('Maryland pages carry no license-state caveat', () => {
   });
 });
 
+/**
+ * A sentence is a WV/VA/PA-only license list when it talks about licensing,
+ * names West Virginia, Virginia and Pennsylvania, and leaves Maryland out.
+ * Exempt: the full numbered disclosure (all three license numbers in one
+ * sentence, i.e. CONTRACTOR_LICENSES.summary or its spelled-out copies), and
+ * the license pages themselves (capability statement, warranty, claims.ts).
+ */
+const FULL_DISCLOSURE = (s: string) => /WV062432/.test(s) && /2705198604/.test(s) && /PA225060/.test(s);
+function isThreeStateLicenseList(sentence: string): boolean {
+  if (FULL_DISCLOSURE(sentence)) return false;
+  if (!/licen[cs]/i.test(sentence)) return false;
+  if (/\b(MD|Maryland)\b/.test(sentence)) return false;
+  const wv = /\b(WV|West Virginia)\b/.test(sentence);
+  const va = /\b(VA|Virginia)\b/.test(sentence.replace(/West Virginia/g, ''));
+  const pa = /\b(PA|Pennsylvania)\b/.test(sentence);
+  return wv && va && pa;
+}
+const sentences = (text: string) => text.split(/\n|(?<=[.!?])\s+|\s·\s/);
+
 describe('generic copy carries no WV/VA/PA-only license list', () => {
-  // Numbered disclosures (CONTRACTOR_LICENSES.summary in footer, paving FAQ, about,
-  // city trust points) are required license-number disclosures and are not matched.
-  // Only the license pages themselves may use the short state-list wording.
-  it('no page, component, data file or blog post states licenses as a WV/VA/PA-only list', async () => {
+  it('flags the known bad variants and allows the approved exceptions', () => {
+    const bad = [
+      'Real Elite Contracting is licensed and insured in WV, VA and PA.',
+      'Family-run, licensed in West Virginia, Virginia and Pennsylvania, and we pull permits.',
+      'Licensed WV · VA · PA',
+      'Virginia Class A · WV &amp; PA licensed',
+      'Real Elite Contracting is an insured contractor, licensed in West Virginia (WV062432), Virginia and Pennsylvania.',
+      "you're hiring an insured contractor that holds West Virginia Contractor License WV062432, plus Virginia and Pennsylvania licenses.",
+      'Insured, and licensed in Virginia (Class A Contractor 2705198604, HIC), West Virginia and Pennsylvania, with full HOA submission handling.',
+      'WV, VA and PA contractor licenses; request insurance documentation.',
+    ];
+    const ok = [
+      'We are insured and licensed in West Virginia (WV062432).',
+      'WV Contractor License WV062432 · Virginia Class A Contractor 2705198604 (HIC) · Pennsylvania Home Improvement Contractor PA225060',
+      'Family-run and insured, serving West Virginia, Virginia, Maryland and Pennsylvania.',
+      'Insured, licensed in Virginia (Class A Contractor 2705198604, HIC), and serving West Virginia, Virginia, Maryland and Pennsylvania, with full HOA submission handling.',
+    ];
+    for (const s of bad) expect(isThreeStateLicenseList(s), s).toBe(true);
+    for (const s of ok) expect(isThreeStateLicenseList(s), s).toBe(false);
+  });
+
+  it('no page, component, data file or blog post carries one', async () => {
     const fs = await import('node:fs');
     const path = await import('node:path');
     const ROOT = path.resolve(__dirname, '../..');
@@ -62,39 +99,19 @@ describe('generic copy carries no WV/VA/PA-only license list', () => {
       path.join('src', 'app', 'warranty'),
       path.join('src', 'lib', 'claims.ts'),
     ];
-    const BAD =
-      /licensed(?: and insured| & insured| &amp; insured|,)? (?:in )?(?:WV|West Virginia),? (?:VA|Virginia),? (?:and |& |&amp; )?(?:PA|Pennsylvania)|insured and licensed in (?:WV|West Virginia)|Licensed WV · VA · PA|(?:WV|West Virginia), (?:VA|Virginia) and (?:PA|Pennsylvania) contractor licenses|WV &amp; PA licensed|WV & PA licensed/i;
     const hits: string[] = [];
     const walk = (dir: string) => {
       for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
         const full = path.join(dir, e.name);
         const rel = path.relative(ROOT, full);
         if (e.isDirectory()) walk(full);
-        else if (
-          /\.(ts|tsx|md|mdx)$/.test(e.name) &&
-          !e.name.includes('.test.') &&
-          !ALLOWED.some((a) => rel.startsWith(a)) &&
-          BAD.test(fs.readFileSync(full, 'utf8'))
-        )
-          hits.push(rel);
+        else if (/\.(ts|tsx|md|mdx)$/.test(e.name) && !e.name.includes('.test.') && !ALLOWED.some((a) => rel.startsWith(a))) {
+          for (const s of sentences(fs.readFileSync(full, 'utf8'))) if (isThreeStateLicenseList(s)) hits.push(`${rel}: ${s.trim().slice(0, 120)}`);
+        }
       }
     };
     walk(path.join(ROOT, 'src'));
     walk(path.join(ROOT, 'content'));
     expect(hits).toEqual([]);
-  });
-
-  it('the guard pattern catches the known variants', () => {
-    const BAD_SAMPLES = [
-      'is licensed and insured in WV, VA and PA.',
-      'licensed in West Virginia, Virginia and Pennsylvania',
-      'Licensed & insured in WV, VA and PA.',
-      "We're insured and licensed in West Virginia, Virginia and Pennsylvania",
-      'Licensed WV · VA · PA',
-      'Virginia Class A · WV &amp; PA licensed',
-    ];
-    const BAD =
-      /licensed(?: and insured| & insured| &amp; insured|,)? (?:in )?(?:WV|West Virginia),? (?:VA|Virginia),? (?:and |& |&amp; )?(?:PA|Pennsylvania)|insured and licensed in (?:WV|West Virginia)|Licensed WV · VA · PA|(?:WV|West Virginia), (?:VA|Virginia) and (?:PA|Pennsylvania) contractor licenses|WV &amp; PA licensed|WV & PA licensed/i;
-    for (const sample of BAD_SAMPLES) expect(BAD.test(sample), sample).toBe(true);
   });
 });
