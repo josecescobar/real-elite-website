@@ -177,7 +177,7 @@ export default function CityPageTemplate({ city, data }: Props) {
   const stateLicenseClause =
     city.state === 'MD'
       ? ''
-      : ' and are licensed and insured in West Virginia, Virginia and Pennsylvania';
+      : ' and serve West Virginia, Virginia, Maryland and Pennsylvania';
   const localFaqs: { question: string; answer: string }[] = [
     ...(data.faqs ?? []),
     {

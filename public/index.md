@@ -22,7 +22,7 @@ Martinsburg and Charles Town, WV. Get an estimate: https://www.realelitecontract
 
 Schedule a design consultation: https://www.realelitecontracting.com/design-consultation
 
-Licensed WV · VA · PA. Family-Run.
+Serving WV · VA · MD · PA. Family-Run.
 
 Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient.
 

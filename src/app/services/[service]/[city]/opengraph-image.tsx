@@ -47,8 +47,8 @@ export default async function OG({ params }: { params: Params }) {
   // and surrounding VA communities". Same class of bug as the city FAQ #146
   // fixed on the area pages.
   const subtitle = isLocalityArea(cityData)
-    ? `Family-run, licensed & insured in WV, VA and PA. Free estimates in ${cityData.city} and surrounding ${cityData.state} communities.`
-    : `Family-run, licensed & insured in WV, VA and PA. Free estimates across ${cityData.city}.`;
+    ? `Family-run and insured, serving WV, VA, MD and PA. Free estimates in ${cityData.city} and surrounding ${cityData.state} communities.`
+    : `Family-run and insured, serving WV, VA, MD and PA. Free estimates across ${cityData.city}.`;
 
   return renderOgCard({
     eyebrow: formatAreaPlace(cityData),

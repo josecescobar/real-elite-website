@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     path: '/storm-damage',
     title: `Storm Damage Roof Inspection — Free | ${BUSINESS.name}`,
     description:
-      'Hail and wind damage documented for your insurance carrier. Family-run, licensed in WV, VA and PA.',
+      'Hail and wind damage documented for your insurance carrier. Family-run, serving WV, VA, MD and PA.',
     keywords: [
       'storm damage roof inspection',
       'hail damage roofer WV',
@@ -140,7 +140,7 @@ const FAQ_ITEMS = [
   {
     question: 'Are you licensed and insured?',
     answer:
-      "Yes. Real Elite Contracting is licensed and insured in West Virginia, Virginia and Pennsylvania. Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. Review the proposed scope and warranty terms before signing.",
+      "Yes. Real Elite Contracting is insured and serves West Virginia, Virginia, Maryland and Pennsylvania. Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. Review the proposed scope and warranty terms before signing.",
   },
   {
     question: 'What about emergency tarping or temporary repairs?',
@@ -188,7 +188,7 @@ export default function StormDamagePage() {
             <p className="text-charcoal-200 text-lg md:text-xl mt-6 leading-relaxed max-w-2xl">
               Hail and wind damage often isn&apos;t visible from the ground. Get a free, written
               roof inspection from a family-run local roofer — documented slope-by-slope for
-              your insurance carrier. Licensed in WV, VA and PA.
+              your insurance carrier. Serving WV, VA, MD and PA.
             </p>
 
             <div className="flex flex-wrap gap-4 mt-10">
@@ -209,7 +209,7 @@ export default function StormDamagePage() {
             <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-10 text-xs font-semibold uppercase tracking-[0.18em] text-charcoal-200">
               <li>Family-Run</li>
               <li aria-hidden="true" className="text-white/30">·</li>
-              <li>Licensed WV · VA · PA</li>
+              <li>Serving WV · VA · MD · PA</li>
               <li aria-hidden="true" className="text-white/30">·</li>
               <li>Insurance-Friendly</li>
               <li aria-hidden="true" className="text-white/30">·</li>

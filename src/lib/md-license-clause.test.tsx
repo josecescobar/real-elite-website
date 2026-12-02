@@ -38,11 +38,13 @@ describe('Maryland pages carry no license-state caveat', () => {
     expect(text).not.toContain(STATE_LIST);
   });
 
-  it('still lists the license states on non-Maryland pages', () => {
+  it('names the four-state service area (Maryland included) on non-Maryland pages, with no license-state list', () => {
     const slug = 'martinsburg-wv';
     const city = ALL_SERVICE_AREAS.find((a) => a.slug === slug);
     expect(city).toBeTruthy();
     const { container } = render(<CityPageTemplate city={city!} data={CITY_DATA[slug]} />);
-    expect(container.textContent ?? '').toContain(STATE_LIST);
+    const text = container.textContent ?? '';
+    expect(text).toContain('serve West Virginia, Virginia, Maryland and Pennsylvania');
+    expect(text).not.toContain(STATE_LIST);
   });
 });
