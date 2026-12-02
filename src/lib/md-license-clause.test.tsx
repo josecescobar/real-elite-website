@@ -66,7 +66,8 @@ function isThreeStateLicenseList(sentence: string): boolean {
   const pa = /\b(PA|Pennsylvania)\b/.test(sentence);
   return wv && va && pa;
 }
-const sentences = (text: string) => text.split(/\n|(?<=[.!?])\s+|\s·\s/);
+const sentences = (text: string) => text.split(/\n|(?<=[.!?])\s+/);
+const textHasList = (text: string) => sentences(text).some(isThreeStateLicenseList);
 
 describe('generic copy carries no WV/VA/PA-only license list', () => {
   it('flags the known bad variants and allows the approved exceptions', () => {
@@ -86,8 +87,9 @@ describe('generic copy carries no WV/VA/PA-only license list', () => {
       'Family-run and insured, serving West Virginia, Virginia, Maryland and Pennsylvania.',
       'Insured, licensed in Virginia (Class A Contractor 2705198604, HIC), and serving West Virginia, Virginia, Maryland and Pennsylvania, with full HOA submission handling.',
     ];
-    for (const s of bad) expect(isThreeStateLicenseList(s), s).toBe(true);
-    for (const s of ok) expect(isThreeStateLicenseList(s), s).toBe(false);
+    // Run every sample through the same splitter the repository scan uses.
+    for (const s of bad) expect(textHasList(`Intro sentence. ${s} Closing sentence.`), s).toBe(true);
+    for (const s of ok) expect(textHasList(`Intro sentence. ${s} Closing sentence.`), s).toBe(false);
   });
 
   it('no page, component, data file or blog post carries one', async () => {
