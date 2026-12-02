@@ -48,3 +48,23 @@ describe('Maryland pages carry no license-state caveat', () => {
     expect(text).not.toContain(STATE_LIST);
   });
 });
+
+describe('generic copy carries no WV/VA/PA-only license list', () => {
+  it('no shared component or page outside the license pages lists only WV/VA/PA licenses', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    // License-number disclosures (footer, paving FAQ, about, city trust points) are required disclosures, not state lists.
+    const ALLOWED = ['capability-statement', 'warranty', 'about', 'claims.ts', 'CityPageTemplate.tsx', 'service-city-content.ts', 'Footer.tsx', 'app/paving/page.tsx', '.test.'];
+    const BAD = /licensed and insured in West Virginia, Virginia and Pennsylvania|Licensed WV · VA · PA|WV, VA and PA contractor licenses|WV &amp; PA licensed|CONTRACTOR_LICENSES\.summary/;
+    const hits: string[] = [];
+    const walk = (dir: string) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, e.name);
+        if (e.isDirectory()) walk(full);
+        else if (/\.(ts|tsx)$/.test(e.name) && !ALLOWED.some((a) => full.includes(a)) && BAD.test(fs.readFileSync(full, 'utf8'))) hits.push(full);
+      }
+    };
+    walk(path.resolve(__dirname, '..'));
+    expect(hits).toEqual([]);
+  });
+});
