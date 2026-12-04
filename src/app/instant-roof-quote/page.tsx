@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { buildMetadata, fitTitle } from '@/lib/seo';
 import { Satellite, SlidersHorizontal, FileCheck, Phone } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
@@ -128,6 +129,16 @@ export default function InstantRoofQuotePage() {
             <Phone className="w-4 h-4" />
             Call {BUSINESS.phone}
           </PhoneLink>
+          <p className="text-charcoal-400 text-sm mt-8">
+            Planning a deck?{' '}
+            <Link href="/instant-deck-quote" className="text-white underline hover:text-brand-red transition-colors">
+              Open the deck planner
+            </Link>
+            {' · '}
+            <Link href="/instant-quote" className="text-white underline hover:text-brand-red transition-colors">
+              All instant quotes
+            </Link>
+          </p>
         </Container>
       </section>
     </>

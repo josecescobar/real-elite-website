@@ -1,5 +1,6 @@
 import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, Zap } from 'lucide-react';
 import Container from '@/components/shared/Container';
 import PrecisionProcess from '@/components/home/PrecisionProcess';
 import AssurancesBand from '@/components/home/AssurancesBand';
@@ -31,7 +32,22 @@ type Props = {
   data: ServiceData;
 };
 
+/** Services with a matching tool get a banner under the hero. */
+const INSTANT_QUOTE_TOOLS: Record<string, { href: string; label: string; note: string }> = {
+  roofing: {
+    href: '/instant-roof-quote',
+    label: 'Get an instant roof quote',
+    note: 'Ballpark range in about a minute. The site visit and written estimate stay free.',
+  },
+  decks: {
+    href: '/instant-deck-quote',
+    label: 'Plan a deck',
+    note: 'Choose a size and material. No price is shown here. The site visit and written estimate stay free.',
+  },
+};
+
 export default async function ServicePageTemplate({ data }: Props) {
+  const instantQuote = INSTANT_QUOTE_TOOLS[data.slug];
   const DeckPermitHoaBlock =
     data.slug === 'decks' ? (await import('./DeckPermitHoaBlock')).default : null;
   const primaryCta = primaryCtaForService(data.slug);
@@ -130,6 +146,26 @@ export default async function ServicePageTemplate({ data }: Props) {
           </div>
         </Container>
       </section>
+
+      {instantQuote && (
+        <section className="bg-brand-red text-white">
+          <Container size="wide" className="py-4">
+            <Link
+              href={instantQuote.href}
+              className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm"
+            >
+              <span className="inline-flex items-center gap-2 font-bold text-sm">
+                <Zap className="w-4 h-4" aria-hidden="true" />
+                {instantQuote.note}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-sm font-bold underline underline-offset-4 group-hover:gap-2.5 transition-all">
+                {instantQuote.label}
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </span>
+            </Link>
+          </Container>
+        </section>
+      )}
 
       {/* Main content + sticky form rail */}
       <section className="bg-white py-16 md:py-24">

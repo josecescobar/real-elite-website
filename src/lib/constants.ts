@@ -3412,6 +3412,7 @@ export const NAV_LINKS = [
   { label: 'Paving', href: '/paving' },
   { label: 'Our Work', href: '/projects' },
   { label: 'Resources', href: '/resources' },
+  { label: 'Instant Quote', href: '/instant-quote' },
   { label: 'Roof Quote', href: '/instant-roof-quote' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },

@@ -87,7 +87,9 @@ export const DESIGN_BUILD_MENU: readonly NavColumn[] = [
 export const MOBILE_UTILITY_NAV: readonly NavItem[] = [
   { label: 'Contact', href: '/contact' },
   { label: 'Request an Estimate', href: '/estimate' },
+  { label: 'Instant Quote', href: '/instant-quote' },
   { label: 'Instant Roof Quote', href: '/instant-roof-quote' },
+  { label: 'Instant Deck Quote', href: '/instant-deck-quote' },
   { label: 'Photo Gallery', href: '/gallery' },
   { label: 'Homeowner Guides', href: '/resources' },
   { label: 'Reviews', href: '/reviews' },
