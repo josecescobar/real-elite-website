@@ -10,7 +10,7 @@ export const metadata: Metadata = buildMetadata({
   path: '/instant-quote',
   title: `Instant Quote — Roof or Deck | ${BUSINESS.name}`,
   description:
-    'Open the existing roof quote, or plan a deck size and material. No deck price is shown. Family-run across West Virginia, Virginia, Maryland, and Pennsylvania. The site visit is free.',
+    'Get a roof quote or plan a deck. Free site visits across West Virginia, Virginia, Maryland, and Pennsylvania.',
   keywords: [
     'instant quote',
     'instant roof quote',
