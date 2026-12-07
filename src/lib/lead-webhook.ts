@@ -2,8 +2,10 @@
  * Posts a website lead to the Job Board in the same JSON shape elite-agent
  * uses for phone leads (see elite-agent SETUP.md, LEAD_WEBHOOK_URL).
  *
- * LEAD_WEBHOOK_URL unset → no-op. A bearer secret is sent when
- * LEAD_WEBHOOK_SECRET is set. Failures are logged and never thrown: email
+ * LEAD_WEBHOOK_URL unset → no-op. When LEAD_WEBHOOK_SECRET is set it is sent
+ * in `x-lead-intake-secret`, not as a Bearer token: the Job Board runs inside
+ * Paperclip, whose API treats any `Authorization: Bearer` as an agent token
+ * and rejects the request before the plugin sees it. Failures are logged and never thrown: email
  * delivery stays the path that must succeed.
  *
  * `call_sid` is a website idempotency key (`web-<uuid>`). The Job Board
@@ -170,7 +172,7 @@ export async function postLeadWebhook(payload: Record<string, unknown>): Promise
 
   const secret = env.leadWebhookSecret()?.trim();
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-  if (secret) headers.Authorization = `Bearer ${secret}`;
+  if (secret) headers['x-lead-intake-secret'] = secret;
 
   try {
     const res = await fetch(url, {
