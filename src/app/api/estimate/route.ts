@@ -169,7 +169,10 @@ export async function POST(request: Request) {
 
     // Collect + validate fields
     const values: Partial<Record<Field, string>> = {};
-    for (const key of REQUIRED) {
+    const quickVisit = body?.form === 'quick_visit';
+    const required: Field[] = quickVisit ? ['fullName', 'phone', 'service', 'zip'] : REQUIRED;
+    const optional: Field[] = quickVisit ? ['email', ...OPTIONAL.filter((key) => key !== 'zip')] : OPTIONAL;
+    for (const key of required) {
       const v = body?.[key];
       if (typeof v !== 'string' || !v.trim()) {
         return NextResponse.json({ error: 'Required fields are missing' }, { status: 400 });
@@ -179,7 +182,7 @@ export async function POST(request: Request) {
       }
       values[key] = v.trim();
     }
-    for (const key of OPTIONAL) {
+    for (const key of optional) {
       const v = body?.[key];
       if (v === undefined || v === null || v === '') continue;
       if (typeof v !== 'string') {
@@ -198,7 +201,7 @@ export async function POST(request: Request) {
       }
     }
 
-    if (!EMAIL_RE.test(values.email!)) {
+    if (values.email && !EMAIL_RE.test(values.email)) {
       return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
     }
     if (!PHONE_RE.test(values.phone!)) {
@@ -236,7 +239,7 @@ export async function POST(request: Request) {
 
     const rows: { label: string; html: string }[] = [
       { label: 'Name', html: safe.fullName ?? '' },
-      { label: 'Email', html: `<a href="mailto:${safe.email}">${safe.email}</a>` },
+      { label: 'Email', html: safe.email ? `<a href="mailto:${safe.email}">${safe.email}</a>` : 'Not provided' },
       { label: 'Phone', html: `<a href="tel:${safe.phone}">${safe.phone}</a>` },
       {
         label: 'Text consent',
@@ -245,6 +248,7 @@ export async function POST(request: Request) {
           : 'No',
       },
       { label: 'Service', html: safe.service ?? '' },
+      ...(quickVisit ? [{ label: 'Form', html: 'quick_visit' }] : []),
     ];
     if (safe.address) rows.push({ label: 'Address', html: safe.address });
     if (safe.town) rows.push({ label: 'Town', html: safe.town });
@@ -427,6 +431,7 @@ export async function POST(request: Request) {
     // so the two intake fields ride along in the message text rather than
     // as columns an insert would reject.
     const intakeNotes = [
+      quickVisit ? 'Form: quick_visit' : null,
       values.town ? `Town: ${values.town}` : null,
       values.referralSource ? `Heard about us: ${values.referralSource}` : null,
     ].filter(Boolean);
@@ -438,7 +443,7 @@ export async function POST(request: Request) {
       leadType: inferLeadType(values.service ?? ''),
       luxury: isLuxuryLead,
       fullName: values.fullName!,
-      email: values.email!,
+      email: values.email ?? '',
       phone: values.phone!,
       service: values.service!,
       zip: values.zip,
@@ -459,13 +464,13 @@ export async function POST(request: Request) {
         {
           name: values.fullName!,
           phone: values.phone!,
-          email: values.email!,
+          email: values.email ?? '',
           service: values.service!,
           message: values.message,
           // The Job Board intake has no attribution fields, so the source
           // and landing page ride at the end of the summary text;
           // buildWebhookSummary keeps them inside the intake's 2,000 cut.
-          sourceNote: leadSourceNote(attribution),
+          sourceNote: [leadSourceNote(attribution), quickVisit ? 'Form: quick_visit' : ''].filter(Boolean).join(' · '),
           zip: values.zip,
           town: values.town,
           address: values.address,
@@ -505,7 +510,7 @@ export async function POST(request: Request) {
     // Customer confirmation — a warm receipt so they know it landed and what
     // happens next. Non-fatal: the owner email above already captured the
     // lead, so a skip or a failure here is logged and the request still succeeds.
-    const confirmationGate = RESEND_API_KEY
+    const confirmationGate = RESEND_API_KEY && values.email
       ? await reserveCustomerConfirmation(values.email!, values.phone!)
       : { send: false };
     if (confirmationGate.send) {

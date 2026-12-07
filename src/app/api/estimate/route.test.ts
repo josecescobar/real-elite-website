@@ -1014,3 +1014,57 @@ describe('POST /api/estimate — six consultation essentials', () => {
     expect((await POST(makeRequest({ ...essentials, [field]: value }))).status).toBe(400);
   });
 });
+
+describe('POST /api/estimate — quick visit', () => {
+  const quick = { ...validBody, email: undefined, zip: '20854', form: 'quick_visit' };
+
+  it('accepts phone-only quick visits without emailing a missing address', async () => {
+    const fetchMock = mockResendOk();
+    const POST = await loadPOST();
+    expect((await POST(makeRequest(quick))).status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const owner = JSON.parse(fetchMock.mock.calls[0][1].body as string);
+    expect(owner.reply_to).toBeUndefined();
+    expect(owner.html).toContain('Not provided');
+    expect(owner.html).toContain('quick_visit');
+    expect(owner.html).not.toContain('mailto:undefined');
+  });
+
+  it.each(['fullName', 'phone', 'zip', 'service'])('requires quick visit %s', async (field) => {
+    const POST = await loadPOST();
+    expect((await POST(makeRequest({ ...quick, [field]: ' ' }))).status).toBe(400);
+  });
+
+  it.each([undefined, 'estimate', 'quick_visit_typo'])('still requires email on other forms (%s)', async (form) => {
+    const POST = await loadPOST();
+    expect((await POST(makeRequest({ ...quick, form }))).status).toBe(400);
+  });
+
+  it('validates optional email and sends its confirmation when provided', async () => {
+    const fetchMock = mockResendOk();
+    const POST = await loadPOST();
+    expect((await POST(makeRequest({ ...quick, email: 'bad' }))).status).toBe(400);
+    expect((await POST(makeRequest({ ...quick, email: validBody.email }))).status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('requires Turnstile when configured', async () => {
+    process.env.TURNSTILE_SECRET_KEY = 'test-secret';
+    const POST = await loadPOST();
+    expect((await POST(makeRequest(quick))).status).toBe(400);
+  });
+
+  it('rate limits quick visits on the same estimate bucket', async () => {
+    mockResendOk();
+    const POST = await loadPOST();
+    for (let i = 0; i < 5; i++) expect((await POST(makeRequest(quick))).status).toBe(200);
+    expect((await POST(makeRequest(quick))).status).toBe(429);
+  });
+
+  it('preserves the honeypot short circuit', async () => {
+    const fetchMock = mockResendOk();
+    const POST = await loadPOST();
+    expect((await POST(makeRequest({ ...quick, website: 'spam' }))).status).toBe(200);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
