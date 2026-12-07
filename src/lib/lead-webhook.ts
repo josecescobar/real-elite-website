@@ -1,9 +1,12 @@
+import { lookupCounty } from './county-lookup';
 /**
  * Posts a website lead to the Job Board in the same JSON shape elite-agent
  * uses for phone leads (see elite-agent SETUP.md, LEAD_WEBHOOK_URL).
  *
- * LEAD_WEBHOOK_URL unset → no-op. A bearer secret is sent when
- * LEAD_WEBHOOK_SECRET is set. Failures are logged and never thrown: email
+ * LEAD_WEBHOOK_URL unset → no-op. When LEAD_WEBHOOK_SECRET is set it is sent
+ * in `x-lead-intake-secret`, not as a Bearer token: the Job Board runs inside
+ * Paperclip, whose API treats any `Authorization: Bearer` as an agent token
+ * and rejects the request before the plugin sees it. Failures are logged and never thrown: email
  * delivery stays the path that must succeed.
  *
  * `call_sid` is a website idempotency key (`web-<uuid>`). The Job Board
@@ -71,6 +74,11 @@ export function buildLeadWebhookPayload(
   input: WebsiteLeadForWebhook,
   callSid: string
 ): Record<string, unknown> {
+  const county = lookupCounty(input);
+  const countyNote = `County: ${county}`;
+  const sourceNote = input.sourceNote?.includes(countyNote)
+    ? input.sourceNote
+    : `${countyNote}${input.sourceNote ? ` · ${input.sourceNote}` : ''}`;
   return {
     source: 'real_elite_contracting',
     company_name: 'Real Elite Contracting',
@@ -81,14 +89,14 @@ export function buildLeadWebhookPayload(
     email: input.email,
     address: input.address ?? '',
     town: input.town ?? '',
-    county: '',
+    county,
     zip: input.zip ?? '',
     job_type: input.service,
     urgency: 'normal',
     how_heard: input.howHeard || 'website',
     summary: buildWebhookSummary({
       message: input.message,
-      sourceNote: input.sourceNote,
+      sourceNote,
       service: input.service,
       callSid,
     }),
@@ -170,7 +178,7 @@ export async function postLeadWebhook(payload: Record<string, unknown>): Promise
 
   const secret = env.leadWebhookSecret()?.trim();
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-  if (secret) headers.Authorization = `Bearer ${secret}`;
+  if (secret) headers['x-lead-intake-secret'] = secret;
 
   try {
     const res = await fetch(url, {

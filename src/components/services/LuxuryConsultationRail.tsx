@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import QuickVisitForm from '@/components/conversion/QuickVisitForm';
 import { Calendar, Phone, ShieldCheck } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
 import type { ConsultationProjectType } from '@/lib/cta-intent';
@@ -23,16 +24,18 @@ type Props = {
    * McLean visitor lands with "Primary Bath / Suite" already filled).
    */
   initialProjectType?: ConsultationProjectType;
+  initialService?: string;
 };
 
-export default function LuxuryConsultationRail({ initialProjectType }: Props) {
+export default function LuxuryConsultationRail({ initialProjectType, initialService }: Props) {
   const consultationHref = initialProjectType
     ? `/design-consultation?type=${initialProjectType}`
     : '/design-consultation';
 
   return (
     <aside aria-label="Design consultation" className="lg:sticky lg:top-24" id="estimate">
-      <div className="bg-navy-900 text-white rounded-lg p-7 lg:p-8 shadow-card-elevated">
+      <QuickVisitForm initialService={initialService ?? initialProjectType} />
+      <div className="mt-6 bg-navy-900 text-white rounded-lg p-7 lg:p-8 shadow-card-elevated">
         <p className="text-brand-red text-[0.65rem] uppercase tracking-[0.18em] font-bold mb-3">
           For Premium Projects
         </p>

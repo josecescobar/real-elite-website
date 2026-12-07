@@ -6,6 +6,7 @@ import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
 import PrecisionProcess from '@/components/home/PrecisionProcess';
 import AssurancesBand from '@/components/home/AssurancesBand';
+import QuickVisitForm from '@/components/conversion/QuickVisitForm';
 import StickyEstimateRail from '@/components/services/StickyEstimateRail';
 import LuxuryConsultationRail from '@/components/services/LuxuryConsultationRail';
 import OutdoorLivingInspiration from '@/components/services/OutdoorLivingInspiration';
@@ -578,7 +579,10 @@ export default function CityPageTemplate({ city, data }: Props) {
               {LUXURY_CITY_SLUGS.has(city.slug) ? (
                 <LuxuryConsultationRail />
               ) : (
-                <StickyEstimateRail />
+                <>
+                  <QuickVisitForm />
+                  <div className="mt-6"><StickyEstimateRail /></div>
+                </>
               )}
             </div>
           </div>

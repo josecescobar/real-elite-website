@@ -1,3 +1,4 @@
+import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Zap } from 'lucide-react';
@@ -142,6 +143,7 @@ export default async function ServicePageTemplate({ data }: Props) {
               >
                 Call {BUSINESS.phone}
               </PhoneLink>
+              <BookEstimateVisitButton surface="navy" />
             </div>
           </div>
         </Container>
@@ -313,6 +315,7 @@ export default async function ServicePageTemplate({ data }: Props) {
             >
               Call {BUSINESS.phone}
             </PhoneLink>
+            <BookEstimateVisitButton surface="navy" />
           </div>
         </Container>
       </section>

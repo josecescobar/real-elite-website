@@ -14,6 +14,7 @@ import {
 import { SERVICE_DATA } from '@/lib/services-data';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
+import QuickVisitForm from '@/components/conversion/QuickVisitForm';
 import StickyEstimateRail from '@/components/services/StickyEstimateRail';
 import LuxuryConsultationRail from '@/components/services/LuxuryConsultationRail';
 import InvestmentRanges from '@/components/services/InvestmentRanges';
@@ -603,12 +604,16 @@ export default async function ServiceCityPage({
             <div className="lg:col-span-5 xl:col-span-4">
               {LUXURY_CITY_SLUGS.has(city) ? (
                 <LuxuryConsultationRail
+                  initialService={serviceData.slug}
                   initialProjectType={
                     CONSULTATION_TYPE_FOR_SERVICE[serviceData.slug as FeaturedServiceSlug]
                   }
                 />
               ) : (
-                <StickyEstimateRail initialService={serviceData.slug} />
+                <>
+                  <QuickVisitForm initialService={serviceData.slug} />
+                  <div className="mt-6"><StickyEstimateRail initialService={serviceData.slug} /></div>
+                </>
               )}
             </div>
           </div>
