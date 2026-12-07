@@ -1,3 +1,5 @@
+import { lookupCounty } from './county-lookup';
+
 /**
  * Turns a lead's first-touch attribution (captured in the browser by
  * src/lib/attribution.ts and posted with the form) into one plain line for
@@ -9,6 +11,8 @@
  */
 
 export type LeadSourceInput = {
+  zip?: string;
+  town?: string;
   utmSource?: string;
   utmMedium?: string;
   utmCampaign?: string;
@@ -49,7 +53,7 @@ export function classifyLeadSource(a: LeadSourceInput): LeadChannel {
  * One line, e.g. "Organic search (www.google.com)", "Paid: google / cpc /
  * spring" or "(direct)". Plain text: the caller escapes it for HTML.
  */
-export function describeLeadSource(a: LeadSourceInput): string {
+function describeChannel(a: LeadSourceInput): string {
   const channel = classifyLeadSource(a);
   if (a.utmSource) {
     return `${channel}: ${[a.utmSource, a.utmMedium, a.utmCampaign].filter(Boolean).join(' / ')}`;
@@ -59,6 +63,11 @@ export function describeLeadSource(a: LeadSourceInput): string {
   // report in, so this is a typed URL, a bookmark or an app that hides the
   // referrer. Without one, nothing was captured at all.
   return a.landingPath ? '(direct)' : '(direct) — nothing captured in the browser';
+}
+
+export function describeLeadSource(a: LeadSourceInput): string {
+  const source = describeChannel(a);
+  return `${source} · County: ${lookupCounty(a)}`;
 }
 
 /**

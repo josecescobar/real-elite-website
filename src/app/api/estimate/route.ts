@@ -262,6 +262,8 @@ export async function POST(request: Request) {
     // browser (src/lib/attribution.ts). It does not depend on GA4. The owner
     // email, the ledger and the Job Board summary all carry it.
     const attribution = {
+      zip: values.zip,
+      town: values.town,
       utmSource: values.utmSource,
       utmMedium: values.utmMedium,
       utmCampaign: values.utmCampaign,

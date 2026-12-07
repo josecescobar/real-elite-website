@@ -135,6 +135,8 @@ describe('outdoor-living consultation submission', () => {
     });
     expect(trackLead).toHaveBeenCalledExactlyOnceWith({
       lead_type: 'luxury_consultation',
+      zip: '20147',
+      town: 'Ashburn',
       service: 'Outdoor Living / Custom Deck',
       value_band: budgetLabel,
     });
@@ -258,7 +260,7 @@ describe('six essential consultation fields', () => {
     const body = JSON.parse(vi.mocked(fetch).mock.calls[0][1]?.body as string);
     expect(body).toMatchObject({ zip: '17201', message: 'A covered deck.', town: '', budgetRange: '', timeline: '', propertyType: '', smsConsent: false });
     expect(trackEvent).toHaveBeenCalledWith('form_submit', { form: 'luxury_consultation', projectType: 'outdoor-living', budget: '', town: '' });
-    expect(trackLead).toHaveBeenCalledExactlyOnceWith({ lead_type: 'luxury_consultation', service: 'Outdoor Living / Custom Deck', value_band: undefined });
+    expect(trackLead).toHaveBeenCalledExactlyOnceWith({ lead_type: 'luxury_consultation', zip: '17201', town: '', service: 'Outdoor Living / Custom Deck', value_band: undefined });
   });
 
   it.each(['Full name', 'Phone', 'Email', 'Project ZIP code', 'What are you planning?'])('blocks a missing %s', (label) => {

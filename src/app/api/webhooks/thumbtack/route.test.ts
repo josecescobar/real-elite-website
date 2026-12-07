@@ -181,7 +181,7 @@ describe('POST /api/webhooks/thumbtack', () => {
     expect(res.status).toBe(200);
     const calls = leadWebhookCalls(fetchMock);
     expect(calls).toHaveLength(1);
-    expect(calls[0][1].headers.Authorization).toBe('Bearer board-secret');
+    expect(calls[0][1].headers['x-lead-intake-secret']).toBe('board-secret');
     const forwarded = JSON.parse(calls[0][1].body as string);
     expect(forwarded).toMatchObject({
       source: 'thumbtack',
