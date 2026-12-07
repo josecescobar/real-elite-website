@@ -1,3 +1,4 @@
+import { lookupCounty } from './county-lookup';
 /**
  * Posts a website lead to the Job Board in the same JSON shape elite-agent
  * uses for phone leads (see elite-agent SETUP.md, LEAD_WEBHOOK_URL).
@@ -73,6 +74,11 @@ export function buildLeadWebhookPayload(
   input: WebsiteLeadForWebhook,
   callSid: string
 ): Record<string, unknown> {
+  const county = lookupCounty(input);
+  const countyNote = `County: ${county}`;
+  const sourceNote = input.sourceNote?.includes(countyNote)
+    ? input.sourceNote
+    : `${countyNote}${input.sourceNote ? ` · ${input.sourceNote}` : ''}`;
   return {
     source: 'real_elite_contracting',
     company_name: 'Real Elite Contracting',
@@ -83,14 +89,14 @@ export function buildLeadWebhookPayload(
     email: input.email,
     address: input.address ?? '',
     town: input.town ?? '',
-    county: '',
+    county,
     zip: input.zip ?? '',
     job_type: input.service,
     urgency: 'normal',
     how_heard: input.howHeard || 'website',
     summary: buildWebhookSummary({
       message: input.message,
-      sourceNote: input.sourceNote,
+      sourceNote,
       service: input.service,
       callSid,
     }),

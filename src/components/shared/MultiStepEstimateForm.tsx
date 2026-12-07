@@ -244,6 +244,7 @@ export default function MultiStepEstimateForm({ initialService }: Props) {
       trackEvent('form_submit', { form: 'estimate_multistep', service: data.service });
       trackLead({
         lead_type: 'estimate',
+        zip: data.zip,
         service: data.service || undefined,
         value_band: data.budgetRange ? labelFor(BUDGET_OPTIONS, data.budgetRange) : undefined,
       });
