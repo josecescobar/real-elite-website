@@ -4,13 +4,16 @@
 > the project stands, the conventions to follow, and the prioritized backlog — so work continues
 > seamlessly without the prior conversation.
 >
-> **Last updated:** 2026-07-06 (current through PR #68 + the closure of PR #62).
+> **Last updated:** 2026-12-06 (current through PR #292, `03031f7`; the PR table below matches
+> `git log --first-parent origin/main`).
 
 ---
 
 ## 1. Where we are right now
 
-`main` contains fifteen merged, shipped bodies of work (all CI-green when merged):
+`main` contains the shipped work below. The first table is the July 2026 foundation (#50–#68);
+the second table covers #69–#292 (July–December 2026), grouped by theme. Numbers missing from
+the run (for example #73–#78, #107–#135) were not merged to `main` as first-parent commits.
 
 | PR | Title | What it delivered |
 |----|-------|-------------------|
@@ -30,18 +33,40 @@
 | **#67** | MDW Phase 3: Conversion system | `/estimate` hub page; homepage `LuxuryBand`; `SuccessNextSteps` second-acts on form successes; nav/mega-menu updates. |
 | **#68** | MDW Phase 4: Local depth | Jurisdiction permit-guide blocks on `CityPageTemplate`. |
 
+### Merged since July (#69 → #292)
+
+| PRs | Date | What it delivered |
+|----|------|-------------------|
+| #69–#72 | Jul 6–7 | Session-state refresh; platform blueprint (design-only); root error/loading boundaries and startup env validation; npm audit triage. |
+| #79–#86 | Jul 18–26 | Deployment recovery doc; "Our Work" photo wall + 5 project case studies; mobile filter-chip fix; site quality audit + preflight (`npm run audit:site`), which exposed and fixed the invisible `/contact` map. |
+| #93–#99 | Aug 21–23 | `COLLABORATION.md`; patched js-yaml and nanoid advisories; mobile homepage LCP (third-party scripts deferred). |
+| #100–#106 | Sep 24 | Loudoun permit facts: typical deck permit, Leesburg, Ashburn, Middleburg; NAP aligned to Martinsburg 25405; unverified "40+ years" claim dropped. |
+| #136–#158 | Sep 17–18 | Measurement and re-tiering: one service-area catalog with derived views, canonical guards, noindex on dynamic-route misses, Northern Virginia hub + regional basement page, ten Tier C combos retired with redirects, the Phase 5 baseline frozen, and the index-coverage findings recorded. |
+| #159–#166 | Sep 20–27 | Loudoun outdoor living preview, photo audit and image refresh, design consultation lead on premium county pages, six sourced Loudoun guides with RSS, draft-only MediaForge case-study import. |
+| #180–#195 | Sep 30–Oct 1 | Staged-area status (unpublished towns cannot render); TCPA consent on quote forms and the Job Board lead webhook; carrier-required SMS terms for A2P 10DLC; projects page shows finished work; eight Martinsburg and Charles Town remodel pages. #191 was reverted by #193. |
+| #201–#237 | Oct 9–12 | SEO rounds 1–15: new town and service pages across WV, VA, MD (Maryland towns published in #202), Outdoor Living and Stairs & Railings services, county permit guides (batches 1–3), copy-leak guard, license wording (#228), Thumbtack webhook fails closed, Falling Waters backsplash photos. |
+| #238–#248 | Oct 14–Nov 1 | SEO rounds 16–20, FAQ pair adds, REA-3029 meta descriptions under 160 chars, Dependabot bumps. |
+| #250–#262 | Oct 19–30 | Fairfax/Montgomery/Howard county pages (REA-3442), local-narrative cleanup (REA-4003), security PR-A to PR-E (estimate form spam protection, header-only admin keys, roof-estimate Turnstile, agent/admin API scopes, CSP hardening), competitor backlink audit. |
+| #264–#267, #280–#281 | Nov 8–30 | Dependency bumps. |
+| #272–#279 | Nov 23–30 | Unverified SAM claims removed; Highland + Dayton MD pages; wealthy-county hubs linked from homepage and footer; areaServed schema adds Montgomery, Howard, Arlington, Pennsylvania; first site visit free on the homepage; verified 5.0 Google rating and three real Google reviews on the homepage. |
+| #282–#286 | Nov 30 | Highland/Dayton copy qualified by county, no license-state caveat on Maryland pages; SEO round 21; free first visit everywhere; call/visit box on every permit guide and blog post; GA4 fixed (CSP had blocked every hit; leads measurable without PII). |
+| #287–#292 | Dec 1–4 | SEO map push (bathroom, deck, roofing, home turf); design consultation region-neutral with six required fields; honest proof fallback on service+city pages; Bethesda builder photos removed; Maryland named in the service area; instant roof + deck quote tools on service pages (REA-5127). |
+
 **PR #62 (answer blocks for 24 articles) was closed unmerged as superseded by #66** — both
 independently authored equivalent answers; do not re-land it.
 
 A **Fable 5 model audit** (2026-07) reviewed the whole site; its High findings are all resolved
 (#57–#60). Remaining Low/deferred items are in the backlog below.
 
-**Status:** working tree clean; full gate green — `npm run lint && npm run typecheck && npm test &&
-SKIP_IMAGE_OPTIMIZE=1 npm run build`.
+**Status (2026-12-06):** `main` is at `03031f7` (#292). Full gate: `npm run typecheck && npm run
+lint && npm test && npm run build && npm run test:built`. Live sitemap is 590 URLs; it never goes
+below that (add-only). Shipping flow: Codex builds in a worktree, Sentinel reviews the exact head
+SHA, the Claude operator pushes, opens the PR and ships; builders do not push.
 
-**Open PRs awaiting the owner's review (from other sessions):** #52 (stale, superseded by #56),
-#54 (stale — its docs are already on `main` in newer form), #55 (engineering report docs),
-#56 (service-page AnswerBlock sprint). #52 and #54 can likely just be closed.
+**Open PRs (per `AI-SHARED/plans/website/2026-12-06-next-90-days.md`; git cannot show PR state):**
+#179 (license wording, superseded in part by #228; close after the lead-path check) and #197
+(booking pilot, ships dark with the flag unset; step 5 rebuilds it on current main). The July
+list (#52, #54, #55, #56) is old; check GitHub before acting on it.
 
 ---
 
@@ -53,7 +78,7 @@ SKIP_IMAGE_OPTIMIZE=1 npm run build`.
   read only through `index.ts` helpers, never hardcode a quote). Leads/attribution →
   `src/lib/leads.ts` / `src/lib/attribution.ts`. Never duplicate these facts inline.
 - **Content modeling.** Structured content = typed TS modules (`services-data.ts`, `paving-data.ts`,
-  `src/lib/projects/`, `src/lib/reviews/`). Articles = markdown in `content/blog/` (31 posts) via
+  `src/lib/projects/`, `src/lib/reviews/`). Articles = markdown in `content/blog/` (42 posts) via
   `src/lib/blog.ts` — frontmatter: `title, date, excerpt, slug, featuredImage, category,
   type (RESOURCE_TYPES), answer (required — test-enforced), author`.
 - **The Project System** (`src/lib/projects/`) is the public lens of `docs/PROJECT-OBJECT-SPEC.md`:
@@ -71,6 +96,14 @@ SKIP_IMAGE_OPTIMIZE=1 npm run build`.
 - **Reuse, don't reinvent.** `Container`, `SectionHeader`, `Button`, `GuideCard`, `components/seo/*`,
   `renderOgCard`, `PrecisionProcess`, `AssurancesBand`, `RelatedProjectsRail`, both `RelatedGuides`,
   `ReviewCard`/`ReviewsSection`. No new dependencies without cause.
+- **Standing site rules (2026-12):** add-only (never remove or redirect a live page; sitemap stays
+  at 590 or more; `RETIRED_COMBOS` unchanged). Maryland is named wherever states are listed
+  (WV, VA, MD, PA) with no license caveats. No "inspiration" labels. The first site visit is
+  free; there is no estimate fee. No new price, response-time, warranty or crew promise without a
+  source already in the repo. Phone links go through `PhoneLink` / `SmsLink` and end in 5515. New
+  forms need Turnstile, rate limiting, unchecked-by-default SMS consent, and a single
+  `generate_lead` event with no personal data sent to GA4. Review/AggregateRating JSON-LD stays
+  off for self-hosted reviews.
 - **Changes are additive and low-risk by default;** verification gate above must pass; branch off
   `main` as `claude/<topic>`; logical commits; PR when asked (user merges). After opening a PR, watch
   CI/reviews; stop when merged/closed. Before starting work, check what recently merged — parallel
@@ -122,8 +155,9 @@ count is a bug in the change that caused it. Then:
    and grow the review corpus (`docs/PROJECT-INTAKE.md` is the intake checklist);
    Google Business rating/count → flip `SOCIAL_PROOF.verified` honestly and admit `google`-source
    reviews into `src/lib/reviews/data.ts` with `verified: true`.
-2. **Owner action — triage the open PRs:** review/merge or close #55 and #56; close stale #52
-   and #54 (both superseded on `main`).
+2. **Owner action — triage the open PRs:** #179 and #197 (see section 1). The 90-day plan is
+   `AI-SHARED/plans/website/2026-12-06-next-90-days.md`; its build steps supersede the older
+   backlog items below where they overlap.
 3. **Per-type resource routes** (`/resources/type/[type]`) + `/projects` pagination/filters once the
    corpora grow.
 4. **Unify "our work":** migrate `GALLERY_IMAGES` consumers toward the project registry (audit
