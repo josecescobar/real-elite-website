@@ -12,8 +12,7 @@
 ## 1. Where we are right now
 
 `main` contains the shipped work below. The first table is the July 2026 foundation (#50–#68);
-the second table covers #69–#292 (July–December 2026), grouped by theme. Numbers missing from
-the run (for example #73–#78, #107–#135) were not merged to `main` as first-parent commits.
+the second table lists every PR from #69 to #292 (July–December 2026) merged to `main`.
 
 | PR | Title | What it delivered |
 |----|-------|-------------------|
@@ -35,22 +34,197 @@ the run (for example #73–#78, #107–#135) were not merged to `main` as first-
 
 ### Merged since July (#69 → #292)
 
-| PRs | Date | What it delivered |
-|----|------|-------------------|
-| #69–#72 | Jul 6–7 | Session-state refresh; platform blueprint (design-only); root error/loading boundaries and startup env validation; npm audit triage. |
-| #79–#86 | Jul 18–26 | Deployment recovery doc; "Our Work" photo wall + 5 project case studies; mobile filter-chip fix; site quality audit + preflight (`npm run audit:site`), which exposed and fixed the invisible `/contact` map. |
-| #93–#99 | Aug 21–23 | `COLLABORATION.md`; patched js-yaml and nanoid advisories; mobile homepage LCP (third-party scripts deferred). |
-| #100–#106 | Sep 24 | Loudoun permit facts: typical deck permit, Leesburg, Ashburn, Middleburg; NAP aligned to Martinsburg 25405; unverified "40+ years" claim dropped. |
-| #136–#158 | Sep 17–18 | Measurement and re-tiering: one service-area catalog with derived views, canonical guards, noindex on dynamic-route misses, Northern Virginia hub + regional basement page, ten Tier C combos retired with redirects, the Phase 5 baseline frozen, and the index-coverage findings recorded. |
-| #159–#166 | Sep 20–27 | Loudoun outdoor living preview, photo audit and image refresh, design consultation lead on premium county pages, six sourced Loudoun guides with RSS, draft-only MediaForge case-study import. |
-| #180–#195 | Sep 30–Oct 1 | Staged-area status (unpublished towns cannot render); TCPA consent on quote forms and the Job Board lead webhook; carrier-required SMS terms for A2P 10DLC; projects page shows finished work; eight Martinsburg and Charles Town remodel pages. #191 was reverted by #193. |
-| #201–#237 | Oct 9–12 | SEO rounds 1–15: new town and service pages across WV, VA, MD (Maryland towns published in #202), Outdoor Living and Stairs & Railings services, county permit guides (batches 1–3), copy-leak guard, license wording (#228), Thumbtack webhook fails closed, Falling Waters backsplash photos. |
-| #238–#248 | Oct 14–Nov 1 | SEO rounds 16–20, FAQ pair adds, REA-3029 meta descriptions under 160 chars, Dependabot bumps. |
-| #250–#262 | Oct 19–30 | Fairfax/Montgomery/Howard county pages (REA-3442), local-narrative cleanup (REA-4003), security PR-A to PR-E (estimate form spam protection, header-only admin keys, roof-estimate Turnstile, agent/admin API scopes, CSP hardening), competitor backlink audit. |
-| #264–#267, #280–#281 | Nov 8–30 | Dependency bumps. |
-| #272–#279 | Nov 23–30 | Unverified SAM claims removed; Highland + Dayton MD pages; wealthy-county hubs linked from homepage and footer; areaServed schema adds Montgomery, Howard, Arlington, Pennsylvania; first site visit free on the homepage; verified 5.0 Google rating and three real Google reviews on the homepage. |
-| #282–#286 | Nov 30 | Highland/Dayton copy qualified by county, no license-state caveat on Maryland pages; SEO round 21; free first visit everywhere; call/visit box on every permit guide and blog post; GA4 fixed (CSP had blocked every hit; leads measurable without PII). |
-| #287–#292 | Dec 1–4 | SEO map push (bathroom, deck, roofing, home turf); design consultation region-neutral with six required fields; honest proof fallback on service+city pages; Bethesda builder photos removed; Maryland named in the service area; instant roof + deck quote tools on service pages (REA-5127). |
+Every PR below is a first-parent commit on `origin/main` as of `03031f7` (184 PRs, generated from
+`git log --first-parent origin/main`; rows whose title reads "merge of branch" are merge commits,
+shown by branch name). PR numbers with no first-parent commit on `main` (closed unmerged, never
+opened as a PR, or landed inside another PR): #74–#75, #82, #84, #87–#92, #95, #97–#98, #107, #109–#113, #121, #161–#162, #167–#173, #175–#176, #179, #197, #200, #207, #248, #270–#271, #274–#275. #191 was reverted by #193.
+
+| PR | Merged | Title |
+|----|--------|-------|
+| #69 | 2026-07-06 | Refresh session-state handoff through the MDW phases |
+| #70 | 2026-07-07 | Add Real Elite Platform master blueprint (design-only strategy doc) |
+| #71 | 2026-07-07 | Add root error/loading boundaries and startup env validation |
+| #72 | 2026-07-07 | Triage npm audit findings: apply safe fixes, track the rest |
+| #73 | 2026-07-12 | merge of branch `codex/website-enhancements` |
+| #76 | 2026-07-12 | merge of branch `codex/premium-market-launch` |
+| #77 | 2026-07-12 | merge of branch `codex/premium-campaign-operations` |
+| #78 | 2026-07-12 | merge of branch `codex/rollback-premium-campaign` |
+| #79 | 2026-07-18 | docs: deployment recovery verification |
+| #80 | 2026-07-25 | feat: fill Our Work — photo wall on /projects + 5 project case studies |
+| #81 | 2026-07-25 | build(deps): bump lucide-react from 0.577.0 to 1.26.0 |
+| #83 | 2026-07-25 | build(deps): stop Dependabot proposing the unusable TypeScript 7 major |
+| #85 | 2026-07-25 | fix(mobile): make filter chip rows swipe horizontally instead of wrapping |
+| #86 | 2026-07-26 | feat: site quality audit + preflight; fix invisible contact map and SEO budgets |
+| #93 | 2026-08-21 | docs: add COLLABORATION.md for multi-tool workflow |
+| #94 | 2026-08-21 | fix(deps): patch js-yaml and nanoid high-severity advisories |
+| #96 | 2026-08-21 | docs: clarify Cursor can run local or as a cloud agent |
+| #99 | 2026-08-23 | Improve mobile homepage LCP by deferring third-party scripts |
+| #100 | 2026-09-24 | feat: publish Loudoun Typical Deck permit facts |
+| #101 | 2026-09-24 | Align public NAP to Martinsburg 25405 |
+| #102 | 2026-09-24 | fix: drop unverified 40+ years claim |
+| #103 | 2026-09-24 | Rewrite Leesburg deck pages with town vs county permit facts |
+| #104 | 2026-09-24 | feat: rewrite Ashburn deck pages with county permit and HOA facts |
+| #105 | 2026-09-24 | feat: rewrite Middleburg hub with town vs county permit facts |
+| #106 | 2026-09-24 | Finish Loudoun pages with verified permit facts |
+| #108 | 2026-09-06 | merge of branch `cursor/grokbot-sales-ops-13b0` |
+| #114 | 2026-09-16 | merge of branch `claude/seo-audit-open-windsor-6pqcdl` |
+| #115 | 2026-09-15 | merge of branch `claude/dep-security-patch-6pqcdl` |
+| #116 | 2026-09-15 | merge of branch `claude/wv-roofing-pages-6pqcdl` |
+| #117 | 2026-09-16 | merge of branch `claude/loudoun-outdoor-living-6pqcdl` |
+| #118 | 2026-09-15 | merge of branch `claude/nova-basement-snippets-6pqcdl` |
+| #119 | 2026-09-15 | merge of branch `claude/guide-cta-intent-6pqcdl` |
+| #120 | 2026-09-16 | merge of branch `dependabot/npm_and_yarn/production-dependencies-187fcc25d0` |
+| #122 | 2026-09-15 | merge of branch `claude/wv-basements-decks-6pqcdl` |
+| #123 | 2026-09-15 | merge of branch `claude/roof-guide-snippet-6pqcdl` |
+| #124 | 2026-09-16 | merge of branch `claude/deck-guide-snippet-6pqcdl` |
+| #125 | 2026-09-16 | merge of branch `claude/fix-audit-ctr-6pqcdl` |
+| #126 | 2026-09-16 | merge of branch `claude/dev-deps-except-eslint-6pqcdl` |
+| #127 | 2026-09-16 | merge of branch `claude/funnel-events-6pqcdl` |
+| #128 | 2026-09-16 | merge of branch `claude/restore-crew-claim-6pqcdl` |
+| #129 | 2026-09-16 | merge of branch `claude/roofing-review-playbook-6pqcdl` |
+| #130 | 2026-09-17 | merge of branch `claude/phone-click-instrumentation-6pqcdl` |
+| #131 | 2026-09-17 | merge of branch `claude/gbp-service-area-rebalance-6pqcdl` |
+| #132 | 2026-09-17 | merge of branch `claude/claude-md-workflow-6pqcdl` |
+| #133 | 2026-09-17 | merge of branch `claude/search-traffic-reality-6pqcdl` |
+| #134 | 2026-09-17 | merge of branch `claude/gbp-paving-gap-6pqcdl` |
+| #135 | 2026-09-17 | merge of branch `claude/gbp-paving-shipped-6pqcdl` |
+| #136 | 2026-09-17 | Measure the demand: what the keyword data does and doesn't say |
+| #137 | 2026-09-17 | merge of branch `claude/nextjs-agent-rules-block-6pqcdl` |
+| #138 | 2026-09-17 | Guard every app route against inheriting the homepage canonical |
+| #139 | 2026-09-17 | Noindex the miss branch of every dynamic route |
+| #140 | 2026-09-17 | Record the NoVA basement finding — demand is regional, not municipal |
+| #141 | 2026-09-17 | Recommend the altitude the site should be built at — re-tier, don't restructure |
+| #142 | 2026-09-17 | Re-tier the service-area model: one catalog, derived views |
+| #143 | 2026-09-17 | Register the seven unconfirmed operational claims and ratchet them |
+| #144 | 2026-09-17 | Correct the altitude doc: the altitude is per trade, not just per market |
+| #145 | 2026-09-17 | Keep consolidated areas out of every derived view, and enforce the redirect |
+| #146 | 2026-09-18 | Add the Northern Virginia region tier and its hub page |
+| #147 | 2026-09-18 | Add the regional basement page, and link the area pages to their own combos |
+| #148 | 2026-09-18 | Retire the ten Tier C combos, redirecting to the most specific surviving page |
+| #149 | 2026-09-18 | Cross-link the Loudoun basement guide and the regional page |
+| #150 | 2026-09-18 | Freeze the Phase 5 measurement baseline before December reads it |
+| #151 | 2026-09-18 | Check the Phase 3 directory list against live SERPs, and stop asserting an unverified profile |
+| #152 | 2026-09-18 | Gate the footer on the verified profile list, and guard both consumers from built output |
+| #153 | 2026-09-18 | Half the service+city pages are not in Google's index |
+| #154 | 2026-09-18 | Correct the index-coverage cohort twice: page age, then survivorship bias |
+| #155 | 2026-09-18 | Every still-live page that earned nothing has never been fetched — 20 of 20 |
+| #156 | 2026-09-18 | The link analysis measured a graph Google never saw — withdrawn |
+| #157 | 2026-09-18 | The blog is half unfetched, and it is where the clicks are |
+| #158 | 2026-09-18 | Age is not eliminated — only the direction I proposed is |
+| #159 | 2026-09-20 | Add Loudoun outdoor living inspiration preview |
+| #160 | 2026-09-20 | Refresh weak site images and document photo audit |
+| #163 | 2026-09-27 | merge of branch `feat/luxury-loudoun-2026-09` |
+| #164 | 2026-09-27 | Lead premium county pages with a design consultation. |
+| #165 | 2026-09-27 | content: publish six sourced Loudoun guides with RSS |
+| #166 | 2026-09-27 | Add draft-only MediaForge case-study import |
+| #174 | 2026-09-28 | merge of branch `release/website-2026-09-28` |
+| #177 | 2026-09-28 | build(deps): bump the production-dependencies group across 1 directory with 2 updates |
+| #178 | 2026-09-28 | build(deps-dev): bump the development-dependencies group across 1 directory with 4 updates |
+| #180 | 2026-09-30 | Add staged area status so unpublished towns cannot render |
+| #181 | 2026-09-30 | Stage Maryland and Pennsylvania towns behind the license gate. |
+| #182 | 2026-09-30 | TCPA consent on quote forms and Job Board lead webhook |
+| #183 | 2026-09-30 | Quote the family-run review text in the setup guide. |
+| #184 | 2026-09-30 | Projects page: finished work only + labeled design inspiration |
+| #185 | 2026-09-30 | Add carrier-required SMS terms for A2P 10DLC |
+| #186 | 2026-09-30 | Trim the photo wall to 12 strong shots in even rows. |
+| #187 | 2026-09-30 | Privacy: Twilio's exact SMS sentence + registered brand name |
+| #188 | 2026-09-30 | Title the SMS terms page Terms & Conditions with an SMS Terms section. |
+| #189 | 2026-09-30 | Publish eight Martinsburg and Charles Town remodel pages |
+| #190 | 2026-09-30 | Ship the site-audit lead fixes that do not wait on new facts. |
+| #191 | 2026-09-30 | Remove Design inspiration labels and drop stock from project surfaces |
+| #192 | 2026-10-10 | Flag JSX string and title-prop Inspiration labels in the guard. |
+| #193 | 2026-09-30 | Revert "Remove Design inspiration labels and drop stock from project surfaces (#191)" |
+| #194 | 2026-09-30 | Publish the live verbal SMS script and the missing A2P disclosures. |
+| #195 | 2026-10-01 | Send SMS enrollment confirmation only when the flag is on |
+| #196 | 2026-11-19 | merge of branch `feat/rea-831-sms-terms-a2p` |
+| #198 | 2026-10-08 | build(deps): bump the production-dependencies group with 2 updates |
+| #199 | 2026-10-08 | build(deps-dev): bump the development-dependencies group with 4 updates |
+| #201 | 2026-10-09 | SEO round 1: Ashburn kitchen/bath, Martinsburg decks, Martinsburg contractor page |
+| #202 | 2026-10-09 | Publish Maryland town pages (12 staged + Hagerstown) |
+| #203 | 2026-10-09 | Add the two verified Thumbtack reviews as labeled site content. |
+| #204 | 2026-10-09 | SEO round 2: Loudoun basement phrases and Winchester kitchen page |
+| #205 | 2026-10-09 | Pin source-map-js to 1.2.2 so the high-severity npm audit gate passes. |
+| #206 | 2026-10-10 | build(deps-dev): bump the development-dependencies group across 1 directory with 4 updates |
+| #208 | 2026-10-09 | SEO round 3: Purcellville + Lansdowne pages; de-duplicate McLean/Vienna/Great Falls |
+| #209 | 2026-10-09 | Fail the Thumbtack webhook closed and forward new leads to the Job Board intake. |
+| #210 | 2026-10-09 | SEO round 4: close-in luxury towns (Waterford, Hamilton, Berryville, Shepherdstown, The Plains, Upperville, Marshall, Warrenton) |
+| #211 | 2026-10-09 | SEO: Middleburg kitchen page + permit guide back-links |
+| #212 | 2026-10-09 | Replace editor-style gallery caption with plain customer copy |
+| #213 | 2026-10-09 | Add Outdoor Living and Stairs & Railings service pages |
+| #214 | 2026-10-09 | SEO round 5: outdoor living and stairs town pages |
+| #215 | 2026-10-10 | West Virginia towns: Harpers Ferry, Kearneysville, Bunker Hill |
+| #216 | 2026-10-10 | SEO round 6: eight Tier A towns (Maryland and northern Virginia) |
+| #217 | 2026-10-10 | Remove research-note language from live town and service copy; add site-wide copy-leaks guard |
+| #218 | 2026-10-10 | SEO round 7: seven Tier A/B towns (Howard, Montgomery, Loudoun) |
+| #219 | 2026-10-10 | SEO round 8: richest-county towns (Howard, Montgomery, Fauquier) |
+| #220 | 2026-10-10 | SEO round 9: kitchens, baths, and basements for six Fairfax-area towns |
+| #221 | 2026-10-10 | SEO round 10: additions, decks, and outdoor living for four Fairfax-area towns |
+| #222 | 2026-10-11 | SEO round 11: richest-county towns (Annandale, Rockville, Derwood, Colesville, Takoma Park, Columbia) |
+| #223 | 2026-10-11 | SEO round 12: Silver Spring, Aspen Hill, Bluemont, Myersville + service gaps in richest towns |
+| #224 | 2026-10-11 | SEO round 13: Vienna, Chevy Chase, Arlington, Falls Church |
+| #225 | 2026-10-11 | County permit guides: Fairfax, Loudoun, Arlington, Montgomery, Howard, Frederick |
+| #226 | 2026-10-11 | SEO round 14: richest remaining gaps (Howard, Loudoun, Fauquier, Prince William, Montgomery) |
+| #227 | 2026-10-11 | SEO round 15: add Fort Hunt exterior service pages |
+| #228 | 2026-10-11 | License wording: WV, VA and PA together; keep Purple Heart; drop unbacked credentials (supersedes #179) |
+| #229 | 2026-10-12 | Remove "Design inspiration" captions; keep every stock photo |
+| #230 | 2026-10-12 | Permit guides batch 2: Berkeley, Jefferson, Washington MD, Franklin PA, Fauquier, Prince William |
+| #231 | 2026-10-12 | Add six batch 3 permit guides |
+| #232 | 2026-10-12 | Link town pages to their county permit guides |
+| #233 | 2026-10-12 | Faster /reviews and /projects; contrast and star-rating accessibility fixes |
+| #234 | 2026-10-12 | Service-matched testimonials + deck permit/HOA block |
+| #235 | 2026-10-12 | Copy: replace editor-note sentences with homeowner voice |
+| #236 | 2026-10-12 | Kitchen backsplash before/after (Falling Waters, WV) |
+| #237 | 2026-10-12 | Enhance Falling Waters backsplash photos |
+| #238 | 2026-10-14 | build(deps): bump the production-dependencies group with 2 updates |
+| #239 | 2026-10-14 | build(deps-dev): bump the development-dependencies group with 2 updates |
+| #240 | 2026-10-14 | SEO round 16: luxury town pages — deck+HOA permit block, Fairfax basement sheet, licensed-trade wording |
+| #241 | 2026-10-14 | SEO round 17: Cabin John, Garrett Park, West Friendship, Alexandria service pages + Fairfax Fast Track guide |
+| #242 | 2026-10-14 | SEO round 18: Glenwood, Ashton, Olney, Reston, Alexandria outdoor + Montgomery fast-track guide |
+| #243 | 2026-10-14 | SEO round 19: add 12 service-by-city pages for Reston, Woodbine, and the ranked county gaps. |
+| #244 | 2026-10-15 | SEO round 20: 12 wealthy-county pages + Manassas/Manassas Park permit guide |
+| #245 | 2026-11-19 | merge of branch `seo/meta-descriptions-2026-10-15` |
+| #246 | 2026-10-15 | REA-3029: complete, natural meta descriptions under 160 chars |
+| #247 | 2026-10-16 | SEO round 13: 10 FAQ pair adds + 10 new service x city pages |
+| #249 | 2026-11-01 | build(deps-dev): bump the development-dependencies group across 1 directory with 6 updates |
+| #250 | 2026-10-19 | REA-3442: Fairfax, Montgomery, and Howard county pages |
+| #251 | 2026-10-20 | merge of branch `cursor/rea-3443-project-trust` |
+| #252 | 2026-10-20 | merge of branch `claude/quick-wins-2026-10-20` |
+| #253 | 2026-10-24 | merge of branch `feat/rea-3835-llms-md-twins` |
+| #254 | 2026-10-24 | merge of branch `fix/security-next-16-4-patch` |
+| #255 | 2026-11-01 | build(deps): bump the production-dependencies group across 1 directory with 3 updates |
+| #256 | 2026-10-25 | SEO: one tight local narrative on 10 overlapping service-area pages (REA-4003) |
+| #257 | 2026-10-25 | Security: harden public health responses and production CSP (audit PR-E, LOW) |
+| #258 | 2026-10-25 | Security PR-A (HIGH H1): estimate form spam protection, send caps, no-name emails, redacted logs |
+| #259 | 2026-10-25 | Security PR-B (M1): admin keys header-only, no analytics on internal tools, keys out of localStorage |
+| #260 | 2026-10-25 | Security PR-D (M3): roof-estimate Turnstile, address cache, daily Google cap |
+| #261 | 2026-10-25 | Security PR-C (M4): per-key scopes, customer-data gating, rate limits on agent/admin APIs |
+| #262 | 2026-10-30 | docs: competitor backlink audit 2026-10-30 |
+| #263 | 2026-11-19 | merge of branch `factory/small-fix-comment-spelling` |
+| #264 | 2026-11-08 | build(deps): bump lucide-react |
+| #265 | 2026-11-08 | build(deps-dev): bump the development-dependencies group with 3 updates |
+| #266 | 2026-11-10 | build(deps): bump the production-dependencies group with 3 updates |
+| #267 | 2026-11-10 | build(deps-dev): bump the development-dependencies group across 1 directory with 7 updates |
+| #268 | 2026-11-19 | merge of branch `dependabot/npm_and_yarn/production-dependencies-2ad3bc6f50` |
+| #269 | 2026-11-19 | merge of branch `dependabot/npm_and_yarn/development-dependencies-129e98b8fc` |
+| #272 | 2026-11-23 | Remove unverified SAM registration claims from public pages |
+| #273 | 2026-11-29 | Recover unshipped Highland MD + Dayton MD pages (SEO round 15 leftover) |
+| #276 | 2026-11-30 | Link the wealthy-county hubs from the homepage and the footer |
+| #277 | 2026-11-30 | Add Montgomery, Howard, Arlington and Pennsylvania to areaServed schema |
+| #278 | 2026-11-30 | Say the first site visit is free on the homepage and fix the tagline |
+| #279 | 2026-11-30 | Homepage: verified 5.0 Google rating + three real Google reviews |
+| #280 | 2026-11-30 | build(deps): bump the production-dependencies group across 1 directory with 2 updates |
+| #281 | 2026-11-30 | build(deps-dev): bump the development-dependencies group across 1 directory with 7 updates |
+| #282 | 2026-11-30 | Qualify Highland/Dayton permit copy by county; no license-state caveat on Maryland pages |
+| #283 | 2026-11-30 | SEO round 21: strengthen pages Google already shows |
+| #284 | 2026-11-30 | Free first site visit everywhere; no unconfirmed promises (Fable 5.2) |
+| #285 | 2026-11-30 | Call/visit box on every permit guide and blog post (Fable 5.2) |
+| #286 | 2026-11-30 | Fix GA4: site CSP blocked every hit; measurable leads without PII (Fable 5.2) |
+| #287 | 2026-12-01 | SEO map push: bathroom, deck, roofing and home-turf pages |
+| #288 | 2026-12-01 | Design consultation: region-neutral copy and six required fields |
+| #289 | 2026-12-01 | Honest proof on service+city pages with no photo or matching review |
+| #290 | 2026-12-01 | Take the Bethesda builder photos off the site (job was painting only) |
+| #291 | 2026-12-02 | Name Maryland in the service area; drop WV/VA/PA license-state lists from generic copy |
+| #292 | 2026-12-04 | Website: instant roof + deck quote tools on service pages — REA-5127 |
 
 **PR #62 (answer blocks for 24 articles) was closed unmerged as superseded by #66** — both
 independently authored equivalent answers; do not re-land it.
