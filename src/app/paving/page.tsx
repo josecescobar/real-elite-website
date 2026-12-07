@@ -1,3 +1,4 @@
+import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, MapPin, CheckCircle2, Phone } from 'lucide-react';
@@ -120,6 +121,7 @@ export default function PavingHubPage() {
               >
                 <Phone className="w-4 h-4" /> {BUSINESS.phone}
               </PhoneLink>
+              <BookEstimateVisitButton surface="navy" />
             </div>
 
             <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-10 text-xs font-semibold uppercase tracking-[0.18em] text-charcoal-200">

@@ -1,3 +1,4 @@
+import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
 import Link from 'next/link';
 import { ArrowUpRight, CheckCircle2, MapPin, Phone } from 'lucide-react';
 
@@ -85,6 +86,7 @@ export default function PavingServiceTemplate({ service }: Props) {
             >
               <Phone className="w-4 h-4" /> {BUSINESS.phone}
             </PhoneLink>
+            <BookEstimateVisitButton surface="navy" />
           </div>
         </Container>
       </section>
