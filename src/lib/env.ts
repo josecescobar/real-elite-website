@@ -25,6 +25,8 @@
  */
 
 export const env = {
+  /** Unset keeps booking disabled. */
+  bookingUrl: (): string | undefined => process.env.NEXT_PUBLIC_BOOKING_URL,
   /** Vercel-injected deploy environment: 'production' | 'preview' | 'development'. */
   vercelEnv: (): string | undefined => process.env.VERCEL_ENV,
 

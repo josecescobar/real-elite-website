@@ -1,3 +1,4 @@
+import { parseBookingUrl } from './src/lib/booking';
 import type { NextConfig } from 'next';
 // Imported from its own dependency-free module, NOT from
 // service-city-content: Next loads this config outside the app's module
@@ -50,10 +51,14 @@ const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
 export function buildContentSecurityPolicy({
   nodeEnv = process.env.NODE_ENV,
   vercelEnv = process.env.VERCEL_ENV,
+  bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL,
 }: {
   nodeEnv?: string;
   vercelEnv?: string;
+  bookingUrl?: string;
 } = {}): string {
+  const target = parseBookingUrl(bookingUrl);
+  const bookingSrc = target ? ` ${target.origin}` : '';
   const previewFeedback = vercelEnv === 'production' ? '' : ' https://vercel.live';
   const previewSocket = vercelEnv === 'production' ? '' : ' wss://*.pusher.com';
 
@@ -61,12 +66,12 @@ export function buildContentSecurityPolicy({
     "default-src 'self'",
     // 'unsafe-eval' is development-only: React Refresh / React DevTools need
     // eval() under next dev. Production builds never include it.
-    `script-src 'self' 'unsafe-inline'${nodeEnv === 'production' ? '' : " 'unsafe-eval'"} https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms${previewFeedback} ${TURNSTILE_ORIGIN}`,
+    `script-src 'self' 'unsafe-inline'${nodeEnv === 'production' ? '' : " 'unsafe-eval'"} https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms${previewFeedback} ${TURNSTILE_ORIGIN}${bookingSrc}`,
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com${previewFeedback}`,
     "font-src 'self' data:",
-    `connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com ${GA4_COLLECT_ORIGINS} https://*.clarity.ms https://c.bing.com${previewFeedback}${previewSocket} ${TURNSTILE_ORIGIN}`,
-    `frame-src https://www.googletagmanager.com https://www.google.com${previewFeedback} ${TURNSTILE_ORIGIN}`,
+    `connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com ${GA4_COLLECT_ORIGINS} https://*.clarity.ms https://c.bing.com${previewFeedback}${previewSocket} ${TURNSTILE_ORIGIN}${bookingSrc}`,
+    `frame-src https://www.googletagmanager.com https://www.google.com${previewFeedback} ${TURNSTILE_ORIGIN}${bookingSrc}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

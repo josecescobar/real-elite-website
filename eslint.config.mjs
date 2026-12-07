@@ -16,6 +16,7 @@ const eslintConfig = [
       'out/**',
       'coverage/**',
       'scripts/**',
+      'vendor/**',
       'next-sitemap.config.js',
       '.claude/**',
     ],

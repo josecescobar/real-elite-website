@@ -1,3 +1,4 @@
+import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Phone, MessageSquare, Mail, MapPin, Clock, ArrowRight, ShieldCheck } from 'lucide-react';
@@ -144,6 +145,8 @@ export default function ContactPage() {
                 })}
               </div>
 
+              <BookEstimateVisitButton surface="light" caption="Choose a time for a free estimate visit." />
+
               <div className="pt-6 border-t border-charcoal-200">
                 <p className="text-xs uppercase tracking-[0.15em] font-semibold text-charcoal-500 mb-3">
                   Prefer to talk?
@@ -228,6 +231,7 @@ export default function ContactPage() {
             >
               Call {BUSINESS.phone}
             </PhoneLink>
+            <BookEstimateVisitButton surface="navy" />
           </div>
         </Container>
       </section>
