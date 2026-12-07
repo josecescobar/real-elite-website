@@ -170,6 +170,7 @@ export default function RoofQuoteTool() {
     const honeypot =
       (e.currentTarget.elements.namedItem('website') as HTMLInputElement | null)?.value ?? '';
 
+    const zip = resolvedAddress.match(/\b(\d{5}(?:-\d{4})?)(?:,?\s*(?:USA|US))?\s*$/i)?.[1];
     const summary = [
       '--- Instant Roof Quote lead ---',
       `Address: ${resolvedAddress}`,
@@ -202,6 +203,7 @@ export default function RoofQuoteTool() {
           service: 'Roofing — Instant Quote',
           message: summary,
           address: resolvedAddress,
+          zip,
           ...attributionPayload(),
           ...smsConsentPayload(smsConsent),
           ...turnstilePayload(turnstileToken),
@@ -213,7 +215,7 @@ export default function RoofQuoteTool() {
         throw new Error(err?.error || 'Failed to send');
       }
       trackEvent('roof_quote_submit', { material: material ?? 'unknown' });
-      trackLead({ lead_type: 'roof_quote', service: 'Roofing' });
+      trackLead({ lead_type: 'roof_quote', service: 'Roofing', zip });
       setPhase('success');
     } catch {
       setTurnstileReset((n) => n + 1);

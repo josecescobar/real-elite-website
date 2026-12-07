@@ -1,3 +1,4 @@
+import { lookupCounty } from './county-lookup';
 import { ANALYTICS_EVENTS } from './analytics-events';
 import { isAnalyticsExcludedPath } from './analytics-exclusions';
 import { sanitizeEventParams, sanitizeUrlForAnalytics } from './analytics-sanitize';
@@ -199,9 +200,16 @@ export function trackLead(params: {
   lead_type: LeadType;
   service?: string;
   city?: string;
+  zip?: string;
+  town?: string;
   value_band?: string;
 }) {
-  trackEvent(ANALYTICS_EVENTS.lead, { form: LEAD_FORM_NAMES[params.lead_type], ...params });
+  const { zip, town, city, ...safeParams } = params;
+  trackEvent(ANALYTICS_EVENTS.lead, {
+    form: LEAD_FORM_NAMES[params.lead_type],
+    ...safeParams,
+    lead_region: lookupCounty({ zip, town: town ?? city }),
+  });
 }
 
 /**

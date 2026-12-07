@@ -114,6 +114,7 @@ describe('trackLead', () => {
       lead_type: 'estimate',
       service: 'roofing',
       value_band: '$25k – $50k',
+      lead_region: 'unknown',
     });
   });
 
@@ -125,6 +126,7 @@ describe('trackLead', () => {
       page_path: '/test-page',
       form: 'roof_quote',
       lead_type: 'roof_quote',
+      lead_region: 'unknown',
     });
   });
 });
@@ -249,5 +251,16 @@ describe('personal data never reaches gtag', () => {
       note: 'reach me at (redacted) or (redacted)',
       step: 2,
     });
+  });
+});
+
+it('sends only the resolved region from submitted location fields', () => {
+  const gtag = vi.fn();
+  stubWindow(gtag);
+  trackLead({ lead_type: 'estimate', zip: '20854-1234', town: 'private free text' });
+  expect(gtag).toHaveBeenCalledTimes(1);
+  expect(gtag).toHaveBeenCalledWith('event', 'generate_lead', {
+    page_path: '/test-page', form: 'estimate_multistep', lead_type: 'estimate',
+    lead_region: 'montgomery-county-md',
   });
 });

@@ -361,7 +361,7 @@ describe('POST /api/estimate — delivery', () => {
       town: 'Martinsburg',
       zip: '25401',
       job_type: 'Bathroom Remodeling',
-      summary: 'Kitchen roof leak',
+      summary: expect.stringContaining('County: unknown'),
       spam: false,
       urgent: false,
       outcome: 'website_form',
@@ -893,6 +893,7 @@ describe('POST /api/estimate — lead source without GA4', () => {
         {
           ...validBody,
           message: 'Deck is rotting',
+          zip: '21029',
           referrer: 'www.google.com',
           landingPath: '/services/decks/ashburn-va',
         },
@@ -905,8 +906,11 @@ describe('POST /api/estimate — lead source without GA4', () => {
     );
     const payload = JSON.parse(webhookCall![1].body as string);
     expect(payload.summary).toBe(
-      'Deck is rotting\n\nWebsite source: Organic search (www.google.com) · Landing page: /services/decks/ashburn-va'
+      'Deck is rotting\n\nWebsite source: Organic search (www.google.com) · County: howard-county-md · Landing page: /services/decks/ashburn-va'
     );
+    expect(payload.county).toBe('howard-county-md');
+    const ownerEmail = fetchMock.mock.calls.find(([url]) => url === 'https://api.resend.com/emails');
+    expect(ownerEmail![1].body).toContain('County: howard-county-md');
     expect(payload.how_heard).toBe('www.google.com');
   });
 
@@ -935,12 +939,12 @@ describe('POST /api/estimate — lead source without GA4', () => {
       .join('\n')
       .slice(0, 2000);
     expect(stored).toContain(
-      'Website source: Organic search (www.google.com) · Landing page: /services/decks/ashburn-va'
+      'Website source: Organic search (www.google.com) · County: unknown · Landing page: /services/decks/ashburn-va'
     );
     expect(stored).toContain(`call_sid: ${payload.call_sid}`);
   });
 
-  it('leaves the summary untouched when the browser sent no attribution', async () => {
+  it('keeps the county when the browser sent no attribution', async () => {
     process.env.LEAD_WEBHOOK_URL = 'https://job-board.example/api/leads';
     const fetchMock = mockResendOk();
     const POST = await loadPOST();
@@ -949,7 +953,7 @@ describe('POST /api/estimate — lead source without GA4', () => {
       ([url]) => url === 'https://job-board.example/api/leads'
     );
     const payload = JSON.parse(webhookCall![1].body as string);
-    expect(payload.summary).toBe('Deck is rotting');
+    expect(payload.summary).toBe('Deck is rotting\n\nCounty: unknown');
     expect(payload.how_heard).toBe('website');
   });
 
