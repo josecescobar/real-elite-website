@@ -43,3 +43,19 @@ describe('parseBookingUrl', () => {
       expect(parseBookingUrl(`${host}/real-elite/visit`)).toBeNull();
     }
   });
+
+  it('rejects trailing-dot, wildcard, IP and reserved-suffix hosts', () => {
+    for (const host of [
+      'https://localhost.',
+      'https://calendar.local.',
+      'https://booking.example.com.',
+      'https://*.example.com',
+      'https://127.0.0.1',
+      'https://[::1]',
+      'https://calendar.internal',
+      'https://calendar.localhost',
+      'https://bad_host.example.com',
+    ]) {
+      expect(parseBookingUrl(`${host}/real-elite/visit`)).toBeNull();
+    }
+  });
