@@ -84,3 +84,19 @@ describe('buildWebhookSummary — the source note survives the Job Board cut', (
     expect(stored.endsWith(`call_sid: ${callSid}`)).toBe(true);
   });
 });
+
+it('preserves county and attribution within the Job Board intake limit', async () => {
+  const { buildLeadWebhookPayload, JOB_BOARD_MESSAGE_MAX } = await import('./lead-webhook');
+  const callSid = 'web-county-test';
+  const service = 'S'.repeat(80);
+  const payload = buildLeadWebhookPayload({
+    name: '', phone: '', email: '', service, zip: '21029', message: 'x'.repeat(2000),
+    sourceNote: 'Website source: Paid: ' + 's'.repeat(900),
+    consent: { consent: false, timestamp: '', pageUrl: '', textVersion: '', text: '', ip: '', userAgent: '' },
+  }, callSid);
+  const stored = `${payload.summary}\njob: ${service}\ncall_sid: ${callSid}`;
+  expect(stored.length).toBeLessThanOrEqual(JOB_BOARD_MESSAGE_MAX);
+  expect(stored).toContain('County: howard-county-md');
+  expect(stored).toContain('Website source: Paid:');
+  expect(payload.county).toBe('howard-county-md');
+});

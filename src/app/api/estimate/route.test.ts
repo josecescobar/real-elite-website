@@ -350,7 +350,9 @@ describe('POST /api/estimate — delivery', () => {
       ([url]) => url === 'https://job-board.example/api/leads'
     );
     expect(webhookCall).toBeTruthy();
-    expect(webhookCall![1].headers.Authorization).toBe('Bearer board-secret');
+    expect(webhookCall![1].headers['x-lead-intake-secret']).toBe('board-secret');
+    // Paperclip rejects any Bearer header as an agent token before the Job Board sees it.
+    expect(webhookCall![1].headers.Authorization).toBeUndefined();
     const payload = JSON.parse(webhookCall![1].body as string);
     expect(payload).toMatchObject({
       source: 'real_elite_contracting',
@@ -361,7 +363,7 @@ describe('POST /api/estimate — delivery', () => {
       town: 'Martinsburg',
       zip: '25401',
       job_type: 'Bathroom Remodeling',
-      summary: 'Kitchen roof leak',
+      summary: expect.stringContaining('County: unknown'),
       spam: false,
       urgent: false,
       outcome: 'website_form',
@@ -893,6 +895,7 @@ describe('POST /api/estimate — lead source without GA4', () => {
         {
           ...validBody,
           message: 'Deck is rotting',
+          zip: '21029',
           referrer: 'www.google.com',
           landingPath: '/services/decks/ashburn-va',
         },
@@ -905,8 +908,11 @@ describe('POST /api/estimate — lead source without GA4', () => {
     );
     const payload = JSON.parse(webhookCall![1].body as string);
     expect(payload.summary).toBe(
-      'Deck is rotting\n\nWebsite source: Organic search (www.google.com) · Landing page: /services/decks/ashburn-va'
+      'Deck is rotting\n\nWebsite source: Organic search (www.google.com) · County: howard-county-md · Landing page: /services/decks/ashburn-va'
     );
+    expect(payload.county).toBe('howard-county-md');
+    const ownerEmail = fetchMock.mock.calls.find(([url]) => url === 'https://api.resend.com/emails');
+    expect(ownerEmail![1].body).toContain('County: howard-county-md');
     expect(payload.how_heard).toBe('www.google.com');
   });
 
@@ -935,12 +941,12 @@ describe('POST /api/estimate — lead source without GA4', () => {
       .join('\n')
       .slice(0, 2000);
     expect(stored).toContain(
-      'Website source: Organic search (www.google.com) · Landing page: /services/decks/ashburn-va'
+      'Website source: Organic search (www.google.com) · County: unknown · Landing page: /services/decks/ashburn-va'
     );
     expect(stored).toContain(`call_sid: ${payload.call_sid}`);
   });
 
-  it('leaves the summary untouched when the browser sent no attribution', async () => {
+  it('keeps the county when the browser sent no attribution', async () => {
     process.env.LEAD_WEBHOOK_URL = 'https://job-board.example/api/leads';
     const fetchMock = mockResendOk();
     const POST = await loadPOST();
@@ -949,7 +955,7 @@ describe('POST /api/estimate — lead source without GA4', () => {
       ([url]) => url === 'https://job-board.example/api/leads'
     );
     const payload = JSON.parse(webhookCall![1].body as string);
-    expect(payload.summary).toBe('Deck is rotting');
+    expect(payload.summary).toBe('Deck is rotting\n\nCounty: unknown');
     expect(payload.how_heard).toBe('website');
   });
 
@@ -1006,5 +1012,59 @@ describe('POST /api/estimate — six consultation essentials', () => {
   ])('still validates supplied %s', async (field, value) => {
     const POST = await loadPOST();
     expect((await POST(makeRequest({ ...essentials, [field]: value }))).status).toBe(400);
+  });
+});
+
+describe('POST /api/estimate — quick visit', () => {
+  const quick = { ...validBody, email: undefined, zip: '20854', form: 'quick_visit' };
+
+  it('accepts phone-only quick visits without emailing a missing address', async () => {
+    const fetchMock = mockResendOk();
+    const POST = await loadPOST();
+    expect((await POST(makeRequest(quick))).status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const owner = JSON.parse(fetchMock.mock.calls[0][1].body as string);
+    expect(owner.reply_to).toBeUndefined();
+    expect(owner.html).toContain('Not provided');
+    expect(owner.html).toContain('quick_visit');
+    expect(owner.html).not.toContain('mailto:undefined');
+  });
+
+  it.each(['fullName', 'phone', 'zip', 'service'])('requires quick visit %s', async (field) => {
+    const POST = await loadPOST();
+    expect((await POST(makeRequest({ ...quick, [field]: ' ' }))).status).toBe(400);
+  });
+
+  it.each([undefined, 'estimate', 'quick_visit_typo'])('still requires email on other forms (%s)', async (form) => {
+    const POST = await loadPOST();
+    expect((await POST(makeRequest({ ...quick, form }))).status).toBe(400);
+  });
+
+  it('validates optional email and sends its confirmation when provided', async () => {
+    const fetchMock = mockResendOk();
+    const POST = await loadPOST();
+    expect((await POST(makeRequest({ ...quick, email: 'bad' }))).status).toBe(400);
+    expect((await POST(makeRequest({ ...quick, email: validBody.email }))).status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('requires Turnstile when configured', async () => {
+    process.env.TURNSTILE_SECRET_KEY = 'test-secret';
+    const POST = await loadPOST();
+    expect((await POST(makeRequest(quick))).status).toBe(400);
+  });
+
+  it('rate limits quick visits on the same estimate bucket', async () => {
+    mockResendOk();
+    const POST = await loadPOST();
+    for (let i = 0; i < 5; i++) expect((await POST(makeRequest(quick))).status).toBe(200);
+    expect((await POST(makeRequest(quick))).status).toBe(429);
+  });
+
+  it('preserves the honeypot short circuit', async () => {
+    const fetchMock = mockResendOk();
+    const POST = await loadPOST();
+    expect((await POST(makeRequest({ ...quick, website: 'spam' }))).status).toBe(200);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

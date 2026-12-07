@@ -33,26 +33,26 @@ describe('classifyLeadSource', () => {
 describe('describeLeadSource', () => {
   it('names the channel and the referring host', () => {
     expect(describeLeadSource({ referrer: 'www.google.com', landingPath: '/x' })).toBe(
-      'Organic search (www.google.com)'
+      'Organic search (www.google.com) · County: unknown'
     );
   });
 
   it('spells out source / medium / campaign for a tagged visit', () => {
     expect(
       describeLeadSource({ utmSource: 'google', utmMedium: 'cpc', utmCampaign: 'spring' })
-    ).toBe('Paid: google / cpc / spring');
+    ).toBe('Paid: google / cpc / spring · County: unknown');
   });
 
   it('separates a real direct visit from one where nothing was captured', () => {
-    expect(describeLeadSource({ landingPath: '/contact' })).toBe('(direct)');
-    expect(describeLeadSource({})).toBe('(direct) — nothing captured in the browser');
+    expect(describeLeadSource({ landingPath: '/contact' })).toBe('(direct) · County: unknown');
+    expect(describeLeadSource({})).toBe('(direct) — nothing captured in the browser · County: unknown');
   });
 });
 
 describe('leadSourceNote', () => {
   it('is one line with the source and the landing page', () => {
     expect(leadSourceNote({ referrer: 'www.google.com', landingPath: '/services/roofing' })).toBe(
-      'Website source: Organic search (www.google.com) · Landing page: /services/roofing'
+      'Website source: Organic search (www.google.com) · County: unknown · Landing page: /services/roofing'
     );
   });
 
@@ -60,3 +60,7 @@ describe('leadSourceNote', () => {
     expect(leadSourceNote({})).toBeNull();
   });
 });
+
+ it('keeps county on the email source line', () => {
+   expect(describeLeadSource({ zip: '21029' })).toContain('County: howard-county-md');
+ });

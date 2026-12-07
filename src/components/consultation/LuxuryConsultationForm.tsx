@@ -300,6 +300,8 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
       });
       trackLead({
         lead_type: 'luxury_consultation',
+        zip: data.zip,
+        town: labelFor(TOWNS, data.town),
         service: data.projectType ? labelFor(PROJECT_TYPES, data.projectType) : undefined,
         value_band: data.budget ? labelFor(BUDGET_TIERS, data.budget) : undefined,
       });
