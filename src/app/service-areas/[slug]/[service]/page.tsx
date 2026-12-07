@@ -23,6 +23,7 @@ import {
   townServicePath,
   type TownServicePage,
 } from '@/lib/town-service-pages';
+import QuickVisitForm from '@/components/conversion/QuickVisitForm';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
 import JsonLd from '@/components/seo/JsonLd';
@@ -167,6 +168,10 @@ export default async function TownServiceRoute({
             </PhoneLink>
           </div>
         </Container>
+      </section>
+
+      <section className="bg-steel-50 py-12" id="estimate">
+        <Container><div className="max-w-xl mx-auto"><QuickVisitForm initialService={page.serviceSlug} /></div></Container>
       </section>
 
       <section className="bg-white py-16 md:py-24">
