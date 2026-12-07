@@ -32,6 +32,8 @@ module.exports = {
     '/*/opengraph-image',
     '/*/*/opengraph-image',
     '/*/*/*/opengraph-image',
+    // Short review redirect, not an indexable landing page.
+    '/leave-a-review',
     // Internal tools — noindexed, key-protected, never for crawlers.
     '/review-request',
     '/sales',

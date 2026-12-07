@@ -350,7 +350,9 @@ describe('POST /api/estimate — delivery', () => {
       ([url]) => url === 'https://job-board.example/api/leads'
     );
     expect(webhookCall).toBeTruthy();
-    expect(webhookCall![1].headers.Authorization).toBe('Bearer board-secret');
+    expect(webhookCall![1].headers['x-lead-intake-secret']).toBe('board-secret');
+    // Paperclip rejects any Bearer header as an agent token before the Job Board sees it.
+    expect(webhookCall![1].headers.Authorization).toBeUndefined();
     const payload = JSON.parse(webhookCall![1].body as string);
     expect(payload).toMatchObject({
       source: 'real_elite_contracting',
