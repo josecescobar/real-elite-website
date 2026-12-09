@@ -2,16 +2,18 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
-import { PRIMARY_NAV, NAV_CTA, DESIGN_BUILD_MENU, MOBILE_UTILITY_NAV } from '@/lib/navigation';
+import { PRIMARY_NAV, NAV_CTA, designBuildMenuForPath, MOBILE_UTILITY_NAV } from '@/lib/navigation';
 import { trackEvent } from '@/lib/analytics';
 import ServicesMegaMenu from './MegaMenu';
 import PhoneLink from '@/components/analytics/PhoneLink';
 import SmsLink from '@/components/analytics/SmsLink';
 
 export default function Header() {
+  const menu = designBuildMenuForPath(usePathname());
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -202,7 +204,7 @@ export default function Header() {
 
                   {hasMegaMenu && isExpandedHere && (
                     <div className="bg-steel-50 rounded-md mb-3 p-3 space-y-4">
-                      {DESIGN_BUILD_MENU.map((column) => (
+                      {menu.map((column) => (
                         <div key={column.heading}>
                           <p className="px-2 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-charcoal-500 mb-1">
                             {column.heading}

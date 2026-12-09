@@ -100,3 +100,14 @@ export const MOBILE_UTILITY_NAV: readonly NavItem[] = [
   { label: 'Storm Damage', href: '/storm-damage' },
   { label: 'Full Property Bundle', href: '/full-property-perimeter' },
 ] as const;
+
+/** Keep the new county hub focused on its requested design-build scopes. */
+export const FAUQUIER_HUB_PATH = '/service-areas/fauquier-county-va';
+export function designBuildMenuForPath(pathname: string | null): readonly NavColumn[] {
+  if (pathname !== FAUQUIER_HUB_PATH) return DESIGN_BUILD_MENU;
+  return [DESIGN_BUILD_MENU[0], {
+    heading: 'Decks',
+    tone: 'muted',
+    items: [{ label: 'Decks', href: '/services/decks' }],
+  }, DESIGN_BUILD_MENU[2]];
+}

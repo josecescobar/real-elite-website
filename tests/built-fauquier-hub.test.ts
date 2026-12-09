@@ -11,8 +11,15 @@ describe('Fauquier county hub', () => {
     for (const town of towns) expect(page).toContain(`href="/service-areas/${town}"`);
     expect(page).toContain('href="/permit-guides/fauquier-county-va"');
     expect(page).toContain(`rel="canonical" href="https://www.realelitecontracting.com${hub}"`);
-    const main = page.slice(page.indexOf('<main'), page.indexOf('</main>'));
-    expect(main).not.toMatch(/licensed|license #|handyman|exterior repairs/i);
+    // Include header, mobile menu and footer; exclude executable scripts and JSON-LD.
+    const visible = page.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ');
+    expect(visible).not.toMatch(/licensed|license #|handyman|exterior repairs|general repairs/i);
+    expect(page).not.toContain('href="/services/handyman"');
+  });
+
+  it('preserves the existing navigation on an established town page', () => {
+    const town = readFileSync('.next/server/app/service-areas/warrenton-va.html', 'utf8');
+    expect(town).toContain('href="/services/handyman"');
   });
 
   it('links each town back to the county hub', () => {

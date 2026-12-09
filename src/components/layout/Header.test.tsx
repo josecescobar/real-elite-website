@@ -47,7 +47,7 @@ vi.mock('@/lib/navigation', () => ({
     { label: 'About', href: '/about' },
   ],
   NAV_CTA: { label: 'Consultation', href: '/design-consultation' },
-  DESIGN_BUILD_MENU: [
+  designBuildMenuForPath: () => [
     {
       heading: 'Signature Projects',
       items: [

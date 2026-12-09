@@ -1,3 +1,7 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
+import { FAUQUIER_HUB_PATH } from '@/lib/navigation';
 import Link from 'next/link';
 import { CONTRACTOR_LICENSES } from '@/lib/claims';
 import Image from 'next/image';
@@ -69,6 +73,13 @@ const FEATURED_FOOTER_SERVICES = [
 ];
 
 export default function Footer() {
+  const isFauquierHub = usePathname() === FAUQUIER_HUB_PATH;
+  const services = isFauquierHub
+    ? FEATURED_FOOTER_SERVICES.filter((service) => [
+      '/services/bathrooms', '/services/kitchens', '/services/basements',
+      '/services/additions', '/services/decks',
+    ].includes(service.href))
+    : FEATURED_FOOTER_SERVICES;
   const currentYear = new Date().getFullYear();
   const featuredAreas = [
     // The region leads: it is the only row at region altitude and the hub the
@@ -139,7 +150,7 @@ export default function Footer() {
               Services
             </h3>
             <ul className="space-y-2 text-sm">
-              {FEATURED_FOOTER_SERVICES.map((service) => (
+              {services.map((service) => (
                 <li key={service.href}>
                   <Link
                     href={service.href}
@@ -226,7 +237,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-charcoal-400">
             <p suppressHydrationWarning>
               &copy; {currentYear} {BUSINESS.name}.
-              <span className="block mt-2">{CONTRACTOR_LICENSES.summary}</span>
+              {!isFauquierHub && <span className="block mt-2">{CONTRACTOR_LICENSES.summary}</span>}
             </p>
             <Link className="min-h-11 inline-flex items-center underline underline-offset-2 hover:text-white transition-colors" href="/privacy">
               Privacy Policy
