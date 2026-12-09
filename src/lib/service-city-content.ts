@@ -1455,6 +1455,10 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
           "Find basement finishing by community or county below. Compare the local scope and permit context, then confirm the jurisdiction for your property before choosing an application."
         ],
         links: [
+          { href: "/services/basements/warrenton-va", label: "Basement finishing in Warrenton" },
+          { href: "/services/basements/marshall-va", label: "Basement finishing in Marshall" },
+          { href: "/services/basements/the-plains-va", label: "Basement finishing in The Plains" },
+          { href: "/services/basements/upperville-va", label: "Basement finishing in Upperville" },
           {
             href: "/services/basements/leesburg-va",
             label: "Basement finishing in Leesburg"

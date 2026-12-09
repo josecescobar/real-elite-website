@@ -94,6 +94,7 @@ Virginia. Loudoun, Fairfax, and Prince William counties, plus Winchester — pre
 - South Riding
 - Sterling
 - Fairfax County
+- Fauquier County
 - Prince William County
 - Oakton
 - Dunn Loring

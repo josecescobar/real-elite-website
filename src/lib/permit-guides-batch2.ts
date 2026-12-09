@@ -247,7 +247,7 @@ const FAUQUIER: CountyPermitGuide = {
     { question: 'Does a bathroom remodel need a permit?', answer: cite({ text: 'Check with the county for a county parcel.', sources: [] }, { text: 'For a Town of Warrenton parcel, consult the town permit guidance.', sources: ['warrenton-permits'] }) },
   ],
   sourceIds: ['warrenton-permits', 'warrenton-development'],
-  areaSlugs: ['warrenton-va', 'the-plains-va', 'upperville-va', 'marshall-va', 'delaplane-va'], relatedPosts: [],
+  areaSlugs: ['fauquier-county-va', 'warrenton-va', 'the-plains-va', 'upperville-va', 'marshall-va', 'delaplane-va'], relatedPosts: [],
 };
 
 const PRINCE_WILLIAM: CountyPermitGuide = {
