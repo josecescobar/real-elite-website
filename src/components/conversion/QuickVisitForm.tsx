@@ -8,6 +8,7 @@ import { smsConsentPayload } from '@/lib/sms-consent';
 import SmsConsentField from '@/components/shared/SmsConsentField';
 import TurnstileWidget, { turnstilePayload } from '@/components/shared/TurnstileWidget';
 import PhoneLink from '@/components/analytics/PhoneLink';
+import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
 
 const PROJECTS = [
   ['kitchens', 'Kitchen remodeling'], ['bathrooms', 'Bathroom remodeling'],
@@ -62,7 +63,7 @@ export default function QuickVisitForm({ initialService }: { initialService?: st
     <section aria-labelledby={`${id}-title`} className="rounded-lg bg-white p-6 text-navy-900 border border-charcoal-200 shadow-card">
       <h3 id={`${id}-title`} className="font-heading text-2xl font-bold">Request a free site visit</h3>
       <p className="mt-2 mb-5 text-sm">The first site visit is free. Tell us about your project.</p>
-      {success ? <div role="status"><p>Your request has been received. A project lead will review it.</p><PhoneLink location="quick_visit_success" className="underline">Call Real Elite</PhoneLink></div> : (
+      {success ? <div role="status"><p>Your request has been received. A project lead will review it.</p><BookEstimateVisitButton onClick={() => trackEvent('post_lead_click', { action: 'booking' })} /><PhoneLink location="quick_visit_success" className="underline">Call Real Elite</PhoneLink></div> : (
         <form onSubmit={submit} className="space-y-4">
           {[
             { name: 'fullName', label: 'Name', type: 'text', autoComplete: 'name', maxLength: 100 },

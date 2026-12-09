@@ -1,0 +1,3 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`QuickVisitForm > preserves the success state and gates booking (enabled=false) 1`] = `"<p>Your request has been received. A project lead will review it.</p><a href="tel:…5515" class="underline" data-ga-event="phone_click" data-ga-location="quick_visit_success">Call Real Elite</a>"`;
