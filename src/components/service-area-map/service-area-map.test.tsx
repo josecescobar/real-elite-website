@@ -49,10 +49,20 @@ describe('checkArea', () => {
     expect(checkArea('20175')).toEqual({ kind: 'served', region: 'loudoun-county-va' });
     expect(checkArea('Martinsburg')).toEqual({ kind: 'served', region: 'berkeley-county-wv' });
     expect(checkArea('99999')).toEqual({ kind: 'unknown' });
+    expect(checkArea('20137')).toEqual({ kind: 'unknown' });
+    expect(checkArea('Mount Airy, MD')).toEqual({ kind: 'town', pageSlug: 'mount-airy-md', label: 'Mount Airy', state: 'MD' });
+    expect(checkArea('Woodbine')).toEqual({ kind: 'town', pageSlug: 'woodbine-md', label: 'Woodbine', state: 'MD' });
   });
 });
 
 describe('ServiceAreaFinder', () => {
+  it('answers yes for a multi-county town, links its page, highlights no county', async () => {
+    const { container } = render(<ServiceAreaFinder><div>map</div></ServiceAreaFinder>);
+    await userEvent.type(screen.getByLabelText(/zip code or town/i), 'Woodbine, MD{enter}');
+    expect(screen.getByText('Yes, we come to you.')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /see the woodbine page/i }).getAttribute('href')).toBe('/service-areas/woodbine-md');
+    expect(container.querySelector('[data-active]')?.getAttribute('data-active')).toBe('');
+  });
   it('says yes with a booking button for a served ZIP and highlights the county', async () => {
     const { container } = render(<ServiceAreaFinder><div>map</div></ServiceAreaFinder>);
     await userEvent.type(screen.getByLabelText(/zip code or town/i), '20175');

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { lookupCounty } from './county-lookup';
-import { lookupServedCounty } from './county-lookup-served';
+import { lookupMultiCountyTown, lookupServedCounty } from './county-lookup-served';
 
 describe('lookupServedCounty (public checker)', () => {
   it.each([
@@ -23,5 +23,21 @@ describe('lookupServedCounty (public checker)', () => {
   it('leaves lookupCounty (lead/analytics regions) unchanged', () => {
     expect(lookupCounty({ zip: '25401' })).toBe('unknown');
     expect(lookupCounty({ town: 'Fairfax, VA' })).toBe('unknown');
+  });
+});
+
+describe('conflicting and multi-county data', () => {
+  it('ZIP 20137 is unknown (repo ties it to Loudoun via Broad Run, PW row removed)', () => {
+    expect(lookupServedCounty({ zip: '20137' })).toBe('unknown');
+    expect(lookupServedCounty({ town: 'Broad Run, VA' })).toBe('loudoun-county-va');
+  });
+  it.each(['Mount Airy', 'Mount Airy, MD', 'Woodbine', 'woodbine md'])('%s has no single county but its own page', (town) => {
+    expect(lookupServedCounty({ town })).toBe('unknown');
+    const m = lookupMultiCountyTown({ town });
+    expect(m?.pageSlug).toMatch(/^(mount-airy|woodbine)-md$/);
+  });
+  it('does not match other towns', () => {
+    expect(lookupMultiCountyTown({ town: 'Nowhereville' })).toBeNull();
+    expect(lookupMultiCountyTown({})).toBeNull();
   });
 });

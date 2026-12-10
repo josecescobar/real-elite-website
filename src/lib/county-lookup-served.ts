@@ -12,7 +12,7 @@ import { COUNTIES, search } from './county-lookup';
  */
 const EXTRA_COUNTIES = [
   { region: 'fairfax-county-va', towns: ['Fairfax', 'Falls Church'], zips: ['22015', '22030', '22031', '22032', '20151'] },
-  { region: 'prince-william-county-va', towns: [], zips: ['22191', '22192', '20137', '20143'] },
+  { region: 'prince-william-county-va', towns: [], zips: ['22191', '22192', '20143'] },
   { region: 'manassas-city-va', towns: ['Manassas'], zips: [] },
   { region: 'alexandria-city-va', towns: ['Alexandria'], zips: [] },
   { region: 'fauquier-county-va', towns: ['Delaplane'], zips: [] },
@@ -34,4 +34,26 @@ const EXTRA_COUNTIES = [
  */
 export function lookupServedCounty(input: { zip?: string; town?: string }): string {
   return search([...COUNTIES, ...EXTRA_COUNTIES], input);
+}
+
+/**
+ * Active catalog towns that span several counties, so no single county is
+ * highlighted. The checker still answers "Yes" and links the town's own page.
+ * Region is the catalog slug so `search` matches "Mount Airy" and "Mount Airy, MD".
+ */
+const MULTI_COUNTY_TOWNS = [
+  { region: 'mount-airy-md', towns: ['Mount Airy'], zips: [] },
+  { region: 'woodbine-md', towns: ['Woodbine'], zips: [] },
+] as const;
+
+const MULTI_COUNTY_LABELS: Record<string, { label: string; state: string }> = {
+  'mount-airy-md': { label: 'Mount Airy', state: 'MD' },
+  'woodbine-md': { label: 'Woodbine', state: 'MD' },
+};
+
+/** Town-page match for served towns with no single county, else null. */
+export function lookupMultiCountyTown(input: { town?: string }): { pageSlug: string; label: string; state: string } | null {
+  const slug = search(MULTI_COUNTY_TOWNS, { town: input.town });
+  const meta = MULTI_COUNTY_LABELS[slug];
+  return meta ? { pageSlug: slug, ...meta } : null;
 }

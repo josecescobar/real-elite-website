@@ -6,13 +6,14 @@ import PhoneLink from '@/components/analytics/PhoneLink';
 import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
 import { BUSINESS } from '@/lib/constants';
 import { bookingUrlFromEnv, parseBookingUrl } from '@/lib/booking';
-import { lookupServedCounty } from '@/lib/county-lookup-served';
+import { lookupMultiCountyTown, lookupServedCounty } from '@/lib/county-lookup-served';
 import { regionBySlug } from '@/lib/service-area-map-regions';
 
 type Result =
   | { kind: 'idle' }
   | { kind: 'empty' }
   | { kind: 'served'; region: string }
+  | { kind: 'town'; pageSlug: string; label: string; state: string }
   | { kind: 'unknown' };
 
 export function checkArea(raw: string): Result {
@@ -20,7 +21,9 @@ export function checkArea(raw: string): Result {
   if (!value) return { kind: 'empty' };
   const input = /^\d{5}(?:-\d{4})?$/.test(value) ? { zip: value } : { town: value };
   const region = lookupServedCounty(input);
-  return region === 'unknown' || !regionBySlug(region) ? { kind: 'unknown' } : { kind: 'served', region };
+  if (region !== 'unknown' && regionBySlug(region)) return { kind: 'served', region };
+  const town = 'town' in input ? lookupMultiCountyTown(input) : null;
+  return town ? { kind: 'town', ...town } : { kind: 'unknown' };
 }
 
 function BookOrEstimate() {
@@ -100,6 +103,21 @@ export default function ServiceAreaFinder({ children }: { children: ReactNode })
                 {region.label}, {region.state} is in our service area.{' '}
                 <Link href={`/service-areas/${region.pageSlug}`} className="underline font-semibold">
                   See the {region.label} page
+                </Link>
+                .
+              </p>
+              <div className="mt-4">
+                <BookOrEstimate />
+              </div>
+            </div>
+          )}
+          {result.kind === 'town' && (
+            <div className="rounded-md border border-[#D6B285] bg-[#faf5ec] p-4">
+              <p className="font-heading text-xl font-extrabold text-navy-800">Yes, we come to you.</p>
+              <p className="text-sm text-charcoal-700 mt-1">
+                {result.label}, {result.state} is in our service area.{' '}
+                <Link href={`/service-areas/${result.pageSlug}`} className="underline font-semibold">
+                  See the {result.label} page
                 </Link>
                 .
               </p>
