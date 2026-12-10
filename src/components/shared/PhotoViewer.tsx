@@ -73,7 +73,6 @@ export default function PhotoViewer({ photos, index, onClose }: PhotoViewerProps
       plugins={[Zoom, Captions, Counter]}
       zoom={{ maxZoomPixelRatio: 3, scrollToZoom: true }}
       captions={{ descriptionTextAlign: 'center' }}
-      counter={{ container: { style: { top: 'unset', bottom: 0 } } }}
       carousel={{ finite: false, preload: 2 }}
       controller={{ closeOnBackdropClick: true }}
       styles={{ container: { backgroundColor: 'rgba(5, 10, 24, 0.96)' } }}
