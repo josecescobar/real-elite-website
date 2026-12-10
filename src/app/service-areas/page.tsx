@@ -12,6 +12,8 @@ import {
 } from '@/lib/constants';
 import PhoneLink from '@/components/analytics/PhoneLink';
 import { buildMetadata } from '@/lib/seo';
+import ServiceAreaMap from '@/components/service-area-map/ServiceAreaMap';
+import ServiceAreaFinder from '@/components/service-area-map/ServiceAreaFinder';
 
 export const metadata: Metadata = {
   ...buildMetadata({
@@ -119,6 +121,15 @@ export default function ServiceAreasPage() {
               Cumberland Valley, the Shenandoah Valley, Frederick, Hagerstown, Loudoun County, Fairfax County, Prince William County, Montgomery County, and Howard County.
             </p>
           </div>
+        </Container>
+      </section>
+
+      {/* Do you serve my area? Static SVG map + ZIP/town checker */}
+      <section className="bg-steel-50 py-12 md:py-16" aria-label="Check your area">
+        <Container size="wide">
+          <ServiceAreaFinder>
+            <ServiceAreaMap />
+          </ServiceAreaFinder>
         </Container>
       </section>
 

@@ -14,6 +14,7 @@
   "scripts": {
     "dev": "next dev",
     "optimize": "node scripts/optimize-images.mjs",
+    "generate:service-area-map": "node scripts/generate-service-area-map.mjs",
     "generate:projects": "node scripts/generate-projects-registry.mjs",
     "generate:markdown-twins": "node --experimental-strip-types scripts/generate-markdown-twins.mjs",
     "prebuild": "npm run generate:markdown-twins && node scripts/generate-projects-registry.mjs && node scripts/optimize-images.mjs",
@@ -30,6 +31,7 @@
     "test:built": "vitest run --config vitest.built.config.ts"
   },
   "dependencies": {
+    "@real-elite/cal-embed": "file:vendor/cal-embed",
     "@tailwindcss/typography": "^0.5.19",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
@@ -39,8 +41,7 @@
     "next-mdx-remote": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "zod": "^4.6.5",
-    "@real-elite/cal-embed": "file:vendor/cal-embed"
+    "zod": "^4.6.5"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
@@ -48,9 +49,12 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",
+    "@types/d3-geo": "^3.1.1",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
+    "@types/topojson-client": "^3.1.5",
     "@vitejs/plugin-react": "^6.3.1",
+    "d3-geo": "^3.1.2",
     "eslint": "^9.18.0",
     "eslint-config-next": "^16.5.0",
     "jsdom": "^31.0.1",
@@ -59,7 +63,9 @@
     "postcss": "^8.5.34",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.2.2",
+    "topojson-client": "^3.1.0",
     "typescript": "^5.9.3",
+    "us-atlas": "^3.0.1",
     "vitest": "^5.1.2"
   }
 }
