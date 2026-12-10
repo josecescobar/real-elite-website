@@ -19,6 +19,13 @@ beforeEach(() => {
 });
 
 describe('ServiceAreaMap', () => {
+  it('gives the highlighted county a visible champagne focus-visible ring that beats the active style', () => {
+    const { container } = render(<ServiceAreaMap />);
+    const css = container.querySelector('style')?.textContent ?? '';
+    const slug = MAP_REGIONS[0].slug;
+    expect(css).toContain(`[data-active="${slug}"] [data-region="${slug}"]:focus-visible path{`);
+    expect(css).toMatch(/:focus-visible path\{[^}]*stroke:#D6B285/);
+  });
   it('renders a focusable, labelled link for every served county', () => {
     render(<ServiceAreaMap />);
     const links = screen.getAllByRole('link');

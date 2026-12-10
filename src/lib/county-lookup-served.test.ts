@@ -12,7 +12,8 @@ describe('lookupServedCounty (public checker)', () => {
     ['Martinsburg', 'berkeley-county-wv'], ['Berkeley Springs, WV', 'morgan-county-wv'],
     ['Hagerstown', 'washington-county-md'], ['Winchester', 'frederick-county-va'],
     ['Chambersburg', 'franklin-county-pa'], ['Fairfax', 'fairfax-county-va'],
-    ['Leesburg', 'loudoun-county-va'],
+    ['Leesburg', 'loudoun-county-va'], ['Boonsboro', 'washington-county-md'],
+    ['Middletown, MD', 'frederick-county-md'],
   ])('town %s -> %s', (town, region) => expect(lookupServedCounty({ town })).toBe(region));
   it('returns unknown (never a no) for unmapped input', () => {
     expect(lookupServedCounty({ zip: '90210' })).toBe('unknown');

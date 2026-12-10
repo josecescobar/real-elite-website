@@ -36,7 +36,9 @@ const LABEL: Record<string, { dx: number; dy: number; anchor: 'start' | 'end' | 
 export default function ServiceAreaMap() {
   const { width, height } = SERVICE_AREA_MAP_VIEWBOX;
   const css = MAP_REGIONS.map(
-    (r) => `[data-active="${r.slug}"] [data-region="${r.slug}"] path{fill:${CHAMPAGNE};stroke:${NAVY};stroke-width:2.5}`
+    (r) => `[data-active="${r.slug}"] [data-region="${r.slug}"] path{fill:${CHAMPAGNE};stroke:${NAVY};stroke-width:2.5}` +
+      // Keyboard focus on the highlighted county must still read: invert it (navy fill, champagne ring). Higher specificity than the active rule above.
+      `[data-active="${r.slug}"] [data-region="${r.slug}"]:focus-visible path{fill:${NAVY};stroke:${CHAMPAGNE};stroke-width:5;paint-order:stroke}`
   ).join('');
   return (
     <figure className="m-0">
