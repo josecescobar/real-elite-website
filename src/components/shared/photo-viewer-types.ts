@@ -1,7 +1,7 @@
 export type ViewerPhoto = {
   src: string;
   alt: string;
-  /** Optional label shown as the caption title (e.g. "Decks"). */
+  /** Optional label shown before the caption (e.g. "Decks"). */
   category?: string;
   /** Real pixel size. When omitted, looked up in IMAGE_DIMENSIONS by src; if unknown, left off the slide. */
   width?: number;

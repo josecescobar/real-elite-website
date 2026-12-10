@@ -39,8 +39,9 @@ export function toSlide(photo: ViewerPhoto) {
   const base = {
     src: optimizedUrl(photo.src, 1080),
     alt: photo.alt,
-    title: photo.category,
-    description: photo.alt,
+    // Category goes in the bottom caption, not the top-left title slot, so it
+    // never collides with the photo counter (which renders top-left).
+    description: photo.category ? `${photo.category} · ${photo.alt}` : photo.alt,
   };
   const dims = dimensionsOf(photo);
   if (!dims) return base;
