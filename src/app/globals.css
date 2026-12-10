@@ -232,7 +232,23 @@ h1 em, h2 em, .font-heading em {
   .reveal {
     animation: reveal-up linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 35%;
+    animation-range: entry calc(var(--reveal-i, 0) * 4%) entry calc(35% + var(--reveal-i, 0) * 4%);
+  }
+}
+
+/* ---------- Card hover lift ----------
+   Uses the `translate` property (not `transform`) so it composes with the
+   fill-forwards `.reveal` animation, which owns `transform`. Pointer devices
+   only, and only when motion is welcome. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-lift {
+    transition: translate 0.35s var(--ease-out-quiet), box-shadow 0.35s var(--ease-out-quiet);
+  }
+  .card-lift:hover {
+    translate: 0 -4px;
+  }
+  .card-lift-shadow:hover {
+    box-shadow: var(--shadow-card-elevated);
   }
 }
 
