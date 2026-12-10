@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import KitchenVisualizer from './KitchenVisualizer';
 
@@ -9,7 +9,26 @@ vi.mock('@/components/booking/BookEstimateVisitButton', () => ({
 const title = () => screen.getByTestId('look-title').textContent;
 const vars = () => (screen.getByTestId('kitchen-drawing') as unknown as SVGElement).style;
 
+afterEach(() => {
+  delete process.env.NEXT_PUBLIC_BOOKING_URL;
+});
+
 describe('KitchenVisualizer', () => {
+  it('shows a free estimate visit link to the estimate form when booking is not configured', () => {
+    delete process.env.NEXT_PUBLIC_BOOKING_URL;
+    render(<KitchenVisualizer />);
+    expect(screen.queryByRole('button', { name: 'Book a free estimate visit' })).toBeNull();
+    const link = screen.getByRole('link', { name: 'Request a free estimate visit' });
+    expect(link).toHaveAttribute('href', '/contact#estimate');
+  });
+
+  it('shows the booking button and no fallback link when booking is configured', () => {
+    process.env.NEXT_PUBLIC_BOOKING_URL = 'https://booking.example.com/real-elite/free-estimate-visit';
+    render(<KitchenVisualizer />);
+    expect(screen.getByRole('button', { name: 'Book a free estimate visit' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Request a free estimate visit' })).toBeNull();
+  });
+
   it('starts on the premium look', () => {
     render(<KitchenVisualizer />);
     expect(title()).toBe('Warm wood + white quartz');
@@ -58,6 +77,7 @@ describe('KitchenVisualizer', () => {
   it('copies the summary and offers booking', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    process.env.NEXT_PUBLIC_BOOKING_URL = 'https://booking.example.com/real-elite/free-estimate-visit';
     render(<KitchenVisualizer />);
     expect(screen.getByRole('button', { name: 'Book a free estimate visit' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Copy my picks' }));

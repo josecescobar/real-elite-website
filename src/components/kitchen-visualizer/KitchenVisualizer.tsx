@@ -2,7 +2,9 @@
 
 import { useState } from 'react';
 import PhoneLink from '@/components/analytics/PhoneLink';
+import Link from 'next/link';
 import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
+import { bookingUrlFromEnv, parseBookingUrl } from '@/lib/booking';
 import KitchenDrawing from './KitchenDrawing';
 import {
   BEFORE,
@@ -163,7 +165,16 @@ export default function KitchenVisualizer() {
             {summary}
           </pre>
           <div className="flex flex-wrap items-center gap-2">
-            <BookEstimateVisitButton />
+            {parseBookingUrl(bookingUrlFromEnv()) ? (
+              <BookEstimateVisitButton />
+            ) : (
+              <Link
+                href="/contact#estimate"
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-md bg-brand-red px-5 text-sm font-bold text-white shadow-lg shadow-brand-red/20 transition-colors hover:bg-brand-red-dark ${FOCUS}`}
+              >
+                Request a free estimate visit
+              </Link>
+            )}
             <button
               type="button"
               onClick={copy}
