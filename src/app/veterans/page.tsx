@@ -24,17 +24,18 @@ export const metadata: Metadata = {
     path: '/veterans',
     title: `Family-Run Contractor | ${BUSINESS.name}`,
     description:
-      'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran. Remodeling across WV, MD, and VA.',
+      'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. Remodeling across WV, MD, and VA.',
     keywords: [
       'family-run contractor WV',
       'Martinsburg remodeling contractor',
+      'Purple Heart',
       'military precision contractor',
       'Loudoun design-build contractor',
     ],
   }),
   title: fitTitle(`Family-Run Contractor — WV · VA | ${BUSINESS.name}`),
   description:
-    'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran. Serving WV, MD, and VA.',
+    'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. Serving WV, MD, and VA.',
 };
 
 const PILLARS = [
@@ -43,7 +44,7 @@ const PILLARS = [
     eyebrow: 'Who runs it',
     title: 'Two brothers',
     body:
-      'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran. The ownership split is not published, and the company does not hold a federal veteran certification.',
+      'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. The ownership split is not published, and the company does not hold a federal veteran certification.',
   },
   {
     icon: Award,
@@ -117,7 +118,7 @@ const FAQ_ITEMS = [
   {
     question: 'Who runs Real Elite Contracting?',
     answer:
-      'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran. The motto — "Military Precision. Civilian Excellence." — is how we talk about the standard of the work.',
+      'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. The motto — "Military Precision. Civilian Excellence." — is how we talk about the standard of the work.',
   },
   {
     question: 'Does Real Elite hold a federal veteran certification?',
@@ -152,7 +153,7 @@ const govEntitySchema = {
   name: BUSINESS.name,
   url: `${BUSINESS.url}/veterans`,
   description:
-    'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran. Based in Martinsburg, WV, serving WV, MD, and VA.',
+    'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. Based in Martinsburg, WV, serving WV, MD, and VA.',
   areaServed: ['West Virginia', 'Maryland', 'Virginia'],
 };
 
@@ -179,7 +180,7 @@ export default function VeteransPage() {
               <span className="text-brand-red">The craftsmanship of a custom shop.</span>
             </h1>
             <p className="text-charcoal-200 text-lg md:text-xl mt-6 leading-relaxed max-w-2xl">
-              Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran.
+              Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient.
               Real Elite Contracting is headquartered in Martinsburg, WV,
               and builds roofs, kitchens, decks, and additions across WV, MD, and VA.
             </p>
@@ -208,7 +209,7 @@ export default function VeteransPage() {
           <SectionHeader
             eyebrow="Who runs Real Elite"
             title="Two brothers. One standard of work."
-            subtitle="Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran."
+            subtitle="Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient."
             align="center"
             className="mx-auto"
           />
@@ -323,7 +324,7 @@ export default function VeteransPage() {
             <div className="lg:col-span-7">
               <ul className="space-y-4">
                 {[
-                  'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran.',
+                  'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient.',
                   'Discuss the project scope, communication, and site arrangements before work begins.',
                   'Review license, insurance, and warranty documentation for the proposed work.',
                   'Licensed in Virginia (Class A Home Improvement Contractor) and West Virginia (WV062432).',

@@ -41,7 +41,7 @@ const FAQ_SECTIONS = [
       {
         question: 'Who runs Real Elite Contracting?',
         answer:
-          'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran. The discipline, communication, and accountability that shape how we run projects come from that.',
+          'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. The discipline, communication, and accountability that shape how we run projects come from that.',
       },
       {
         question: 'What areas do you serve?',

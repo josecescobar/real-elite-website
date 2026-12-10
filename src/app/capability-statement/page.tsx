@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     path: '/capability-statement',
     title: `Capability Statement | ${BUSINESS.name}`,
     description:
-      'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran.',
+      'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient.',
     keywords: [
       'capability statement',
       'Real Elite Contracting capability statement',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     ],
   }),
   description:
-    'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran.',
+    'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient.',
 };
 
 const SNAPSHOT = [
@@ -92,7 +92,7 @@ const DIFFERENTIATORS = [
   {
     title: 'Family-Run · Military Precision Process',
     body:
-      "Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran. Review the proposed scope and warranty terms before signing.",
+      "Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. Review the proposed scope and warranty terms before signing.",
   },
   {
     title: 'Geographic Advantage — 8 Miles From Martinsburg VAMC',
@@ -146,7 +146,7 @@ export default function CapabilityStatementPage() {
           name: BUSINESS.name,
           url: `${BUSINESS.url}/capability-statement`,
           description:
-            'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran. Capability statement for Real Elite Contracting in Martinsburg, WV.',
+            'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. Capability statement for Real Elite Contracting in Martinsburg, WV.',
           areaServed: ['West Virginia', 'Maryland', 'Virginia'],
           telephone: BUSINESS.phone,
           email: BUSINESS.email,
@@ -177,7 +177,7 @@ export default function CapabilityStatementPage() {
               <span className="text-brand-red-light">Capability Statement.</span>
             </h1>
             <p className="text-charcoal-200 text-lg md:text-xl mt-6 leading-relaxed max-w-2xl">
-              Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran.
+              Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient.
               Based in Martinsburg, WV. No federal veteran certification
               is held. Available for teaming conversations across WV, MD, and VA.
             </p>

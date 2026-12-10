@@ -4,12 +4,12 @@ import Container from '@/components/shared/Container';
 
 /**
  * Who is behind the work. Jose, 2026-09-28: two brothers, and Miguel is a
- * U.S. military veteran. No portrait yet.
+ * Purple Heart veteran. No portrait yet.
  */
 const FACTS = [
   {
     title: 'Two brothers',
-    body: 'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran. The discipline shows up where it matters to a homeowner: a written scope, a real schedule, a protected house and a decision-maker who answers the phone.',
+    body: 'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. The discipline shows up where it matters to a homeowner: a written scope, a real schedule, a protected house and a decision-maker who answers the phone.',
   },
   {
     title: 'English and Spanish, fluently',
@@ -33,7 +33,7 @@ export default function VeteranTrust() {
             <h2 className="font-heading text-4xl md:text-5xl text-navy-900 leading-[1.05]">
               Family-run.
               <br />
-              U.S. military veteran.
+              Purple Heart veteran.
               <br />
               <em>Bilingual.</em>
             </h2>

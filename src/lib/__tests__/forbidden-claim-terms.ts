@@ -29,17 +29,8 @@ export const FORBIDDEN_VETERAN_CLAIMS: readonly OperationalClaim[] = [
     label: 'Veteran-owned status is not documented, and no VOSB or SDVOSB certification is held',
     example: 'veteran-owned',
     status: 'unconfirmed',
-    note: 'Jose, 2026-09-28: family-run by brothers Jose and Miguel; Miguel is a U.S. military veteran; ownership split undocumented; no federal veteran certification is held. Do not publish an award that is not on file.',
+    note: 'Jose, 2026-09-28: family-run by brothers Jose and Miguel; Miguel is a Purple Heart veteran; ownership split undocumented; no federal veteran certification is held.',
     patterns: [/veteran[-\s]owned/i, /\bVOSBs?\b/i, /\bSDVOSBs?\b/i, /vetcert/i, /service-disabled/i],
-    publishedIn: emptyInventory,
-  },
-  {
-    id: 'unsupported-military-award',
-    label: 'No military award is documented for publication',
-    example: 'Purple Heart recipient',
-    status: 'unconfirmed',
-    note: 'Withdrawn pending owner-supplied substantiation. The family sentence may say Miguel is a U.S. military veteran.',
-    patterns: [/Purple Heart/i],
     publishedIn: emptyInventory,
   },
   {

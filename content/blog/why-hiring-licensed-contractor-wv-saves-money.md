@@ -111,8 +111,8 @@ If a contractor treats "what's your license number?" like a personal insult, tha
 
 Real Elite Contracting is insured and licensed in Virginia (Class A Home Improvement Contractor) and West Virginia (WV062432). We are based in Martinsburg, WV, and serve the Eastern Panhandle and surrounding communities.
 
-We're family-run by brothers Jose and Miguel — Miguel is a U.S. military veteran — and local, which means our reputation here isn't a marketing line — it's the people we run into at the grocery store. We're not about to torch it to win a bid.
+We're family-run by brothers Jose and Miguel — Miguel is a U.S. military veteran and Purple Heart recipient — and local, which means our reputation here isn't a marketing line — it's the people we run into at the grocery store. We're not about to torch it to win a bid.
 
 **Call us at (681) 534-5515** or [request a free estimate](/contact#estimate). Let us show you what licensed, professional contracting actually feels like.
 
-*Real Elite Contracting — family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran.*
+*Real Elite Contracting — family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient.*

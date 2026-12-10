@@ -193,7 +193,7 @@ export default function CityPageTemplate({ city, data }: Props) {
     },
     {
       question: `Who runs Real Elite Contracting?`,
-      answer: `Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran. The motto — "Military Precision. Civilian Excellence." — is how we talk about the standard of the work.`,
+      answer: `Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. The motto — "Military Precision. Civilian Excellence." — is how we talk about the standard of the work.`,
     },
   ];
 

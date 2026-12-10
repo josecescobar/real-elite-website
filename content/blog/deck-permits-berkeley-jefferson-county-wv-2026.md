@@ -136,4 +136,4 @@ Real Elite Contracting is insured and licensed in Virginia (Class A Home Improve
 
 **Call (681) 534-5515** or [request a free estimate online](/contact#estimate). We serve Martinsburg, Charles Town, Inwood, Ranson, Hedgesville, Shepherdstown, Falling Waters, Spring Mills, Berkeley Springs, and the surrounding Eastern Panhandle.
 
-*Real Elite Contracting — Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran.*
+*Real Elite Contracting — Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient.*

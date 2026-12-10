@@ -140,7 +140,7 @@ const FAQ_ITEMS = [
   {
     question: 'Are you licensed and insured in WV and VA?',
     answer:
-      "Yes. Real Elite Contracting is insured and licensed in Virginia (Class A Home Improvement Contractor) and West Virginia (WV062432). Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran. Review the proposed scope and warranty terms before signing.",
+      "Yes. Real Elite Contracting is insured and licensed in Virginia (Class A Home Improvement Contractor) and West Virginia (WV062432). Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. Review the proposed scope and warranty terms before signing.",
   },
   {
     question: 'What about an active leak?',
