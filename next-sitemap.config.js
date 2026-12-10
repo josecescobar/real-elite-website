@@ -37,6 +37,8 @@ module.exports = {
     // Internal tools — noindexed, key-protected, never for crawlers.
     '/review-request',
     '/sales',
+    // Preview-only feature, noindexed until approved.
+    '/kitchen-visualizer',
     // Filter implementations. Public URLs stay /reviews and /projects.
     '/reviews/filtered',
     '/projects/filtered',
