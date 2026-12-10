@@ -18,7 +18,7 @@ const PROJECTS = [
 ];
 const ALIASES: Record<string, string> = { kitchen: 'kitchens', bathroom: 'bathrooms', basement: 'basements', addition: 'additions', deck: 'decks', 'outdoor-living': 'decks', 'whole-home': 'remodeling', 'exterior-repairs': 'other', 'general-repairs': 'other', handyman: 'other' };
 
-export default function QuickVisitForm({ initialService }: { initialService?: string }) {
+export default function QuickVisitForm({ initialService, message }: { initialService?: string; message?: string }) {
   const id = useId();
   const initial = initialService ? ALIASES[initialService] ?? initialService : '';
   const [service, setService] = useState(PROJECTS.some(([key]) => key === initial) ? initial : '');
@@ -41,7 +41,7 @@ export default function QuickVisitForm({ initialService }: { initialService?: st
       const response = await fetch('/api/estimate', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          form: 'quick_visit', fullName: data.get('fullName'), phone: data.get('phone'),
+          form: 'quick_visit', ...(message ? { message } : {}), fullName: data.get('fullName'), phone: data.get('phone'),
           zip: data.get('zip'), service: PROJECTS.find(([key]) => key === service)?.[1],
           website: data.get('website'), ...attributionPayload(),
           ...smsConsentPayload(smsConsent), ...turnstilePayload(token),
