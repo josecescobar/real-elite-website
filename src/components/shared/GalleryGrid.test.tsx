@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import GalleryGrid from './GalleryGrid';
 
@@ -151,6 +151,32 @@ describe('GalleryGrid', () => {
 
       await user.click(screen.getByRole('button', { name: 'Close photo viewer' }));
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    it.each([
+      ['metaKey', { metaKey: true }],
+      ['ctrlKey', { ctrlKey: true }],
+      ['shiftKey', { shiftKey: true }],
+      ['altKey', { altKey: true }],
+    ])('does not intercept a %s click (browser opens it normally)', (_name, mods) => {
+      render(<GalleryGrid />);
+      const link = screen.getByRole('link', { name: /Deck project 1/ });
+      const notPrevented = fireEvent.click(link, { button: 0, ...mods });
+      expect(notPrevented).toBe(true); // default action not cancelled
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    it('does not intercept a non-primary button click', () => {
+      render(<GalleryGrid />);
+      const link = screen.getByRole('link', { name: /Deck project 1/ });
+      expect(fireEvent.click(link, { button: 1 })).toBe(true);
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    it('intercepts a plain primary click and opens the viewer', () => {
+      render(<GalleryGrid />);
+      const link = screen.getByRole('link', { name: /Deck project 1/ });
+      expect(fireEvent.click(link, { button: 0 })).toBe(false); // preventDefault called
     });
   });
 });

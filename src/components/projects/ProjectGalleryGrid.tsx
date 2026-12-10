@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { usePhotoViewer } from '@/components/shared/LazyPhotoViewer';
+import { isPlainPrimaryClick } from '@/components/shared/photo-viewer-types';
 import type { ProjectImage } from '@/lib/projects/types';
 
 /**
@@ -20,6 +21,7 @@ export default function ProjectGalleryGrid({ images }: { images: ProjectImage[] 
             key={img.src}
             href={img.src}
             onClick={(e) => {
+              if (!isPlainPrimaryClick(e)) return; // let Cmd/Ctrl/Shift/middle-click open a new tab
               e.preventDefault();
               open(index);
             }}

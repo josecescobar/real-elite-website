@@ -14,29 +14,44 @@ import Counter from 'yet-another-react-lightbox/plugins/counter';
 import 'yet-another-react-lightbox/styles.css';
 import 'yet-another-react-lightbox/plugins/captions.css';
 import 'yet-another-react-lightbox/plugins/counter.css';
+import { IMAGE_DIMENSIONS } from '@/lib/image-dimensions';
 import type { ViewerPhoto } from './photo-viewer-types';
 
 // Must be sizes allowed by next.config.ts (images.deviceSizes) and quality 75.
 const SRCSET_WIDTHS = [640, 1080, 1920];
 const QUALITY = 75;
-// Real pixel dimensions are not tracked per photo; the browser picks the width
-// candidate from the srcset and learns the true size once the image loads.
-const GUESS_ASPECT = 2 / 3;
-
 function optimizedUrl(src: string, width: number): string {
   return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${QUALITY}`;
 }
 
-function toSlide(photo: ViewerPhoto) {
-  return {
+function dimensionsOf(photo: ViewerPhoto): { width: number; height: number } | null {
+  const known = IMAGE_DIMENSIONS[photo.src];
+  const width = photo.width ?? known?.width;
+  const height = photo.height ?? known?.height;
+  return width && height ? { width, height } : null;
+}
+
+/**
+ * The Zoom plugin trusts slide width/height for pan limits, so they must be the
+ * photo's real size (portrait photos exist). Unknown size: omit rather than guess.
+ */
+export function toSlide(photo: ViewerPhoto) {
+  const base = {
     src: optimizedUrl(photo.src, 1080),
     alt: photo.alt,
     title: photo.category,
     description: photo.alt,
+  };
+  const dims = dimensionsOf(photo);
+  if (!dims) return base;
+  return {
+    ...base,
+    width: dims.width,
+    height: dims.height,
     srcSet: SRCSET_WIDTHS.map((w) => ({
       src: optimizedUrl(photo.src, w),
       width: w,
-      height: Math.round(w * GUESS_ASPECT),
+      height: Math.round((w * dims.height) / dims.width),
     })),
   };
 }

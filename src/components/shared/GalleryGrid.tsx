@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { GALLERY_IMAGES } from '@/lib/constants';
 import Container from './Container';
 import { usePhotoViewer } from './LazyPhotoViewer';
+import { isPlainPrimaryClick } from './photo-viewer-types';
 
 const CATEGORY_ORDER = ['Bathrooms', 'Decks', 'Roofing', 'Kitchens', 'Basements', 'Exterior', 'Siding', 'Remodeling', 'New Construction', 'Additions'];
 
@@ -66,6 +67,7 @@ export default function GalleryGrid() {
                 key={image.src}
                 href={image.src}
                 onClick={(e) => {
+                  if (!isPlainPrimaryClick(e)) return; // let Cmd/Ctrl/Shift/middle-click open a new tab
                   e.preventDefault();
                   open(index);
                 }}
