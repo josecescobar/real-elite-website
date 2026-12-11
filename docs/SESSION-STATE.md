@@ -4,15 +4,36 @@
 > the project stands, the conventions to follow, and the prioritized backlog — so work continues
 > seamlessly without the prior conversation.
 >
-> **Last updated:** 2026-12-06 (current through PR #292, `03031f7`; the PR table below matches
-> `git log --first-parent origin/main`).
+> **Last updated:** 2026-12-11. The weekly source summary below covers merged
+> PRs #293–#305; the older PR tables remain a historical inventory through #292.
+> This is source verification, not a fresh production deployment check.
 
 ---
+
+## Weekly source check — 2026-12-11
+
+The following changes are on GitHub `main`, even where their PR titles say
+"Preview" or "do not merge". Those titles are historical; source presence does
+not establish current production deployment or authorize another merge.
+
+- [#293](https://github.com/josecescobar/real-elite-website/pull/293): Job Board delivery sends the intake secret in `x-lead-intake-secret`.
+- [#296](https://github.com/josecescobar/real-elite-website/pull/296): `/leave-a-review` provides a noindex Google review short link.
+- [#297](https://github.com/josecescobar/real-elite-website/pull/297): lead delivery and analytics include the resolved county.
+- [#298](https://github.com/josecescobar/real-elite-website/pull/298) and [#299](https://github.com/josecescobar/real-elite-website/pull/299): local landing pages offer quick free-visit intake; the booking button remains gated by `NEXT_PUBLIC_BOOKING_URL`, with booking disabled when unset.
+- [#302](https://github.com/josecescobar/real-elite-website/pull/302): `/kitchen-visualizer` lets visitors try sample kitchen finishes; this illustrates combinations rather than transforming an uploaded room photo.
+- [#303](https://github.com/josecescobar/real-elite-website/pull/303): gallery photos open in a full-screen viewer with category captions.
+- [#304](https://github.com/josecescobar/real-elite-website/pull/304): CSS scroll reveals, staggered entrances and card hover motion polish the site.
+- [#305](https://github.com/josecescobar/real-elite-website/pull/305): `/service-areas` includes the service-area map and town/ZIP checker, including Maryland.
+
+### Documentation release note — Fixed
+
+- You can find the merged intake, review-link, visualizer, gallery and service-area changes in this source summary instead of relying on the historical table ending at #292.
 
 ## 1. Where we are right now
 
 `main` contains the shipped work below. The first table is the July 2026 foundation (#50–#68);
-the second table lists every PR from #69 to #292 (July–December 2026) merged to `main`.
+the second table lists PRs from #69 to #292 (July–December 2026) merged to `main`.
+Later changes are summarized in the weekly source check above.
 
 | PR | Title | What it delivered |
 |----|-------|-------------------|
