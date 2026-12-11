@@ -45,6 +45,11 @@ const INSTANT_QUOTE_TOOLS: Record<string, { href: string; label: string; note: s
     label: 'Plan a deck',
     note: 'Choose a size and material. No price is shown here. The site visit and written estimate stay free.',
   },
+  kitchens: {
+    href: '/kitchen-visualizer',
+    label: 'Try the kitchen visualizer',
+    note: 'Swap cabinets, countertops and backsplash on a sample kitchen. The site visit and written estimate stay free.',
+  },
 };
 
 export default async function ServicePageTemplate({ data }: Props) {
