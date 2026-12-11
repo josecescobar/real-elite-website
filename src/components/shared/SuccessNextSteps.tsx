@@ -5,6 +5,7 @@ import { BookOpen, Phone, ArrowRight } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
 import { trackEvent } from '@/lib/analytics';
 import PhoneLink from '@/components/analytics/PhoneLink';
+import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
 
 /**
  * The "second act" shown after a form succeeds: instead of a dead-end
@@ -26,6 +27,7 @@ export default function SuccessNextSteps({
         While you wait
       </p>
       <div className="flex flex-col gap-2.5">
+        <BookEstimateVisitButton onClick={() => trackEvent('post_lead_click', { action: 'booking' })} />
         {guideHref && guideLabel && (
           <Link
             href={guideHref}
