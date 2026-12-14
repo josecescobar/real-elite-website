@@ -7,6 +7,7 @@ import SectionHeader from '@/components/shared/SectionHeader';
 import PrecisionProcess from '@/components/home/PrecisionProcess';
 import AssurancesBand from '@/components/home/AssurancesBand';
 import QuickVisitForm from '@/components/conversion/QuickVisitForm';
+import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
 import StickyEstimateRail from '@/components/services/StickyEstimateRail';
 import LuxuryConsultationRail from '@/components/services/LuxuryConsultationRail';
 import OutdoorLivingInspiration from '@/components/services/OutdoorLivingInspiration';
@@ -328,6 +329,7 @@ export default function CityPageTemplate({ city, data }: Props) {
                 >
                   View investment ranges
                 </Link>
+                <BookEstimateVisitButton surface="navy" />
               </>
             ) : (
               <>
@@ -343,6 +345,7 @@ export default function CityPageTemplate({ city, data }: Props) {
                 >
                   Call {BUSINESS.phone}
                 </PhoneLink>
+                <BookEstimateVisitButton surface="navy" />
               </>
             )}
           </div>

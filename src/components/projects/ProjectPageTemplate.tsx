@@ -15,6 +15,7 @@ import { buildBreadcrumbSchema } from '@/lib/seo';
 import { BUSINESS, SERVICES } from '@/lib/constants';
 import { resolveCity, getRelatedProjects, type Project } from '@/lib/projects';
 import PhoneLink from '@/components/analytics/PhoneLink';
+import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
 import { FINANCING_DISCLAIMER } from '@/lib/project-trust';
 
 export default function ProjectPageTemplate({ project }: { project: Project }) {
@@ -105,6 +106,7 @@ export default function ProjectPageTemplate({ project }: { project: Project }) {
               >
                 Call {BUSINESS.phone}
               </PhoneLink>
+              <BookEstimateVisitButton surface="navy" />
             </div>
           </div>
         </Container>
@@ -317,6 +319,7 @@ export default function ProjectPageTemplate({ project }: { project: Project }) {
             >
               Call {BUSINESS.phone}
             </PhoneLink>
+            <BookEstimateVisitButton surface="navy" />
           </div>
         </Container>
       </section>
