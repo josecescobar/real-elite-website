@@ -45,4 +45,22 @@ describe('guide body markdown', () => {
     expect(container.querySelector('del')).toBeNull();
     expect(container.textContent).toContain('~$498/mo or ~$530/mo');
   });
+
+  it('renders a task list as a bulletless list of hidden, untabbable checkboxes', async () => {
+    const { container } = await renderGuideBody(['- [ ] Pull the permit', '- [ ] Book the inspection'].join('\n'));
+    const list = container.querySelector('ul');
+    expect(list).toHaveClass('contains-task-list', 'list-none!', 'pl-0!');
+    const boxes = container.querySelectorAll('input[type="checkbox"]');
+    expect(boxes).toHaveLength(2);
+    for (const box of boxes) {
+      expect(box).toHaveAttribute('aria-hidden', 'true');
+      expect(box).toHaveAttribute('tabindex', '-1');
+    }
+    expect(container.textContent).toContain('Pull the permit');
+  });
+
+  it('leaves an ordinary bullet list unstyled by the task-list rule', async () => {
+    const { container } = await renderGuideBody('- one\n- two');
+    expect(container.querySelector('ul')).not.toHaveClass('list-none!');
+  });
 });

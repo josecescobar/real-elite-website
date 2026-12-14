@@ -55,6 +55,8 @@ type HeadingProps = {
 
 type TableProps = React.HTMLAttributes<HTMLTableElement>;
 type CellProps = React.TdHTMLAttributes<HTMLTableCellElement>;
+type ListProps = React.HTMLAttributes<HTMLUListElement>;
+type InputProps = React.InputHTMLAttributes<HTMLInputElement>;
 
 export const mdxComponents = {
   // GFM pipe tables (the cost guides' pricing tables). The wrapper scrolls a
@@ -70,6 +72,22 @@ export const mdxComponents = {
   td: ({ className, ...props }: CellProps) => (
     <td className={['border border-steel-200 text-sm px-3 py-2', className].filter(Boolean).join(' ')} {...props} />
   ),
+  // GFM task lists (`- [ ]`) are printed checklists, not form controls. The
+  // disabled checkbox remarkGfm emits is a visual box only, so it is hidden
+  // from assistive tech and the tab order, and the list drops its bullets so
+  // each line shows one box, not a bullet plus a box. The important modifier
+  // beats the typography plugin's ul padding and list-style.
+  ul: ({ className, ...props }: ListProps) => (
+    <ul
+      className={
+        className?.split(' ').includes('contains-task-list')
+          ? `${className} list-none! pl-0!`
+          : className
+      }
+      {...props}
+    />
+  ),
+  input: (props: InputProps) => <input {...props} aria-hidden="true" tabIndex={-1} />,
   h2: ({ children, ...props }: HeadingProps) => (
     <h2 id={slugifyHeading(extractText(children))} {...props}>
       {children}
