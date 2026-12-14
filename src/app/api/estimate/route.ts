@@ -10,6 +10,7 @@ import { describeLeadSource, leadSourceNote } from '@/lib/lead-source';
 import { summarizeLead } from '@/lib/ai-lead-summary';
 import { safeScoreWebLead } from '@/lib/sales/lead-tier';
 import { readSmsConsent } from '@/lib/sms-consent';
+import { FIRST_VISIT_PATH } from '@/lib/first-visit';
 import { sendSmsConsentConfirmation } from '@/lib/sms-confirmation';
 import {
   buildLeadWebhookPayload,
@@ -80,8 +81,10 @@ function customerConfirmationContent(consent: boolean): { html: string; text: st
   const htmlStep = consent
     ? `<li style="margin-bottom: 6px;">You agreed we may text this number about your project, including estimate scheduling and updates. Reply STOP to opt out.</li>`
     : `<li style="margin-bottom: 6px;">We won&#39;t text this number unless you checked the text-message box on the form.</li>`;
+  const firstVisitUrl = `${BUSINESS.url}${FIRST_VISIT_PATH}`;
   const nextSteps = `<li style="margin-bottom: 6px;">A project lead will review your request and reply by email.</li>
-          ${htmlStep}`;
+          ${htmlStep}
+          <li style="margin-bottom: 6px;"><a href="${firstVisitUrl}" style="color: #1a2744;">What to expect at your first visit</a>. The visit is free.</li>`;
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; color: #1a2744;">
       <div style="background-color: #1a2744; padding: 20px; text-align: center;">
@@ -109,6 +112,7 @@ function customerConfirmationContent(consent: boolean): { html: string; text: st
     '',
     'A project lead will review your request and reply by email.',
     textStep,
+    `What to expect at your first visit (the visit is free): ${firstVisitUrl}`,
     '',
     "If you'd rather not wait, you're always welcome to call or text us directly:",
     BUSINESS.phone,

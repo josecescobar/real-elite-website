@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { BookOpen, Phone, ArrowRight } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
+import { FIRST_VISIT_LINK_LABEL, FIRST_VISIT_PATH } from '@/lib/first-visit';
 import { trackEvent } from '@/lib/analytics';
 import PhoneLink from '@/components/analytics/PhoneLink';
 import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
@@ -39,6 +40,15 @@ export default function SuccessNextSteps({
             <ArrowRight className="w-4 h-4 flex-shrink-0 text-charcoal-400 group-hover:text-brand-red" aria-hidden="true" />
           </Link>
         )}
+        <Link
+          href={FIRST_VISIT_PATH}
+          onClick={() => trackEvent('post_lead_click', { action: 'first_visit' })}
+          className="group inline-flex items-center gap-3 rounded-md border border-charcoal-100 bg-steel-50 px-4 py-3 text-sm font-semibold text-navy-800 transition-colors hover:border-brand-red/40 focus-ring"
+        >
+          <BookOpen className="w-4 h-4 flex-shrink-0 text-brand-red" aria-hidden="true" />
+          <span className="flex-1">{FIRST_VISIT_LINK_LABEL}</span>
+          <ArrowRight className="w-4 h-4 flex-shrink-0 text-charcoal-400 group-hover:text-brand-red" aria-hidden="true" />
+        </Link>
         <PhoneLink
           location="success_next_steps"
           onClick={() => trackEvent('post_lead_click', { action: 'call' })}

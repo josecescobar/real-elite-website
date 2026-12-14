@@ -219,6 +219,16 @@ describe('POST /api/estimate — delivery', () => {
     expect(confirmation.html).not.toContain('will call you');
   });
 
+  it('links the first-visit page in the customer confirmation email', async () => {
+    const fetchMock = mockResendOk();
+    const POST = await loadPOST();
+    await POST(makeRequest(validBody, '203.0.113.45'));
+    const confirmation = JSON.parse(fetchMock.mock.calls[1][1].body as string);
+    const url = `${BUSINESS.url}/your-first-visit`;
+    expect(confirmation.html).toContain(`href="${url}"`);
+    expect(confirmation.text).toContain(url);
+  });
+
   it('still returns 200 when the customer confirmation email fails', async () => {
     // First call (owner email) succeeds; second (confirmation) rejects.
     const fetchMock = vi

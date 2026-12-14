@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import PhoneLink from '@/components/analytics/PhoneLink';
 import Link from 'next/link';
+import QuickVisitForm from '@/components/conversion/QuickVisitForm';
 import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
 import { bookingUrlFromEnv, parseBookingUrl } from '@/lib/booking';
 import KitchenDrawing from './KitchenDrawing';
@@ -23,6 +24,7 @@ import {
 } from '@/lib/kitchen-visualizer';
 
 export const COPY_LABEL = 'Copy my picks';
+export const SEND_PICKS_LABEL = 'Send my picks and book a free visit';
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-red';
 
@@ -31,9 +33,11 @@ export default function KitchenVisualizer() {
   const [picks, setPicks] = useState<Selection>(LOOKS[0].picks);
   const [showBefore, setShowBefore] = useState(false);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'blocked'>('idle');
+  const [visitRequested, setVisitRequested] = useState(false);
 
   const shown = showBefore ? BEFORE : picks;
   const summary = buildSummary(look, picks);
+  const visitMessage = `Kitchen visualizer picks:\n${summary}`;
 
   function chooseLook(id: string) {
     const next = findLook(id);
@@ -41,18 +45,21 @@ export default function KitchenVisualizer() {
     setPicks({ ...next.picks });
     setShowBefore(false);
     setCopyState('idle');
+    setVisitRequested(false);
   }
 
   function choose(part: PartKey, id: string) {
     setPicks((current) => ({ ...current, [part]: id }));
     setShowBefore(false);
     setCopyState('idle');
+    setVisitRequested(false);
   }
 
   function reset() {
     setPicks({ ...look.picks });
     setShowBefore(false);
     setCopyState('idle');
+    setVisitRequested(false);
   }
 
   async function copy() {
@@ -155,8 +162,8 @@ export default function KitchenVisualizer() {
         <div className="mt-2 rounded-xl border border-steel-200 bg-steel-50 p-4">
           <h2 className="font-heading text-xl text-navy-800 mb-1">Like it? Start with a free visit</h2>
           <p className="text-sm text-charcoal-500 mb-3">
-            Estimate visits are always free. Copy your picks and mention them when you book, so we
-            can bring samples of these finishes.
+            Estimate visits are always free. Send your picks with the quick visit form, or copy them, so we
+            can bring samples of these finishes. Nothing is sent until you ask for a visit.
           </p>
           <pre
             data-testid="summary"
@@ -177,6 +184,13 @@ export default function KitchenVisualizer() {
             )}
             <button
               type="button"
+              onClick={() => setVisitRequested(true)}
+              className={`inline-flex min-h-[44px] items-center justify-center rounded-md bg-navy-800 px-5 text-sm font-bold text-white transition-colors hover:bg-navy-900 ${FOCUS}`}
+            >
+              {SEND_PICKS_LABEL}
+            </button>
+            <button
+              type="button"
               onClick={copy}
               className={`min-h-[44px] rounded-md border border-steel-200 bg-white px-4 text-sm font-semibold text-navy-800 ${FOCUS}`}
             >
@@ -194,6 +208,11 @@ export default function KitchenVisualizer() {
             {copyState === 'copied' ? 'Copied.' : null}
             {copyState === 'blocked' ? 'Copy is blocked here; select the text above instead.' : null}
           </p>
+          {visitRequested && (
+            <div className="my-4">
+              <QuickVisitForm key={visitMessage} initialService="kitchens" message={visitMessage} />
+            </div>
+          )}
           <p className="text-sm text-charcoal-500">
             Prefer to talk it through? Call <PhoneLink location="kitchen_visualizer" className="underline">(681) 534-5515</PhoneLink>.
           </p>
