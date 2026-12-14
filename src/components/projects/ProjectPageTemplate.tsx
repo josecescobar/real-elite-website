@@ -10,6 +10,7 @@ import RelatedGuides from '@/components/services/RelatedGuides';
 import JsonLd from '@/components/seo/JsonLd';
 import FAQSchema from '@/components/seo/FAQSchema';
 import ProjectCard from './ProjectCard';
+import ProjectGalleryGrid from './ProjectGalleryGrid';
 import { buildBreadcrumbSchema } from '@/lib/seo';
 import { BUSINESS, SERVICES } from '@/lib/constants';
 import { resolveCity, getRelatedProjects, type Project } from '@/lib/projects';
@@ -187,19 +188,7 @@ export default function ProjectPageTemplate({ project }: { project: Project }) {
               {project.gallery.length > 0 && (
                 <div>
                   <h2 className="font-heading text-2xl md:text-3xl font-extrabold text-navy-800 mb-6">From the job site</h2>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                    {project.gallery.map((img) => (
-                      <div key={img.src} className="relative aspect-square overflow-hidden rounded-lg shadow-sm">
-                        <Image
-                          src={img.src}
-                          alt={img.alt}
-                          fill
-                          sizes="(max-width: 768px) 50vw, 30vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    ))}
-                  </div>
+                  <ProjectGalleryGrid images={project.gallery} />
                 </div>
               )}
 

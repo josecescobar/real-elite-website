@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Container from '@/components/shared/Container';
+import Reveal from '@/components/shared/Reveal';
 import SectionHeader from '@/components/shared/SectionHeader';
 import { REVIEWS } from '@/lib/reviews';
 import ReviewCard from '@/components/reviews/ReviewCard';
@@ -42,7 +43,11 @@ export default function Testimonials() {
         )}
 
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {reviews.map((review) => <ReviewCard key={review.id} review={review} />)}
+          {reviews.map((review, i) => (
+            <Reveal key={review.id} index={i % 2}>
+              <ReviewCard review={review} />
+            </Reveal>
+          ))}
         </div>
 
         <div className="mt-10 text-center">

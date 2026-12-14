@@ -1,7 +1,9 @@
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import Container from '@/components/shared/Container';
+import Reveal from '@/components/shared/Reveal';
 import { INVESTMENT_GUIDE } from '@/lib/investment-guide';
 
 /**
@@ -27,7 +29,7 @@ export default function SignatureServices() {
   return (
     <section className="bg-white py-20 md:py-28">
       <Container size="wide">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-end mb-12 md:mb-16">
+        <Reveal className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-end mb-12 md:mb-16">
           <div className="md:col-span-7">
             <p className="text-brand-red text-xs uppercase tracking-[0.22em] font-semibold mb-4">
               Projects we take on
@@ -41,7 +43,7 @@ export default function SignatureServices() {
             the approvals and the work itself. Typical investment ranges are published on
             every page, so the first conversation starts with real numbers.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
           {cards.map((cat, i) => {
@@ -50,7 +52,8 @@ export default function SignatureServices() {
               <Link
                 key={cat.slug}
                 href={cat.href}
-                className={`group relative overflow-hidden rounded-lg bg-navy-900 text-white photo-editorial reveal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-navy-400 ${SPANS[cat.slug as (typeof ORDER)[number]]}`}
+                style={{ '--reveal-i': i } as CSSProperties}
+                className={`group relative overflow-hidden rounded-lg bg-navy-900 text-white photo-editorial reveal card-lift card-lift-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-navy-400 ${SPANS[cat.slug as (typeof ORDER)[number]]}`}
               >
                 <Image
                   src={cat.image.src}
