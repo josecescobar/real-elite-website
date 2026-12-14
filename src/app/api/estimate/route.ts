@@ -8,6 +8,7 @@ import { redactForLog } from '@/lib/redact';
 import { recordLead, inferLeadType } from '@/lib/leads';
 import { describeLeadSource, leadSourceNote } from '@/lib/lead-source';
 import { summarizeLead } from '@/lib/ai-lead-summary';
+import { safeScoreWebLead } from '@/lib/sales/lead-tier';
 import { readSmsConsent } from '@/lib/sms-consent';
 import { sendSmsConsentConfirmation } from '@/lib/sms-confirmation';
 import {
@@ -237,6 +238,19 @@ export async function POST(request: Request) {
           : escapeHtml(value as string);
     }
 
+    // A/B/C tier from budget, timeline and ZIP. The owner email's reply_to is
+    // the customer, so the letter and score never appear in the email: only
+    // A-tier leads get a "Priority" subject prefix. A scoring failure yields
+    // null and the lead goes out with the plain subject.
+    const leadTier = safeScoreWebLead({
+      service: values.service,
+      message: values.message,
+      zip: values.zip,
+      town: values.town,
+      budgetRange: values.budgetRange,
+      timeline: values.timeline,
+    });
+
     const rows: { label: string; html: string }[] = [
       { label: 'Name', html: safe.fullName ?? '' },
       { label: 'Email', html: safe.email ? `<a href="mailto:${safe.email}">${safe.email}</a>` : 'Not provided' },
@@ -327,7 +341,7 @@ export async function POST(request: Request) {
           body: JSON.stringify({
             from: 'Real Elite Contracting <info@realelitecontracting.com>',
             to: [TO_EMAIL],
-            subject: `New Estimate Request: ${values.service} — ${values.fullName}`,
+            subject: `${leadTier?.tier === 'A' ? '⭐ Priority — ' : ''}New lead: ${values.service} — ${values.fullName}`,
             reply_to: values.email,
             html: `
               <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">

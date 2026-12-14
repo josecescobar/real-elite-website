@@ -19,7 +19,7 @@ const EXTRA_COUNTIES = [
   { region: 'frederick-county-va', towns: ['Winchester'], zips: ['22601'] },
   { region: 'clarke-county-va', towns: ['Berryville'], zips: ['22611'] },
   { region: 'montgomery-county-md', towns: [], zips: ['20815', '20818', '20832', '20833', '20837', '20861', '20878', '20895'] },
-  { region: 'howard-county-md', towns: ['Dayton', 'Highland'], zips: ['21042', '21043', '21737', '21794'] },
+  { region: 'howard-county-md', towns: ['Dayton', 'Highland'], zips: ['20777', '21042', '21043', '21104', '21737', '21794'] },
   { region: 'frederick-county-md', towns: ['Frederick', 'Adamstown', 'Brunswick', 'Ijamsville', 'Middletown', 'Monrovia', 'Myersville', 'New Market', 'Point of Rocks', 'Urbana'], zips: ['21701'] },
   { region: 'washington-county-md', towns: ['Hagerstown', 'Boonsboro', 'Sharpsburg', 'Williamsport'], zips: [] },
   { region: 'berkeley-county-wv', towns: ['Martinsburg', 'Inwood', 'Hedgesville', 'Bunker Hill', 'Falling Waters', 'Spring Mills'], zips: ['25401', '25413'] },

@@ -17,6 +17,7 @@ import Container from '@/components/shared/Container';
 import InvestmentSummary from '@/components/investment/InvestmentSummary';
 import JsonLd from '@/components/seo/JsonLd';
 import PhoneLink from '@/components/analytics/PhoneLink';
+import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
 
 export const metadata: Metadata = buildMetadata({
   path: '/investment',
@@ -348,6 +349,7 @@ export default function InvestmentPage() {
               <Link href="/estimate" className="text-sm text-charcoal-500 hover:text-navy-900 transition-colors">
                 Smaller project? Request a standard estimate →
               </Link>
+              <BookEstimateVisitButton surface="light" caption="The first site visit to measure is free." />
             </div>
           </div>
 

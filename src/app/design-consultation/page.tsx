@@ -19,6 +19,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import LuxuryGallery from '@/components/consultation/LuxuryGallery';
 import LuxuryConsultationFormClient from './LuxuryConsultationFormClient';
 import PhoneLink from '@/components/analytics/PhoneLink';
+import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
 import SendPhotosBlock from '@/components/shared/SendPhotosBlock';
 
 export const metadata: Metadata = {
@@ -177,6 +178,7 @@ export default function DesignConsultationPage() {
               >
                 <Phone className="w-4 h-4" aria-hidden="true" /> {BUSINESS.phone}
               </PhoneLink>
+              <BookEstimateVisitButton surface="navy" />
             </div>
           </div>
         </Container>
