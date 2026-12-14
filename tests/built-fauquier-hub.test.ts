@@ -29,10 +29,14 @@ describe('Fauquier county hub', () => {
     }
   });
 
-  it('adds exactly the county hub to the 590 URL sitemap', () => {
+  it('lists the county hub exactly once in the sitemap', () => {
+    // The total page count changes as other pages ship, so check the hub
+    // itself and that the sitemap has no duplicate URLs.
     const sitemap = readFileSync('public/sitemap-0.xml', 'utf8');
-    expect([...sitemap.matchAll(/<loc>/g)]).toHaveLength(591);
-    expect(sitemap).toContain(`https://www.realelitecontracting.com${hub}</loc>`);
+    const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    const hubUrl = `https://www.realelitecontracting.com${hub}`;
+    expect(locs.filter((loc) => loc === hubUrl)).toHaveLength(1);
+    expect(new Set(locs).size).toBe(locs.length);
   });
 
   it('keeps every authored hub sentence distinct from other area descriptions', () => {
