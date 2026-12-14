@@ -412,4 +412,32 @@ describe('GoogleRatingLine', () => {
     );
     expect(container.textContent?.replace(/\s+/g, ' ').trim()).toBe('★ 4.9 from 12 Google reviews');
   });
+
+  it('links to the Google profile by default', () => {
+    const { container } = render(
+      <GoogleRatingLine config={{ ...SOCIAL_PROOF, verified: true, googleRating: 4.9, googleReviewCount: 12 }} />,
+    );
+    const link = container.querySelector('a');
+    expect(link).not.toBeNull();
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link?.textContent).toBe('4.9 from 12 Google reviews');
+  });
+
+  it('prints the same text with no link when linked={false}', () => {
+    const { container } = render(
+      <GoogleRatingLine
+        linked={false}
+        config={{ ...SOCIAL_PROOF, verified: true, googleRating: 4.9, googleReviewCount: 12 }}
+      />,
+    );
+    expect(container.querySelector('a')).toBeNull();
+    expect(container.textContent?.replace(/\s+/g, ' ').trim()).toBe('★ 4.9 from 12 Google reviews');
+  });
+
+  it('renders nothing unverified even when unlinked', () => {
+    const { container } = render(
+      <GoogleRatingLine linked={false} config={{ ...SOCIAL_PROOF, verified: false }} />,
+    );
+    expect(container.innerHTML).toBe('');
+  });
 });

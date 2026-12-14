@@ -258,6 +258,9 @@ describe('MultiStepEstimateForm', () => {
       await goToStep3();
       const rating = document.querySelector('[data-google-rating]');
       expect(rating).not.toBeNull();
+      // No outbound new-tab link at the submit step: the tab switch would
+      // fire the form's abandon event.
+      expect(rating!.querySelector('a')).toBeNull();
       expect(screen.getByText(CONTRACTOR_LICENSES.summary)).toBeInTheDocument();
       const form = screen.getByRole('button', { name: /get my free estimate/i }).closest('form')!;
       expect(form.querySelector('script[type="application/ld+json"]')).toBeNull();

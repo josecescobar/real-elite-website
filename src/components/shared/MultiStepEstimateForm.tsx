@@ -573,9 +573,10 @@ export default function MultiStepEstimateForm({ initialService }: Props) {
           <TurnstileWidget onToken={setTurnstileToken} resetSignal={turnstileReset} />
           {/* Proof at the decision point, from facts the site already
               publishes. The rating line renders nothing (and never JSON-LD)
-              unless SOCIAL_PROOF is verified. */}
+              unless SOCIAL_PROOF is verified. Unlinked: a new-tab hop to
+              Google here would fire the form's abandon event. */}
           <div className="mt-5">
-            <GoogleRatingLine />
+            <GoogleRatingLine linked={false} />
             <p className="text-xs text-charcoal-500 mt-1">{CONTRACTOR_LICENSES.summary}</p>
           </div>
           <PrivacyNotice subject="estimate" />
