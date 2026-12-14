@@ -1,18 +1,36 @@
-import { describe, it, expect } from 'vitest';
-import { budgetLowerBoundDollars, scoreWebLead, tierForScore } from './lead-tier';
+import { describe, it, expect, vi } from 'vitest';
+import {
+  budgetLowerBoundDollars,
+  safeScoreWebLead,
+  scoreWebLead,
+  tierForScore,
+  TIER_A_BUDGET_FLOOR,
+  TIER_A_MIN_SCORE,
+  TIER_B_BUDGET_FLOOR,
+  TIER_B_MIN_SCORE,
+} from './lead-tier';
 
-describe('tierForScore', () => {
-  it('uses 70 and 50 as the A and B cut-offs', () => {
+describe('thresholds', () => {
+  it('are 70 / 50 for score and $200K / $100K for budget floors', () => {
+    expect(TIER_A_MIN_SCORE).toBe(70);
+    expect(TIER_B_MIN_SCORE).toBe(50);
+    expect(TIER_A_BUDGET_FLOOR).toBe(200_000);
+    expect(TIER_B_BUDGET_FLOOR).toBe(100_000);
+  });
+  it('tierForScore flips exactly at 70 and 50', () => {
+    expect(tierForScore(100)).toBe('A');
     expect(tierForScore(70)).toBe('A');
     expect(tierForScore(69)).toBe('B');
     expect(tierForScore(50)).toBe('B');
     expect(tierForScore(49)).toBe('C');
+    expect(tierForScore(0)).toBe('C');
   });
 });
 
 describe('budgetLowerBoundDollars', () => {
   it('reads the lower bound of consultation and estimate labels', () => {
     expect(budgetLowerBoundDollars('$200K – $400K')).toBe(200_000);
+    expect(budgetLowerBoundDollars('$100K – $200K')).toBe(100_000);
     expect(budgetLowerBoundDollars('$400K+')).toBe(400_000);
     expect(budgetLowerBoundDollars('$50k – $100k')).toBe(50_000);
     expect(budgetLowerBoundDollars('Under $50K')).toBe(0);
@@ -21,51 +39,87 @@ describe('budgetLowerBoundDollars', () => {
   });
 });
 
-describe('scoreWebLead', () => {
-  it('A: $200K+ kitchen in Loudoun, asap', () => {
-    const r = scoreWebLead({
-      service: '[Luxury Consultation] Kitchen',
-      zip: '20176',
-      budgetRange: '$200K – $400K',
-      timeline: 'As soon as possible',
-    });
+// Fixtures whose score is below 50 so only the budget floors can move them.
+const LOW = { service: 'Handyman', zip: '20777', timeline: 'Just exploring' } as const;
+
+describe('tiers by score alone', () => {
+  it('A: score 85, nearby ZIP, small budget, soon', () => {
+    const r = scoreWebLead({ service: 'Kitchen Remodeling', zip: '25401', budgetRange: '$25k – $50k', timeline: '1–3 months' });
+    expect(r).toMatchObject({ tier: 'A', score: 85 });
+  });
+  it('B: score 52, no budget help', () => {
+    const r = scoreWebLead({ service: 'Bathroom Remodeling', zip: '22205', budgetRange: '$25k – $50k', timeline: 'Just exploring' });
+    expect(r).toMatchObject({ tier: 'B', score: 52 });
+  });
+  it('C: score 40 with a $50K-$100K budget (below both floors)', () => {
+    const r = scoreWebLead({ ...LOW, budgetRange: '$50k – $100k' });
+    expect(r).toMatchObject({ tier: 'C', score: 40 });
+  });
+});
+
+describe('budget floors (score is 40 in every case)', () => {
+  it('$200K+ in area lifts C to A', () => {
+    expect(scoreWebLead({ ...LOW, budgetRange: '$200K – $400K' })).toMatchObject({ tier: 'A', score: 40 });
+  });
+  it('$100K-$200K in area lifts C to B, not A', () => {
+    expect(scoreWebLead({ ...LOW, budgetRange: '$100K – $200K' })).toMatchObject({ tier: 'B', score: 40 });
+  });
+  it('the $100K floor never lowers an A', () => {
+    expect(
+      scoreWebLead({ service: 'Kitchen Remodeling', zip: '25401', budgetRange: '$100K – $200K', timeline: '1–3 months' }).tier
+    ).toBe('A');
+  });
+  it('out of area, floors do not apply', () => {
+    expect(scoreWebLead({ ...LOW, zip: '90210', budgetRange: '$400K+' }).tier).toBe('C');
+    expect(scoreWebLead({ ...LOW, zip: '90210', budgetRange: '$100K – $200K' }).tier).toBe('C');
+  });
+});
+
+describe('served-area geography comes from the site data', () => {
+  it.each([
+    ['20777', 'Highland MD (Howard)'],
+    ['21104', 'Marriottsville MD (Howard)'],
+    ['22205', 'Arlington VA'],
+    ['17201', 'Chambersburg PA (Franklin)'],
+  ])('a $200K kitchen in %s (%s) is A and not "outside usual area"', (zip) => {
+    const r = scoreWebLead({ service: 'Kitchen Remodeling', zip, budgetRange: '$200K – $400K' });
     expect(r.tier).toBe('A');
-    expect(r.reason).toContain('ZIP 20176');
+    expect(r.reason).not.toMatch(/outside/);
   });
-
-  it('A: $200K+ in an adjacent (Montgomery) ZIP via the budget floor', () => {
-    const r = scoreWebLead({
-      service: 'Addition',
-      zip: '20854',
-      budgetRange: '$400K+',
-      timeline: '12+ months',
-    });
-    expect(r.tier).toBe('A');
+  it('a low-score $200K lead in each of those ZIPs is still A by the floor', () => {
+    for (const zip of ['20777', '21104', '22205', '17201']) {
+      const r = scoreWebLead({ ...LOW, zip, budgetRange: '$200K – $400K' });
+      expect(r.score).toBeLessThan(50);
+      expect(r.tier).toBe('A');
+    }
   });
-
-  it('B: mid budget, nearby ZIP', () => {
-    const r = scoreWebLead({
-      service: 'Bathroom Remodeling',
-      zip: '25401',
-      budgetRange: '$50k – $100k',
-      timeline: '1–3 months',
-    });
-    expect(['A', 'B']).toContain(r.tier);
-    expect(r.tier).not.toBe('C');
+  it('a town name alone counts (Chambersburg, Arlington)', () => {
+    expect(scoreWebLead({ ...LOW, zip: undefined, town: 'Chambersburg', budgetRange: '$400K+' }).tier).toBe('A');
+    expect(scoreWebLead({ ...LOW, zip: undefined, town: 'Arlington', budgetRange: '$400K+' }).tier).toBe('A');
   });
+});
 
-  it('C: small budget, no timeline pressure, far away', () => {
-    const r = scoreWebLead({
-      service: 'Handyman',
-      zip: '90210',
-      budgetRange: 'Under $10k',
-      timeline: 'Just exploring',
-    });
-    expect(r.tier).toBe('C');
+describe('safeScoreWebLead', () => {
+  it('returns null and logs one fixed string when the thrown value is hostile', async () => {
+    vi.resetModules();
+    const hostile = {
+      get message(): string {
+        throw new Error('getter exploded');
+      },
+    };
+    vi.doMock('./score', () => ({
+      scoreLead: () => {
+        throw hostile;
+      },
+    }));
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const mod = await import('./lead-tier');
+    expect(mod.safeScoreWebLead({ service: 'Kitchen', zip: '20777' })).toBeNull();
+    expect(err.mock.calls).toEqual([['lead tier scoring failed']]);
+    vi.doUnmock('./score');
+    err.mockRestore();
   });
-
-  it('does not lift a large budget outside the service area', () => {
-    const r = scoreWebLead({ service: 'Kitchen', zip: '90210', budgetRange: '$400K+' });
-    expect(r.tier).not.toBe('A');
+  it('returns a result normally', () => {
+    expect(safeScoreWebLead({ service: 'Kitchen', zip: '20777', budgetRange: '$400K+' })?.tier).toBe('A');
   });
 });

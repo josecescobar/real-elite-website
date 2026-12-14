@@ -1,3 +1,4 @@
+import { lookupServedCounty } from '../county-lookup-served';
 import { classifyGeo, normalizeZip } from './geo';
 import { scoreLead } from './score';
 
@@ -30,7 +31,7 @@ export type LeadTierInput = {
 export type LeadTierResult = {
   tier: LeadTier;
   score: number;
-  /** One short owner-facing line, e.g. "$200K+ · ASAP · ZIP 20176". */
+  /** Short owner-facing note. Internal only; not placed in the email. */
   reason: string;
 };
 
@@ -87,7 +88,11 @@ export function scoreWebLead(input: LeadTierInput): LeadTierResult {
   });
 
   let tier = tierForScore(score);
-  const inArea = geo.tier !== 'out_of_area';
+  // In area when the site's own served-area data (the "Do you serve my area?"
+  // checker) knows the ZIP or town, or the scorer's geography does.
+  const inArea =
+    lookupServedCounty({ zip: zip ?? undefined, town: input.town ?? undefined }) !== 'unknown' ||
+    geo.tier !== 'out_of_area';
   if (inArea && floor !== null) {
     if (floor >= TIER_A_BUDGET_FLOOR) tier = 'A';
     else if (floor >= TIER_B_BUDGET_FLOOR && tier === 'C') tier = 'B';
@@ -112,8 +117,10 @@ export function scoreWebLead(input: LeadTierInput): LeadTierResult {
 export function safeScoreWebLead(input: LeadTierInput): LeadTierResult | null {
   try {
     return scoreWebLead(input);
-  } catch (err) {
-    console.error('lead tier scoring failed', err instanceof Error ? err.message : 'unknown');
+  } catch {
+    // Log a fixed string only; never read the exception (its message getter
+    // can itself throw, and it may carry customer text).
+    console.error('lead tier scoring failed');
     return null;
   }
 }

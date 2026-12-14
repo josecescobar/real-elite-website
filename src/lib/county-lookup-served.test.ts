@@ -7,6 +7,7 @@ describe('lookupServedCounty (public checker)', () => {
     ['20175', 'loudoun-county-va'], ['22611', 'clarke-county-va'], ['25401', 'berkeley-county-wv'],
     ['25425', 'jefferson-county-wv'], ['21701', 'frederick-county-md'], ['17201', 'franklin-county-pa'],
     ['20895', 'montgomery-county-md'], ['22192', 'prince-william-county-va'],
+    ['20777', 'howard-county-md'], ['21104', 'howard-county-md'],
   ])('ZIP %s -> %s', (zip, region) => expect(lookupServedCounty({ zip })).toBe(region));
   it.each([
     ['Martinsburg', 'berkeley-county-wv'], ['Berkeley Springs, WV', 'morgan-county-wv'],

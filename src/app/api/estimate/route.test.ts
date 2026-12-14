@@ -1070,7 +1070,10 @@ describe('POST /api/estimate — quick visit', () => {
 });
 
 describe('POST /api/estimate — lead tier', () => {
-  it('puts an A tier in the owner subject and body for a large Loudoun job', async () => {
+  const ownerOf = (fetchMock: ReturnType<typeof mockResendOk>) =>
+    JSON.parse(fetchMock.mock.calls[0][1].body as string);
+
+  it('prefixes an A-tier lead (a $200K kitchen in Highland MD 20777) with Priority', async () => {
     const fetchMock = mockResendOk();
     const POST = await loadPOST();
     const res = await POST(
@@ -1078,7 +1081,7 @@ describe('POST /api/estimate — lead tier', () => {
         {
           ...validBody,
           service: 'Kitchen Remodeling',
-          zip: '20176',
+          zip: '20777',
           budgetRange: '$200K – $400K',
           timeline: 'As soon as possible',
         },
@@ -1086,59 +1089,71 @@ describe('POST /api/estimate — lead tier', () => {
       )
     );
     expect(res.status).toBe(200);
-    const owner = JSON.parse(fetchMock.mock.calls[0][1].body as string);
-    expect(owner.subject).toMatch(/^\[A\] New lead: Kitchen Remodeling/);
-    expect(owner.html).toContain('Lead tier');
-    expect(owner.html).toContain('<strong>A</strong>');
+    expect(ownerOf(fetchMock).subject).toBe('⭐ Priority — New lead: Kitchen Remodeling — Jane Homeowner');
   });
 
-  it('tiers a small, slow, out-of-area lead C', async () => {
+  it('keeps the plain subject for B and C leads', async () => {
     const fetchMock = mockResendOk();
     const POST = await loadPOST();
     await POST(
       makeRequest(
-        {
-          ...validBody,
-          service: 'Handyman',
-          zip: '90210',
-          budgetRange: 'Under $10k',
-          timeline: 'Just exploring',
-        },
+        { ...validBody, service: 'Bathroom Remodeling', zip: '22205', budgetRange: '$25k – $50k', timeline: 'Just exploring' },
         '203.0.113.202'
       )
     );
-    const owner = JSON.parse(fetchMock.mock.calls[0][1].body as string);
-    expect(owner.subject).toMatch(/^\[C\] New lead:/);
+    expect(ownerOf(fetchMock).subject).toBe('New lead: Bathroom Remodeling — Jane Homeowner');
+    const fetchMock2 = mockResendOk();
+    const POST2 = await loadPOST();
+    await POST2(
+      makeRequest(
+        { ...validBody, service: 'Handyman', zip: '90210', budgetRange: 'Under $10k', timeline: 'Just exploring' },
+        '203.0.113.205'
+      )
+    );
+    expect(ownerOf(fetchMock2).subject).toBe('New lead: Handyman — Jane Homeowner');
   });
 
-  it('never mentions the tier to the customer', async () => {
+  it('never puts a tier letter, score or the word tier where a reply could quote it', async () => {
     const fetchMock = mockResendOk();
     const POST = await loadPOST();
     await POST(
-      makeRequest({ ...validBody, zip: '20176', budgetRange: '$400K+' }, '203.0.113.203')
+      makeRequest({ ...validBody, service: 'Kitchen', zip: '20777', budgetRange: '$400K+' }, '203.0.113.203')
     );
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const owner = ownerOf(fetchMock);
+    expect(owner.subject).not.toMatch(/\[[ABC]\]/);
+    expect(owner.html).not.toMatch(/lead tier|tier|score/i);
     const confirmation = JSON.parse(fetchMock.mock.calls[1][1].body as string);
-    expect(confirmation.subject).not.toMatch(/\[[ABC]\]/);
-    expect(confirmation.html).not.toMatch(/tier/i);
-    expect(confirmation.text).not.toMatch(/tier/i);
+    expect(confirmation.subject).not.toMatch(/priority|\[[ABC]\]/i);
+    expect(confirmation.html).not.toMatch(/tier|priority/i);
+    expect(confirmation.text).not.toMatch(/tier|priority/i);
   });
 
-  it('falls back to no tier, and still delivers, when scoring throws', async () => {
+  it('falls back to the plain subject and still sends both emails when scoring throws a hostile object', async () => {
     const fetchMock = mockResendOk();
     vi.resetModules();
+    const hostile = {
+      get message(): string {
+        throw new Error('getter exploded');
+      },
+      toString(): string {
+        throw new Error('toString exploded');
+      },
+    };
     vi.doMock('@/lib/sales/score', () => ({
       scoreLead: () => {
-        throw new Error('boom');
+        throw hostile;
       },
     }));
     process.env.RESEND_API_KEY = 'test_resend_key';
+    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const { POST } = await import('@/app/api/estimate/route');
-    const res = await POST(makeRequest({ ...validBody, zip: '20176' }, '203.0.113.204'));
+    const res = await POST(makeRequest({ ...validBody, zip: '20777', budgetRange: '$400K+' }, '203.0.113.204'));
     vi.doUnmock('@/lib/sales/score');
     expect(res.status).toBe(200);
-    const owner = JSON.parse(fetchMock.mock.calls[0][1].body as string);
-    expect(owner.subject).toMatch(/^New lead:/);
-    expect(owner.html).not.toContain('Lead tier');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(ownerOf(fetchMock).subject).toBe('New lead: Bathroom Remodeling — Jane Homeowner');
+    expect(errSpy).toHaveBeenCalledWith('lead tier scoring failed');
+    const logged = JSON.stringify(errSpy.mock.calls.map((c) => c.map(String)));
+    expect(logged).not.toMatch(/exploded/);
   });
 });
