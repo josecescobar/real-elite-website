@@ -1,7 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import type { CSSProperties } from 'react';
 import Container from '@/components/shared/Container';
+import Reveal from '@/components/shared/Reveal';
 import { getAllProjects, resolveCity, type Project } from '@/lib/projects';
 import { SERVICES } from '@/lib/constants';
 
@@ -29,7 +31,7 @@ export default function PortfolioTeaser() {
   return (
     <section className="bg-steel-50 py-20 md:py-28 border-y border-steel-200">
       <Container size="wide">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
+        <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
           <div className="max-w-2xl">
             <p className="text-brand-red text-xs uppercase tracking-[0.22em] font-semibold mb-4">
               Selected work
@@ -49,7 +51,7 @@ export default function PortfolioTeaser() {
             All projects
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {projects.map((project, i) => {
@@ -58,7 +60,8 @@ export default function PortfolioTeaser() {
               <Link
                 key={project.slug}
                 href={`/projects/${project.slug}`}
-                className={`group block reveal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-navy-400 rounded-lg ${i === 1 ? 'md:mt-12' : ''}`}
+                style={{ '--reveal-i': i } as CSSProperties}
+                className={`group block reveal card-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-navy-400 rounded-lg ${i === 1 ? 'md:mt-12' : ''}`}
               >
                 <div className="photo-editorial relative aspect-[4/5] overflow-hidden rounded-lg bg-navy-900">
                   <Image

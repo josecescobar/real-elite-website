@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Container from '@/components/shared/Container';
+import Reveal from '@/components/shared/Reveal';
 import InvestmentSummary from '@/components/investment/InvestmentSummary';
 import { CONSULTATION_THRESHOLD_LABEL } from '@/lib/investment-guide';
 
@@ -10,7 +11,7 @@ export default function InvestmentPreview() {
     <section className="bg-white py-20 md:py-28">
       <Container size="wide">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-          <div className="lg:col-span-4">
+          <Reveal className="lg:col-span-4">
             <p className="text-brand-red text-xs uppercase tracking-[0.22em] font-semibold mb-4">
               Investment
             </p>
@@ -30,10 +31,10 @@ export default function InvestmentPreview() {
               Read the investment guide
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
-          </div>
-          <div className="lg:col-span-8">
+          </Reveal>
+          <Reveal className="lg:col-span-8" index={1}>
             <InvestmentSummary />
-          </div>
+          </Reveal>
         </div>
       </Container>
     </section>

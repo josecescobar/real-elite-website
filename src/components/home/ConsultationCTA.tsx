@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Container from '@/components/shared/Container';
+import Reveal from '@/components/shared/Reveal';
 import { BUSINESS } from '@/lib/constants';
 import TrackedLink from '@/components/analytics/TrackedLink';
 import PhoneLink from '@/components/analytics/PhoneLink';
+import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
 
 /**
  * The closing door. One primary action (design consultation) and a quiet
@@ -15,7 +17,7 @@ export default function ConsultationCTA() {
     <section className="bg-navy-900 text-white py-20 md:py-28">
       <Container size="wide">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end">
-          <div className="lg:col-span-8">
+          <Reveal className="lg:col-span-8">
             <p className="text-brand-red-light text-xs uppercase tracking-[0.22em] font-semibold mb-5">
               Start with a conversation
             </p>
@@ -47,9 +49,9 @@ export default function ConsultationCTA() {
                 Call {BUSINESS.phone}
               </PhoneLink>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-4 border-l border-white/15 pl-6">
+          <Reveal className="lg:col-span-4 border-l border-white/15 pl-6" index={1}>
             <p className="text-[0.65rem] uppercase tracking-[0.2em] font-semibold text-charcoal-400 mb-3">
               Repairs, roofing and smaller projects
             </p>
@@ -64,7 +66,12 @@ export default function ConsultationCTA() {
               Request a standard estimate
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
-          </div>
+            <BookEstimateVisitButton
+              surface="navy"
+              caption="Or pick a time for a free site visit."
+              className="mt-6"
+            />
+          </Reveal>
         </div>
       </Container>
     </section>
