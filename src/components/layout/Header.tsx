@@ -21,11 +21,13 @@ export default function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const megaHovered = useRef(false);
 
-  // Close the mobile menu whenever the route changes. The "Design-Build"
-  // drawer can also remain open during navigation initiated elsewhere.
-  // Adjusted during render (not in an
-  // effect) so the closed menu lands in the same commit as the new route.
+  // Set by Escape on the desktop mega menu; see the trigger wrapper below.
   const [megaDismissed, setMegaDismissed] = useState(false);
+
+  // Close the mobile menu whenever the route changes, including navigation
+  // started outside the drawer (e.g. the Design-Build parent link). Adjusted
+  // during render, not in an effect, so the closed menu lands in the same
+  // commit as the new route.
   const [menuPathname, setMenuPathname] = useState(pathname);
   if (menuPathname !== pathname) {
     setMenuPathname(pathname);
