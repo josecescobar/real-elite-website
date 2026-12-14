@@ -14,6 +14,7 @@ import {
   VERIFIED_PROFILE_URLS,
 } from '@/lib/constants';
 import TrackedLink from '@/components/analytics/TrackedLink';
+import { ANALYTICS_EVENTS } from '@/lib/analytics-events';
 import PhoneLink from '@/components/analytics/PhoneLink';
 
 /**
@@ -134,7 +135,7 @@ export default function Footer() {
               </PhoneLink>
               <TrackedLink
                 href={`mailto:${BUSINESS.email}`}
-                eventName="email_click"
+                eventName={ANALYTICS_EVENTS.emailClick}
                 eventParams={{ location: 'footer' }}
                 className="block hover:text-white transition-colors mt-1"
               >

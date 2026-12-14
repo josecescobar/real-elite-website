@@ -16,6 +16,9 @@ export const ANALYTICS_EVENTS = {
   phoneClick: 'phone_click',
   /** Any `sms:` link. */
   smsClick: 'sms_click',
+  /** Any `mailto:` link (an ordinary event, not a key event). /contact keeps
+   *  its older `contact_method_click` so its GA4 report stays continuous. */
+  emailClick: 'email_click',
   consultationCtaClick: 'consultation_cta_click',
   estimateCtaClick: 'estimate_cta_click',
   roofQuoteCtaClick: 'roof_quote_cta_click',

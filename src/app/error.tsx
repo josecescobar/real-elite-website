@@ -6,6 +6,8 @@ import Image from 'next/image';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
 import PhoneLink from '@/components/analytics/PhoneLink';
+import TrackedLink from '@/components/analytics/TrackedLink';
+import { ANALYTICS_EVENTS } from '@/lib/analytics-events';
 
 export default function Error({
   error,
@@ -66,12 +68,14 @@ export default function Error({
           {BUSINESS.phone}
         </PhoneLink>
         {' · '}
-        <a
+        <TrackedLink
           href={`mailto:${BUSINESS.email}`}
+          eventName={ANALYTICS_EVENTS.emailClick}
+          eventParams={{ location: 'error_page' }}
           className="text-charcoal-300 hover:text-white transition-colors"
         >
           {BUSINESS.email}
-        </a>
+        </TrackedLink>
       </p>
     </div>
   );
