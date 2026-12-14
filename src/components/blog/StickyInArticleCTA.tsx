@@ -51,7 +51,7 @@ export default function StickyInArticleCTA({
     <div
       role="region"
       aria-label="Estimate prompt"
-      className="lg:hidden fixed bottom-[80px] inset-x-0 z-30 px-3"
+      className="lg:hidden fixed bottom-[calc(var(--sticky-cta-h)+env(safe-area-inset-bottom)+8px)] inset-x-0 z-30 px-3"
     >
       <div className="bg-navy-800 text-white rounded-lg shadow-card-elevated p-4 flex items-center gap-3">
         <div className="flex-1 min-w-0">

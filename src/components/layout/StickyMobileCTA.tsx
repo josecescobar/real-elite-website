@@ -47,7 +47,7 @@ export default function StickyMobileCTA() {
         <a
           href={primaryCta.href}
           onClick={() => trackEvent(primaryCta.eventName, { location: 'sticky_mobile' })}
-          className="flex items-center justify-center bg-brand-red text-white font-semibold py-3 rounded-md text-sm hover:bg-brand-red-dark transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+          className="flex items-center justify-center bg-brand-red text-white font-semibold py-3 rounded-md text-sm hover:bg-brand-red-dark transition-colors focus-ring"
         >
           {primaryCta.label}
         </a>
