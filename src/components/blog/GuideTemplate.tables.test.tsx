@@ -5,6 +5,7 @@ import { getPostBySlug } from '@/lib/blog';
 import { mdxComponents, MDX_OPTIONS } from './GuideTemplate';
 
 vi.mock('next/image', () => ({
+  // eslint-disable-next-line @next/next/no-img-element
   default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
 }));
 vi.mock('next/link', () => ({
