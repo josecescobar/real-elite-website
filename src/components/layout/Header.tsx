@@ -117,7 +117,13 @@ export default function Header() {
                       }
                     : undefined
                 }
-                onMouseEnter={hasMegaMenu ? () => { megaHovered.current = true; } : undefined}
+                // A fresh pointer entry is an explicit reopen, even if the
+                // trigger kept focus after Escape. Escape pressed while
+                // already hovering still closes: no new mouseenter fires.
+                onMouseEnter={hasMegaMenu ? () => {
+                  megaHovered.current = true;
+                  setMegaDismissed(false);
+                } : undefined}
                 onMouseLeave={hasMegaMenu ? (e) => {
                   megaHovered.current = false;
                   if (!e.currentTarget.contains(document.activeElement)) setMegaDismissed(false);

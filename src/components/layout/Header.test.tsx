@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Header from './Header';
 
@@ -132,10 +132,23 @@ describe('Header', () => {
     await user.keyboard('{Escape}');
     fireEvent.mouseLeave(wrapper);
     expect(screen.getByTestId('mega-menu')).toHaveAttribute('data-closed', 'true');
+    act(() => screen.getByRole('link', { name: /portfolio/i }).focus());
+    expect(screen.getByTestId('mega-menu')).toHaveAttribute('data-closed', 'false');
+  });
+
+  it('stays closed while hovering after Escape, and reopens on a new hover even with focus on the trigger', async () => {
+    const user = userEvent.setup();
+    render(<Header />);
+    const trigger = screen.getByRole('navigation', { name: 'Primary' }).querySelector('a')!;
+    const wrapper = trigger.parentElement!;
     fireEvent.mouseEnter(wrapper);
-    screen.getByRole('link', { name: /portfolio/i }).focus();
+    trigger.focus();
+    await user.keyboard('{Escape}');
     expect(screen.getByTestId('mega-menu')).toHaveAttribute('data-closed', 'true');
     fireEvent.mouseLeave(wrapper);
+    expect(document.activeElement).toBe(trigger);
+    expect(screen.getByTestId('mega-menu')).toHaveAttribute('data-closed', 'true');
+    fireEvent.mouseEnter(wrapper);
     expect(screen.getByTestId('mega-menu')).toHaveAttribute('data-closed', 'false');
   });
 
