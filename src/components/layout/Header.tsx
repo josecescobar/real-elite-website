@@ -24,6 +24,7 @@ export default function Header() {
   // parent link deliberately leaves the menu open on tap, so without this the
   // drawer stayed over the new page. Adjusted during render (not in an
   // effect) so the closed menu lands in the same commit as the new route.
+  const [megaDismissed, setMegaDismissed] = useState(false);
   const [menuPathname, setMenuPathname] = useState(pathname);
   if (menuPathname !== pathname) {
     setMenuPathname(pathname);
@@ -91,30 +92,42 @@ export default function Header() {
                 key={link.label}
                 className="relative group"
                 // Escape closes the mega-menu whether focus is on the trigger
-                // or inside the panel: the reveal is focus-within driven, so
-                // blurring the focused element hides it. Lives on this shared
-                // wrapper because trigger and panel are siblings.
+                // or inside the panel, and returns focus to the trigger (not
+                // <body>). The reveal is hover/focus-within driven, so the
+                // panel is force-hidden until the pointer or focus leaves this
+                // wrapper. Lives on the shared wrapper because trigger and
+                // panel are siblings.
                 onKeyDown={
                   hasMegaMenu
                     ? (e) => {
-                        if (e.key === 'Escape' && document.activeElement instanceof HTMLElement) {
-                          document.activeElement.blur();
+                        if (e.key === 'Escape') {
+                          setMegaDismissed(true);
+                          e.currentTarget.querySelector<HTMLElement>('a')?.focus();
                         }
                       }
                     : undefined
                 }
+                onBlur={
+                  hasMegaMenu
+                    ? (e) => {
+                        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                          setMegaDismissed(false);
+                        }
+                      }
+                    : undefined
+                }
+                onMouseLeave={hasMegaMenu ? () => setMegaDismissed(false) : undefined}
               >
                 <Link
                   href={link.href}
                   className="text-charcoal-700 hover:text-navy-900 flex items-center gap-1 transition-colors font-medium py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-400 rounded-sm"
-                  aria-haspopup={hasMegaMenu ? 'true' : undefined}
                 >
                   {link.label}
                   {hasMegaMenu && (
                     <ChevronDown className="w-3.5 h-3.5 text-charcoal-400 transition-transform group-hover:rotate-180" />
                   )}
                 </Link>
-                {hasMegaMenu && <ServicesMegaMenu />}
+                {hasMegaMenu && <ServicesMegaMenu forceClosed={megaDismissed} />}
               </div>
             );
           })}

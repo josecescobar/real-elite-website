@@ -63,14 +63,14 @@ export default function StickyInArticleCTA({
         <PhoneLink
           location="guide_sticky"
           aria-label={`Call ${BUSINESS.phone}`}
-          className="border border-white/40 text-white p-2.5 rounded-md hover:bg-white/10 transition-colors inline-flex items-center flex-shrink-0"
+          className="border border-white/40 text-white p-2.5 rounded-md hover:bg-white/10 transition-colors inline-flex items-center flex-shrink-0 focus-ring-on-navy"
         >
           <Phone className="w-3.5 h-3.5" aria-hidden="true" />
         </PhoneLink>
         <a
           href={href}
           onClick={() => trackEvent(eventName, { location: 'guide_sticky' })}
-          className="bg-brand-red text-white px-4 py-2.5 rounded-md font-semibold text-xs hover:bg-brand-red-dark transition-colors inline-flex items-center gap-1 flex-shrink-0"
+          className="bg-brand-red text-white px-4 py-2.5 rounded-md font-semibold text-xs hover:bg-brand-red-dark transition-colors inline-flex items-center gap-1 flex-shrink-0 focus-ring-on-navy"
         >
           {label}
           <ArrowRight className="w-3.5 h-3.5" />
@@ -79,7 +79,7 @@ export default function StickyInArticleCTA({
           type="button"
           onClick={() => setDismissed(true)}
           aria-label="Dismiss estimate prompt"
-          className="text-charcoal-400 hover:text-white transition-colors flex-shrink-0"
+          className="text-charcoal-400 hover:text-white transition-colors flex-shrink-0 min-h-11 min-w-11 inline-flex items-center justify-center rounded-md focus-ring-on-navy"
         >
           <X className="w-4 h-4" />
         </button>

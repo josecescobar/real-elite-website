@@ -13,7 +13,7 @@ export default function FaqAccordion({ sections }: { sections: FaqSection[] }) {
 
   return (
     <>
-      {sections.map((section) => (
+      {sections.map((section, sectionIdx) => (
         <section
           key={section.heading}
           className="bg-white py-16 md:py-24 border-b border-charcoal-100 last:border-b-0"
@@ -22,7 +22,9 @@ export default function FaqAccordion({ sections }: { sections: FaqSection[] }) {
             <SectionHeader eyebrow={section.heading} title={section.heading + '.'} />
             <div className="mt-10 divide-y divide-charcoal-200 border-t border-b border-charcoal-200">
               {section.items.map((item, idx) => {
-                const key = `${section.heading}-${idx}`;
+                // Index-based so the id is valid whatever the heading text
+                // ("Pricing & Timeline" made aria-controls point at nothing).
+                const key = `faq-${sectionIdx}-${idx}`;
                 const isOpen = openKey === key;
                 return (
                   <div key={key}>

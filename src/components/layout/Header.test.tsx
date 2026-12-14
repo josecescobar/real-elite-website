@@ -104,7 +104,22 @@ describe('Header', () => {
     const trigger = Array.from(primary.querySelectorAll('a')).find((a) =>
       a.textContent?.includes('Design-Build')
     );
-    expect(trigger).toHaveAttribute('aria-haspopup', 'true');
+    // A plain disclosure of links, not an ARIA menu: no aria-haspopup.
+    expect(trigger).not.toHaveAttribute('aria-haspopup');
+  });
+
+  it('returns focus to the Design-Build trigger on Escape (not <body>)', async () => {
+    const user = userEvent.setup();
+    render(<Header />);
+    const primary = screen.getByRole('navigation', { name: 'Primary' });
+    const trigger = Array.from(primary.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Design-Build')
+    )!;
+
+    trigger.focus();
+    await user.keyboard('{Escape}');
+
+    expect(document.activeElement).toBe(trigger);
   });
 
   it('renders phone call link', () => {
