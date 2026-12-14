@@ -29,7 +29,7 @@ export const Hero = () => {
           src="/images/home-hero.jpg"
           alt="Dusk view of a large home with a circular driveway, stone and siding facade, and a three-car garage"
           fill
-          priority
+          preload
           fetchPriority="high"
           quality={75}
           sizes="100vw"

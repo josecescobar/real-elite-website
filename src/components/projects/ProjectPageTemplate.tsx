@@ -67,7 +67,8 @@ export default function ProjectPageTemplate({ project }: { project: Project }) {
             src={project.hero.image.src}
             alt={project.hero.image.alt}
             fill
-            priority
+            preload
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover object-center"
           />

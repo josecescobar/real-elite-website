@@ -107,7 +107,8 @@ export default async function ServicePageTemplate({ data }: Props) {
                 src={data.hero.image.src}
                 alt={data.hero.image.alt}
                 fill
-                priority
+                preload
+                fetchPriority="high"
                 sizes="100vw"
                 className="object-cover object-center"
               />

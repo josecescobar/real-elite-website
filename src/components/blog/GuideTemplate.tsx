@@ -221,7 +221,8 @@ export default function GuideTemplate({ post }: Props) {
               src={post.featuredImage}
               alt={post.title}
               fill
-              priority
+              preload
+              fetchPriority="high"
               quality={82}
               sizes="(max-width: 1024px) 100vw, 800px"
               className="object-cover"
