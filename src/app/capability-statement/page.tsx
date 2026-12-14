@@ -19,6 +19,8 @@ import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
 import JsonLd from '@/components/seo/JsonLd';
 import PhoneLink from '@/components/analytics/PhoneLink';
+import TrackedLink from '@/components/analytics/TrackedLink';
+import { ANALYTICS_EVENTS } from '@/lib/analytics-events';
 
 export const metadata: Metadata = {
   ...buildMetadata({
@@ -187,12 +189,14 @@ export default function CapabilityStatementPage() {
               >
                 Federal / Teaming Inquiry →
               </a>
-              <a
+              <TrackedLink
                 href={`mailto:${BUSINESS.email}?subject=Capability%20Statement%20Inquiry`}
+                eventName={ANALYTICS_EVENTS.emailClick}
+                eventParams={{ location: 'capability_statement' }}
                 className="bg-white/10 backdrop-blur-sm border border-white/20 text-white px-6 py-3 rounded-md font-bold text-sm hover:bg-white/20 transition-colors inline-flex items-center gap-2"
               >
                 <Mail className="w-4 h-4" /> {BUSINESS.email}
-              </a>
+              </TrackedLink>
               <PhoneLink
                 location="capability_hero"
                 className="bg-white/10 backdrop-blur-sm border border-white/20 text-white px-6 py-3 rounded-md font-bold text-sm hover:bg-white/20 transition-colors inline-flex items-center gap-2"
@@ -367,13 +371,15 @@ export default function CapabilityStatementPage() {
                   <Phone className="w-4 h-4 flex-shrink-0" />
                   <span className="font-semibold">{BUSINESS.phone}</span>
                 </PhoneLink>
-                <a
+                <TrackedLink
                   href={`mailto:${BUSINESS.email}`}
+                  eventName={ANALYTICS_EVENTS.emailClick}
+                  eventParams={{ location: 'capability_statement' }}
                   className="flex items-center gap-3 text-white hover:text-brand-red-light transition-colors"
                 >
                   <Mail className="w-4 h-4 flex-shrink-0" />
                   <span className="font-semibold">{BUSINESS.email}</span>
-                </a>
+                </TrackedLink>
                 <div className="flex items-center gap-3 text-charcoal-300">
                   <MapPin className="w-4 h-4 flex-shrink-0" />
                   <span className="text-sm">

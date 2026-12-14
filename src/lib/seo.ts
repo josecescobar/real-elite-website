@@ -133,3 +133,15 @@ export function buildBreadcrumbSchema(items: Breadcrumb[]) {
     })),
   };
 }
+
+/**
+ * Home → page breadcrumb for a top-level static page. `path` is the same
+ * site-relative path passed to buildMetadata, so the last crumb always equals
+ * the page's canonical URL.
+ */
+export function buildPageBreadcrumbSchema(name: string, path: string) {
+  return buildBreadcrumbSchema([
+    { name: 'Home', item: BUSINESS.url },
+    { name, item: absoluteUrl(path) },
+  ]);
+}

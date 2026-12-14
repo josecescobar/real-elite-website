@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { CONTRACTOR_LICENSES } from '@/lib/claims';
-import { buildMetadata } from '@/lib/seo';
+import { buildMetadata, buildPageBreadcrumbSchema } from '@/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ShieldCheck, Hammer, MessageSquareText, MapPin, Award, ArrowRight } from 'lucide-react';
@@ -91,6 +91,7 @@ export default function AboutPage() {
 
   return (
     <>
+      <JsonLd schema={buildPageBreadcrumbSchema('About', '/about')} />
       <JsonLd schema={aboutSchema} />
 
       {/* Hero */}

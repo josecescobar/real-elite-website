@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { MDXRemote } from 'next-mdx-remote/rsc';
+import { MDXRemote, type MDXRemoteProps } from 'next-mdx-remote/rsc';
+import remarkGfm from 'remark-gfm';
 import { ChevronRight, Clock } from 'lucide-react';
 import '@/styles/prose.css';
 
@@ -52,7 +53,41 @@ type HeadingProps = {
   id?: string;
 } & React.HTMLAttributes<HTMLHeadingElement>;
 
-const mdxComponents = {
+type TableProps = React.HTMLAttributes<HTMLTableElement>;
+type CellProps = React.TdHTMLAttributes<HTMLTableCellElement>;
+type ListProps = React.HTMLAttributes<HTMLUListElement>;
+type InputProps = React.InputHTMLAttributes<HTMLInputElement>;
+
+export const mdxComponents = {
+  // GFM pipe tables (the cost guides' pricing tables). The wrapper scrolls a
+  // wide table sideways on a phone instead of stretching the page.
+  table: (props: TableProps) => (
+    <div className="overflow-x-auto">
+      <table {...props} />
+    </div>
+  ),
+  th: ({ className, ...props }: CellProps) => (
+    <th className={['border border-steel-200 text-sm px-3 py-2', className].filter(Boolean).join(' ')} {...props} />
+  ),
+  td: ({ className, ...props }: CellProps) => (
+    <td className={['border border-steel-200 text-sm px-3 py-2', className].filter(Boolean).join(' ')} {...props} />
+  ),
+  // GFM task lists (`- [ ]`) are printed checklists, not form controls. The
+  // disabled checkbox remarkGfm emits is a visual box only, so it is hidden
+  // from assistive tech and the tab order, and the list drops its bullets so
+  // each line shows one box, not a bullet plus a box. The important modifier
+  // beats the typography plugin's ul padding and list-style.
+  ul: ({ className, ...props }: ListProps) => (
+    <ul
+      className={
+        className?.split(' ').includes('contains-task-list')
+          ? `${className} list-none! pl-0!`
+          : className
+      }
+      {...props}
+    />
+  ),
+  input: (props: InputProps) => <input {...props} aria-hidden="true" tabIndex={-1} />,
   h2: ({ children, ...props }: HeadingProps) => (
     <h2 id={slugifyHeading(extractText(children))} {...props}>
       {children}
@@ -99,6 +134,14 @@ const mdxComponents = {
   },
   InlineTestimonial,
   EstimateCTACard,
+};
+
+// remark-gfm turns on pipe tables, which the cost guides use. It also turns
+// on strikethrough (no guide uses `~~`; singleTilde is off so "~$500/mo"
+// stays literal) and autolinks (the one bare address in a guide body, a county
+// permit email, becomes a mailto link). The .md twins keep the raw markdown.
+export const MDX_OPTIONS: MDXRemoteProps['options'] = {
+  mdxOptions: { remarkPlugins: [[remarkGfm, { singleTilde: false }]] },
 };
 
 /* -------------------------------- template ------------------------------- */
@@ -196,7 +239,8 @@ export default function GuideTemplate({ post }: Props) {
               src={post.featuredImage}
               alt={post.title}
               fill
-              priority
+              preload
+              fetchPriority="high"
               quality={82}
               sizes="(max-width: 1024px) 100vw, 800px"
               className="object-cover"
@@ -266,7 +310,11 @@ export default function GuideTemplate({ post }: Props) {
                   prose-img:rounded-lg
                   prose-hr:border-charcoal-200 prose-hr:my-10"
               >
-                <MDXRemote source={post.content} components={mdxComponents} />
+                <MDXRemote
+                  source={post.content}
+                  components={mdxComponents}
+                  options={MDX_OPTIONS}
+                />
               </div>
 
               {/* Inline projects teaser */}

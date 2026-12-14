@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
-import { buildMetadata } from '@/lib/seo';
+import { buildMetadata, buildPageBreadcrumbSchema } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 import Container from '@/components/shared/Container';
 import GalleryGrid from '@/components/shared/GalleryGrid';
 import AssurancesBand from '@/components/home/AssurancesBand';
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <>
+      <JsonLd schema={buildPageBreadcrumbSchema('Photo Gallery', '/gallery')} />
       {/* Hero */}
       <section className="bg-navy-900 text-white pt-16 pb-20 md:pt-24 md:pb-28">
         <Container size="wide">

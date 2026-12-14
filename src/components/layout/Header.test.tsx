@@ -1,5 +1,5 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Header from './Header';
 
@@ -8,6 +8,10 @@ vi.mock('next/link', () => ({
     <a href={href} onClick={onClick} {...props}>{children}</a>
   ),
 }));
+
+const navigation = vi.hoisted(() => ({ pathname: '/' }));
+
+vi.mock('next/navigation', () => ({ usePathname: () => navigation.pathname }));
 
 vi.mock('next/image', () => ({
   default: ({ src, alt, ...props }: { src: string; alt: string; [key: string]: unknown }) => (
@@ -27,7 +31,7 @@ vi.mock('@/lib/analytics', () => ({
 }));
 
 vi.mock('./MegaMenu', () => ({
-  default: () => <div data-testid="mega-menu">MegaMenu</div>,
+  default: ({ forceClosed }: { forceClosed: boolean }) => <div data-testid="mega-menu" data-closed={String(forceClosed)}>MegaMenu</div>,
 }));
 
 vi.mock('@/lib/constants', () => ({
@@ -67,6 +71,10 @@ vi.mock('@/lib/navigation', () => ({
 }));
 
 describe('Header', () => {
+  beforeEach(() => {
+    navigation.pathname = '/';
+  });
+
   it('renders the logo and company name', () => {
     render(<Header />);
     expect(screen.getByAltText('Real Elite Contracting Logo')).toBeInTheDocument();
@@ -96,7 +104,52 @@ describe('Header', () => {
     const trigger = Array.from(primary.querySelectorAll('a')).find((a) =>
       a.textContent?.includes('Design-Build')
     );
-    expect(trigger).toHaveAttribute('aria-haspopup', 'true');
+    // A plain disclosure of links, not an ARIA menu: no aria-haspopup.
+    expect(trigger).not.toHaveAttribute('aria-haspopup');
+  });
+
+  it('returns focus to the Design-Build trigger on Escape (not <body>)', async () => {
+    const user = userEvent.setup();
+    render(<Header />);
+    const primary = screen.getByRole('navigation', { name: 'Primary' });
+    const trigger = Array.from(primary.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Design-Build')
+    )!;
+
+    trigger.focus();
+    await user.keyboard('{Escape}');
+
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it('keeps the menu dismissed until both pointer and focus leave', async () => {
+    const user = userEvent.setup();
+    render(<Header />);
+    const trigger = screen.getByRole('navigation', { name: 'Primary' }).querySelector('a')!;
+    const wrapper = trigger.parentElement!;
+    fireEvent.mouseEnter(wrapper);
+    trigger.focus();
+    await user.keyboard('{Escape}');
+    fireEvent.mouseLeave(wrapper);
+    expect(screen.getByTestId('mega-menu')).toHaveAttribute('data-closed', 'true');
+    act(() => screen.getByRole('link', { name: /portfolio/i }).focus());
+    expect(screen.getByTestId('mega-menu')).toHaveAttribute('data-closed', 'false');
+  });
+
+  it('stays closed while hovering after Escape, and reopens on a new hover even with focus on the trigger', async () => {
+    const user = userEvent.setup();
+    render(<Header />);
+    const trigger = screen.getByRole('navigation', { name: 'Primary' }).querySelector('a')!;
+    const wrapper = trigger.parentElement!;
+    fireEvent.mouseEnter(wrapper);
+    trigger.focus();
+    await user.keyboard('{Escape}');
+    expect(screen.getByTestId('mega-menu')).toHaveAttribute('data-closed', 'true');
+    fireEvent.mouseLeave(wrapper);
+    expect(document.activeElement).toBe(trigger);
+    expect(screen.getByTestId('mega-menu')).toHaveAttribute('data-closed', 'true');
+    fireEvent.mouseEnter(wrapper);
+    expect(screen.getByTestId('mega-menu')).toHaveAttribute('data-closed', 'false');
   });
 
   it('renders phone call link', () => {
@@ -171,6 +224,16 @@ describe('Header', () => {
       expect(screen.getByTestId('menu-icon')).toBeInTheDocument();
     });
 
+    it('closes the drawer when the Design-Build link points to the current page', async () => {
+      navigation.pathname = '/services';
+      const user = userEvent.setup();
+      render(<Header />);
+      await user.click(screen.getByLabelText(/open menu/i));
+      const mobileNav = screen.getByRole('navigation', { name: 'Primary (mobile)' });
+      await user.click(mobileNav.querySelector('a[href="/services"]')!);
+      expect(screen.getByLabelText(/open menu/i)).toHaveAttribute('aria-expanded', 'false');
+    });
+
     it('expands the design-build submenu in the mobile menu', async () => {
       const user = userEvent.setup();
       render(<Header />);
@@ -194,5 +257,48 @@ describe('Header', () => {
         '/instant-roof-quote'
       );
     });
+
+    it('closes when the route changes (e.g. after tapping the Design-Build parent link)', async () => {
+      const user = userEvent.setup();
+      const { rerender } = render(<Header />);
+
+      await user.click(screen.getByLabelText(/open menu/i));
+      expect(screen.getByLabelText(/close menu/i)).toHaveAttribute('aria-expanded', 'true');
+
+      navigation.pathname = '/services';
+      rerender(<Header />);
+
+      expect(screen.getByLabelText(/open menu/i)).toHaveAttribute('aria-expanded', 'false');
+      expect(document.getElementById('mobile-menu')).toBeNull();
+    });
+
+    it('gives drawer links a 44px tap height', async () => {
+      const user = userEvent.setup();
+      render(<Header />);
+
+      await user.click(screen.getByLabelText(/open menu/i));
+      await user.click(screen.getByLabelText(/toggle design-build menu/i));
+
+      const more = screen.getByRole('navigation', { name: 'More' });
+      for (const link of more.querySelectorAll('a')) expect(link).toHaveClass('min-h-11');
+      expect(screen.getByRole('link', { name: /kitchens/i })).toHaveClass('min-h-11');
+      expect(screen.getByLabelText(/toggle design-build menu/i)).toHaveClass('p-3.5');
+    });
+
+    it('sizes the drawer to the dynamic viewport so iOS toolbars do not clip it', async () => {
+      const user = userEvent.setup();
+      render(<Header />);
+      await user.click(screen.getByLabelText(/open menu/i));
+      expect(document.getElementById('mobile-menu')).toHaveClass('max-h-[calc(100dvh-4.5rem)]');
+    });
+  });
+
+  it('hides the mobile Estimate text link below 360px (the sticky bar carries it)', () => {
+    render(<Header />);
+    const mobileEstimate = screen
+      .getAllByRole('link', { name: /^estimate$/i, hidden: true })
+      .find((a) => a.className.includes('min-[360px]:inline-flex'));
+    expect(mobileEstimate).toBeDefined();
+    expect(mobileEstimate).toHaveClass('hidden');
   });
 });

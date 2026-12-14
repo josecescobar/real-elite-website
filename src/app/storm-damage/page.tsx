@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { buildMetadata, fitTitle } from '@/lib/seo';
+import { buildMetadata, fitTitle, buildPageBreadcrumbSchema } from '@/lib/seo';
 import {
   AlertTriangle,
   ShieldCheck,
@@ -152,6 +152,7 @@ const FAQ_ITEMS = [
 export default function StormDamagePage() {
   return (
     <>
+      <JsonLd schema={buildPageBreadcrumbSchema('Storm Damage', '/storm-damage')} />
       <FAQSchema items={FAQ_ITEMS} />
       <JsonLd
         schema={{
@@ -160,6 +161,7 @@ export default function StormDamagePage() {
           name: 'Free Storm Damage Roof Inspection',
           provider: {
             '@type': 'GeneralContractor',
+            '@id': `${BUSINESS.url}/#business`,
             name: BUSINESS.name,
             url: BUSINESS.url,
           },

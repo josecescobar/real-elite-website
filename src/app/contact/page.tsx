@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Phone, MessageSquare, Mail, MapPin, Clock, ArrowRight, ShieldCheck } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
-import { buildMetadata } from '@/lib/seo';
+import { buildMetadata, buildPageBreadcrumbSchema } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
 import MultiStepEstimateForm from '@/components/shared/MultiStepEstimateForm';
@@ -71,6 +72,7 @@ const CONTACT_BLOCKS = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd schema={buildPageBreadcrumbSchema('Contact', '/contact')} />
       {/* Hero */}
       <section className="bg-navy-900 text-white pt-16 pb-20 md:pt-24 md:pb-28">
         <Container size="wide">
@@ -174,7 +176,7 @@ export default function ContactPage() {
             </div>
 
             {/* Right: multi-step estimate form */}
-            <div className="lg:col-span-7" id="estimate">
+            <div className="lg:col-span-7 scroll-mt-24" id="estimate">
               <MultiStepEstimateForm />
             </div>
           </div>

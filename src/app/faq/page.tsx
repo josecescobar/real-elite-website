@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { buildMetadata, fitTitle } from '@/lib/seo';
+import { buildMetadata, fitTitle, buildPageBreadcrumbSchema } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
@@ -147,6 +148,7 @@ const ALL_FAQS = FAQ_SECTIONS.flatMap((s) => s.items);
 export default function FAQPage() {
   return (
     <>
+      <JsonLd schema={buildPageBreadcrumbSchema('FAQ', '/faq')} />
       <FAQSchema items={ALL_FAQS} />
 
       {/* Hero */}

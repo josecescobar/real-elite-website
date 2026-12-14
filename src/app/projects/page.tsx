@@ -1,6 +1,7 @@
 import ProjectsIndex from '@/components/projects/ProjectsIndex';
 import { BUSINESS } from '@/lib/constants';
-import { buildMetadata } from '@/lib/seo';
+import { buildMetadata, buildPageBreadcrumbSchema } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 
 export const metadata = buildMetadata({
   path: '/projects',
@@ -13,5 +14,10 @@ export const metadata = buildMetadata({
 // No searchParams: this index prerenders. Filtered queries are rewritten to
 // /projects/filtered before this static page can match.
 export default function ProjectsPage() {
-  return <ProjectsIndex service={null} city={null} />;
+  return (
+    <>
+      <JsonLd schema={buildPageBreadcrumbSchema('Portfolio', '/projects')} />
+      <ProjectsIndex service={null} city={null} />
+    </>
+  );
 }

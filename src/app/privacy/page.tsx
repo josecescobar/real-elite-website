@@ -3,6 +3,8 @@ import Container from '@/components/shared/Container';
 import { buildMetadata } from '@/lib/seo';
 import { BUSINESS } from '@/lib/constants';
 import PhoneLink from '@/components/analytics/PhoneLink';
+import TrackedLink from '@/components/analytics/TrackedLink';
+import { ANALYTICS_EVENTS } from '@/lib/analytics-events';
 import { SMS_CONSENT_TEXT, SMS_VERBAL_OPT_IN_SCRIPT } from '@/lib/sms-consent';
 
 export const metadata = buildMetadata({
@@ -109,9 +111,14 @@ export default function PrivacyPage() {
               </h2>
               <p className="text-charcoal-600 leading-relaxed">
                 Questions or privacy requests can be sent to{' '}
-                <a className="font-semibold text-navy-800 underline" href={`mailto:${BUSINESS.email}`}>
+                <TrackedLink
+                  className="font-semibold text-navy-800 underline"
+                  href={`mailto:${BUSINESS.email}`}
+                  eventName={ANALYTICS_EVENTS.emailClick}
+                  eventParams={{ location: 'privacy' }}
+                >
                   {BUSINESS.email}
-                </a>{' '}
+                </TrackedLink>{' '}
                 or discussed by calling{' '}
                 <PhoneLink className="font-semibold text-navy-800 underline" location="privacy_body">
                   {BUSINESS.phone}

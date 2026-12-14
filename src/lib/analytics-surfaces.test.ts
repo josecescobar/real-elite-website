@@ -17,6 +17,7 @@ describe('canonical GA4 event names', () => {
       lead: 'generate_lead',
       phoneClick: 'phone_click',
       smsClick: 'sms_click',
+      emailClick: 'email_click',
       consultationCtaClick: 'consultation_cta_click',
       estimateCtaClick: 'estimate_cta_click',
       roofQuoteCtaClick: 'roof_quote_cta_click',

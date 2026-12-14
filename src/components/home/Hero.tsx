@@ -29,7 +29,8 @@ export const Hero = () => {
           src="/images/home-hero.jpg"
           alt="Dusk view of a large home with a circular driveway, stone and siding facade, and a three-car garage"
           fill
-          priority
+          // fetchPriority beside preload is deliberate, despite the Next image docs (FABLE-REVIEW 2026-12-13); keep both.
+          preload
           fetchPriority="high"
           quality={75}
           sizes="100vw"

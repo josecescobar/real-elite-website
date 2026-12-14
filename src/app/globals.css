@@ -128,9 +128,16 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+/* Height of the two-row StickyMobileCTA bar (12 + 44 + 8 + 44 + 12 + border,
+   rounded up). The body reserves it below lg so the bar never covers the end
+   of the page, and StickyInArticleCTA sits just above it. */
+:root {
+  --sticky-cta-h: 124px;
+}
+
 @media (max-width: 1023px) {
   body {
-    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--sticky-cta-h) + env(safe-area-inset-bottom));
   }
 }
 
@@ -167,6 +174,21 @@ h1, h2 {
 h1 em, h2 em, .font-heading em {
   font-style: italic;
   font-weight: 400;
+}
+
+/* ---------- Default keyboard focus ----------
+   A visible fallback for everything that sets no focus style of its own
+   (mobile-menu links, footer and breadcrumb text links, inline links). In the
+   base layer so any `focus-visible:outline-none` + ring utility still wins. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .bg-navy-900 :focus-visible,
+  .bg-navy-800 :focus-visible {
+    outline-color: var(--color-accent-light);
+  }
 }
 
 /* ---------- Focus-ring tokens ----------
@@ -258,7 +280,8 @@ h1 em, h2 em, .font-heading em {
    becomes a single horizontally-swipeable strip; from `md` up it reverts to
    the original wrapping behaviour, so desktop is visually unchanged. */
 .chip-row {
-  @apply flex gap-2 overflow-x-auto md:flex-wrap md:overflow-x-visible;
+  /* py-1 keeps chip focus rings from being clipped by overflow-x. */
+  @apply flex gap-2 py-1 overflow-x-auto md:flex-wrap md:overflow-x-visible;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* legacy Edge */
 }

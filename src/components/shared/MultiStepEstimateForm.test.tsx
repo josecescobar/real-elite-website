@@ -1,9 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import MultiStepEstimateForm from './MultiStepEstimateForm';
 import { SMS_CONSENT_TEXT_VERSION } from '@/lib/sms-consent';
 import { trackEstimateStep } from '@/lib/analytics';
+import { CONTRACTOR_LICENSES } from '@/lib/claims';
 
 vi.mock('lucide-react', () => ({
   ArrowLeft: () => <span data-testid="arrow-left">←</span>,
@@ -19,9 +20,17 @@ vi.mock('@/lib/analytics', () => ({
   trackLead: vi.fn(),
 }));
 
-vi.mock('@/lib/constants', () => ({
-  BUSINESS: { phone: '(681) 534-5515', phoneRaw: '+16815345515' },
-}));
+vi.mock('@/lib/constants', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/constants')>();
+  return {
+    BUSINESS: {
+      phone: '(681) 534-5515',
+      phoneRaw: '+16815345515',
+      social: { google: actual.BUSINESS.social.google },
+    },
+    SOCIAL_PROOF: actual.SOCIAL_PROOF,
+  };
+});
 
 const fillStep1 = async (user: ReturnType<typeof userEvent.setup>) => {
   await user.selectOptions(screen.getByLabelText(/service/i), 'roofing');
@@ -84,6 +93,19 @@ describe('MultiStepEstimateForm', () => {
       render(<MultiStepEstimateForm />);
       await user.click(screen.getByRole('button', { name: /continue/i }));
       expect(document.getElementById('service-error')).toHaveTextContent(/pick the service/i);
+    });
+
+    it('moves focus to the first invalid field when step 1 is empty', async () => {
+      render(<MultiStepEstimateForm />);
+      await user.click(screen.getByRole('button', { name: /continue/i }));
+      expect(document.activeElement).toBe(document.getElementById('service'));
+    });
+
+    it('moves focus to ZIP when only ZIP is invalid', async () => {
+      render(<MultiStepEstimateForm />);
+      await user.selectOptions(screen.getByLabelText(/service/i), 'roofing');
+      await user.click(screen.getByRole('button', { name: /continue/i }));
+      expect(document.activeElement).toBe(document.getElementById('zip'));
     });
 
     it('shows error when ZIP is empty', async () => {
@@ -151,6 +173,23 @@ describe('MultiStepEstimateForm', () => {
       expect(screen.getByText(/pick a property type/i)).toBeInTheDocument();
     });
 
+    it('groups the property-type buttons under an accessible name', async () => {
+      render(<MultiStepEstimateForm />);
+      await advancePastStep1(user);
+      const group = screen.getByRole('group', { name: 'Property type' });
+      expect(group).not.toHaveAttribute('aria-describedby');
+      expect(within(group).getByRole('button', { name: /single-family/i })).toBeInTheDocument();
+    });
+
+    it('ties the property-type error to the group and focuses its first option', async () => {
+      render(<MultiStepEstimateForm />);
+      await advancePastStep1(user);
+      await user.click(screen.getByRole('button', { name: /continue/i }));
+      const group = screen.getByRole('group', { name: 'Property type' });
+      expect(group).toHaveAttribute('aria-describedby', 'propertyType-error');
+      expect(document.activeElement).toBe(within(group).getAllByRole('button')[0]);
+    });
+
     it('shows error when timeline is not selected', async () => {
       render(<MultiStepEstimateForm />);
       await advancePastStep1(user);
@@ -215,10 +254,38 @@ describe('MultiStepEstimateForm', () => {
       expect(screen.queryByRole('button', { name: /continue/i })).not.toBeInTheDocument();
     });
 
+    it('shows the verified Google rating and license summary above the privacy notice, with no JSON-LD', async () => {
+      await goToStep3();
+      const rating = document.querySelector('[data-google-rating]');
+      expect(rating).not.toBeNull();
+      // No outbound new-tab link at the submit step: the tab switch would
+      // fire the form's abandon event.
+      expect(rating!.querySelector('a')).toBeNull();
+      expect(screen.getByText(CONTRACTOR_LICENSES.summary)).toBeInTheDocument();
+      const form = screen.getByRole('button', { name: /get my free estimate/i }).closest('form')!;
+      expect(form.querySelector('script[type="application/ld+json"]')).toBeNull();
+      expect(document.querySelector('script[type="application/ld+json"]')).toBeNull();
+    });
+
+    it('keeps the trust line off steps 1 and 2', async () => {
+      render(<MultiStepEstimateForm />);
+      expect(screen.queryByText(CONTRACTOR_LICENSES.summary)).toBeNull();
+      await advancePastStep1(user);
+      expect(screen.queryByText(CONTRACTOR_LICENSES.summary)).toBeNull();
+      expect(document.querySelector('[data-google-rating]')).toBeNull();
+    });
+
     it('shows error when name is empty', async () => {
       await goToStep3();
       fireEvent.submit(screen.getByRole('button', { name: /get my free estimate/i }).closest('form')!);
       expect(screen.getByText(/name is required/i)).toBeInTheDocument();
+    });
+
+    it('moves focus to the first invalid contact field on submit', async () => {
+      await goToStep3();
+      await user.type(screen.getByLabelText(/full name/i), 'John Smith');
+      fireEvent.submit(screen.getByRole('button', { name: /get my free estimate/i }).closest('form')!);
+      expect(document.activeElement).toBe(document.getElementById('phone'));
     });
 
     it('shows error when phone is empty', async () => {

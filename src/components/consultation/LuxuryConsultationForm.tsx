@@ -172,7 +172,7 @@ const labelFor = <T extends { value: string; label: string }>(
 ) => options.find((o) => o.value === value)?.label ?? value;
 
 const FIELD_CLASS =
-  'w-full px-4 py-3 border rounded-md bg-white text-navy-900 placeholder:text-charcoal-400 focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-navy-400 transition-colors';
+  'w-full px-4 py-3 border rounded-md bg-white text-navy-900 placeholder:text-charcoal-500 focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-navy-400 transition-colors';
 const fieldClass = (hasError: boolean) =>
   `${FIELD_CLASS} ${hasError ? 'border-brand-red' : 'border-steel-300 hover:border-charcoal-400'}`;
 const LABEL_CLASS = 'block text-sm font-medium text-navy-900 mb-2';
@@ -558,7 +558,7 @@ export default function LuxuryConsultationForm({ initialProjectType }: Props) {
           <div>
             <label htmlFor="referral" className={LABEL_CLASS}>
               How did you hear about us?{' '}
-              <span className="text-charcoal-400 font-normal">(optional)</span>
+              <span className="text-charcoal-500 font-normal">(optional)</span>
             </label>
             <select
               id="referral"

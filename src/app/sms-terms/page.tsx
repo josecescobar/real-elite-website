@@ -4,6 +4,8 @@ import Container from '@/components/shared/Container';
 import { buildMetadata } from '@/lib/seo';
 import { BUSINESS } from '@/lib/constants';
 import PhoneLink from '@/components/analytics/PhoneLink';
+import TrackedLink from '@/components/analytics/TrackedLink';
+import { ANALYTICS_EVENTS } from '@/lib/analytics-events';
 import {
   SMS_CONSENT_TEXT,
   SMS_OPT_IN_CONFIRMATION,
@@ -192,9 +194,14 @@ export default function SmsTermsPage() {
               </h2>
               <p className="text-charcoal-600 leading-relaxed">
                 Contact{' '}
-                <a className="font-semibold text-navy-800 underline" href={`mailto:${BUSINESS.email}`}>
+                <TrackedLink
+                  className="font-semibold text-navy-800 underline"
+                  href={`mailto:${BUSINESS.email}`}
+                  eventName={ANALYTICS_EVENTS.emailClick}
+                  eventParams={{ location: 'sms_terms' }}
+                >
                   {BUSINESS.email}
-                </a>{' '}
+                </TrackedLink>{' '}
                 or call{' '}
                 <PhoneLink className="font-semibold text-navy-800 underline" location="sms_terms_body">
                   {BUSINESS.phone}

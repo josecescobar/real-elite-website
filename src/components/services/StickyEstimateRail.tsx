@@ -32,7 +32,7 @@ export default function StickyEstimateRail({ initialService }: Props) {
       : undefined;
 
   return (
-    <aside aria-label="Get an estimate" className="lg:sticky lg:top-24" id="estimate">
+    <aside aria-label="Get an estimate" className="lg:sticky lg:top-24 scroll-mt-24" id="estimate">
       <MultiStepEstimateForm initialService={formValue} />
     </aside>
   );

@@ -3,7 +3,8 @@ import Link from 'next/link';
 import * as LucideIcons from 'lucide-react';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { BUSINESS, SERVICES, servicePillarHref } from '@/lib/constants';
-import { buildMetadata } from '@/lib/seo';
+import { buildMetadata, buildPageBreadcrumbSchema } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 import { SERVICE_DATA } from '@/lib/services-data';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
@@ -66,6 +67,7 @@ const getIcon = (iconName: IconName) => {
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd schema={buildPageBreadcrumbSchema('Services', '/services')} />
       {/* Hero */}
       <section className="bg-navy-900 text-white pt-16 pb-20 md:pt-24 md:pb-28">
         <Container size="wide">

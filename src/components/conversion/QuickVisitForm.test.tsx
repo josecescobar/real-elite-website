@@ -38,6 +38,16 @@ describe('QuickVisitForm', () => {
     }
     expect(screen.getByRole('link', { name: 'Call Real Elite' })).toHaveAttribute('href', expect.stringMatching(/5515$/));
   });
+  it('moves focus to the confirmation once the request is sent', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{}')));
+    const { container } = render(<QuickVisitForm initialService="kitchens" />);
+    fill();
+    fireEvent.submit(container.querySelector('form')!);
+    const status = await screen.findByRole('status');
+    await waitFor(() => expect(document.activeElement).toBe(status));
+    expect(status).toHaveAttribute('tabindex', '-1');
+  });
+
   it('submits four fields with verification, unchecked consent and attribution; counts the lead once', async () => {
     let resolve!: (value: Response) => void;
     const fetchMock = vi.fn().mockImplementation(() => new Promise<Response>((done) => { resolve = done; }));

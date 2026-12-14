@@ -26,18 +26,15 @@ export default function ServiceSchema({
     name: serviceTitle,
     serviceType,
     description,
+    // Same @id as the sitewide GeneralContractor node in layout.tsx (and the
+    // combo route), so the Service points at the one business entity instead
+    // of declaring a second, anonymous contractor. Address lives on that node.
     provider: {
       '@type': 'GeneralContractor',
+      '@id': `${BUSINESS.url}/#business`,
       name: BUSINESS.name,
       url: `${BUSINESS.url}/`,
       telephone: BUSINESS.phoneRaw,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: BUSINESS.address.city,
-        addressRegion: BUSINESS.address.state,
-        postalCode: BUSINESS.address.zip,
-        addressCountry: 'US',
-      },
     },
     areaServed: areaServed.map((a) => ({ '@type': 'Place', name: a })),
     url: `${BUSINESS.url}/services/${serviceSlug}`,

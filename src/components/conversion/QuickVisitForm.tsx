@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
 import { attributionPayload } from '@/lib/attribution';
@@ -30,6 +30,13 @@ export default function QuickVisitForm({ initialService, message }: { initialSer
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
   const locked = useRef(false);
+  const successRef = useRef<HTMLDivElement>(null);
+
+  // The form is swapped for the confirmation; without this focus drops to
+  // <body> and a screen-reader user loses their place.
+  useEffect(() => {
+    if (success) successRef.current?.focus();
+  }, [success]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -63,7 +70,7 @@ export default function QuickVisitForm({ initialService, message }: { initialSer
     <section aria-labelledby={`${id}-title`} className="rounded-lg bg-white p-6 text-navy-900 border border-charcoal-200 shadow-card">
       <h3 id={`${id}-title`} className="font-heading text-2xl font-bold">Request a free site visit</h3>
       <p className="mt-2 mb-5 text-sm">The first site visit is free. Tell us about your project.</p>
-      {success ? <div role="status"><p>Your request has been received. A project lead will review it.</p><BookEstimateVisitButton onClick={() => trackEvent('post_lead_click', { action: 'booking' })} /><PhoneLink location="quick_visit_success" className="underline">Call Real Elite</PhoneLink></div> : (
+      {success ? <div ref={successRef} tabIndex={-1} role="status" className="focus:outline-none"><p>Your request has been received. A project lead will review it.</p><BookEstimateVisitButton onClick={() => trackEvent('post_lead_click', { action: 'booking' })} /><PhoneLink location="quick_visit_success" className="underline">Call Real Elite</PhoneLink></div> : (
         <form onSubmit={submit} className="space-y-4">
           {[
             { name: 'fullName', label: 'Name', type: 'text', autoComplete: 'name', maxLength: 100 },
