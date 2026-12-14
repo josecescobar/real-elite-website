@@ -1,7 +1,7 @@
 import JsonLd from './JsonLd';
 
 type Props = {
-  items: { question: string; answer: string }[];
+  items: readonly { question: string; answer: string }[];
 };
 
 export default function FAQSchema({ items }: Props) {

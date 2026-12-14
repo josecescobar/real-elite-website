@@ -86,6 +86,9 @@ describe('home-turf WV roofing pages', () => {
     'answers the cost query on %s with a real price range',
     (city) => {
       const entry = CONTENT[`roofing-${city}` as keyof typeof CONTENT];
+      expect(entry?.metaTitle).toMatch(/Roofing Contractor/);
+      expect(entry?.h1).toMatch(/Roofing Contractor/);
+      expect(entry?.metaDescription).toMatch(/roofers/i);
       const body = entry!.paragraphs.join(' ');
       expect(body).toMatch(/\$[\d,]+ to \$[\d,]+/);
     }
@@ -234,7 +237,15 @@ describe('basement snippets lead with price', () => {
     expect(basementKeys.length).toBeGreaterThanOrEqual(10);
   });
 
-  it.each(basementKeys)('%s quotes a dollar figure in its description', (key) => {
+  it('leads Ashburn with the visit and keeps the permit fee in the body', () => {
+    const entry = CONTENT['basements-ashburn-va']!;
+    expect(entry.metaDescription).toMatch(/free site visit/i);
+    expect(entry.metaDescription).not.toContain('$65');
+    expect(entry.paragraphs.join(' ')).toContain('$65 minimum');
+  });
+
+  const priceSnippets = basementKeys.filter((key) => key !== 'basements-ashburn-va');
+  it.each(priceSnippets)('%s quotes a dollar figure in its description', (key) => {
     const entry = CONTENT[key as keyof typeof CONTENT];
     expect(entry!.metaDescription, `${key} has no metaDescription override`).toBeTruthy();
     expect(entry!.metaDescription).toMatch(/\$[\d,]+/);
@@ -1248,7 +1259,6 @@ describe('REA-2342 Purcellville and Lansdowne pages', () => {
     expect(entry?.h1).toBe('Kitchen Remodel Middleburg VA');
     expect(entry?.metaTitle).toBe('Kitchen Remodel Middleburg VA | Real Elite');
     expect(entry?.metaDescription?.toLowerCase()).toContain('kitchen remodel middleburg va');
-    expect(entry?.includeLocalBusiness).toBe(true);
     expect(entry?.townTaggedPhotosOnly).toBe(true);
     expect(entry?.faqs?.length).toBeGreaterThanOrEqual(3);
     expect(entry?.relatedGuideSlugs).toContain('loudoun-county-permits-hoa-guide-2026');
@@ -1470,7 +1480,6 @@ describe('REA-2371 outdoor living and stairs combos', () => {
     expect(entry?.faqs?.length).toBeGreaterThanOrEqual(2);
     expect(entry?.faqs?.length).toBeLessThanOrEqual(3);
     expect(entry?.townTaggedPhotosOnly).toBe(true);
-    expect(entry?.includeLocalBusiness).toBe(true);
     expect(entry?.relatedGuideSlugs?.length).toBeGreaterThan(0);
     expect(serviceHrefForArea(service, city)).toBe(`/services/${service}/${city}`);
     const { service: parsedService, city: parsedCity } = splitComboKey(`${service}-${city}`);
@@ -2961,8 +2970,8 @@ describe('REA-2572 round 12 Montgomery, Loudoun, Frederick, and deck gaps', () =
 
   it('names a sourced permit phone on every new basement page and states the stretch', () => {
     const offices: Record<string, RegExp> = {
-      'silver-spring-md': /240-777-0311/,
-      'aspen-hill-md': /240-777-0311/,
+      'silver-spring-md': /\(240\) 777-0311/,
+      'aspen-hill-md': /\(240\) 777-0311/,
       'bluemont-va': /703-777-0220/,
       'myersville-md': /301-600-2313/,
     };
@@ -2982,7 +2991,7 @@ describe('REA-2572 round 12 Montgomery, Loudoun, Frederick, and deck gaps', () =
     expect(CITY_DATA['myersville-md']?.faqs?.map((faq) => faq.answer).join(' ')).toMatch(/outside our primary service radius/);
     expect(CITY_DATA['aspen-hill-md']?.description).toMatch(/20853/);
     expect(CITY_DATA['aspen-hill-md']?.description).toMatch(/20906/);
-    expect(CITY_DATA['aspen-hill-md']?.description).toMatch(/240-777-0311/);
+    expect(CITY_DATA['aspen-hill-md']?.description).toMatch(/\(240\) 777-0311/);
     expect(CITY_DATA['aspen-hill-md']?.description).not.toMatch(/city permit only|111 Maryland|240\.314\.8240/i);
     expect(CITY_DATA['silver-spring-md']?.description).toMatch(/20901/);
     const body = NEW_AREAS.map((slug) => CITY_DATA[slug]?.description ?? '').join('\n');

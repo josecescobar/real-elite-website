@@ -37,9 +37,11 @@ Checked on origin/main `97d8c36` before this round. Every cell below was missing
 
 ## Montgomery County: Silver Spring, Aspen Hill, Potomac, Bethesda
 
+2026-12-13 update — Corrected the MC 311 phone format in the page copy. The original county quotation is unchanged.
+
 | Sentence in the copy | URL opened | Quoted line |
 |---|---|---|
-| When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. | https://www.montgomerycountymd.gov/department-permitting-services/homeowners/home-improvements | "Call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton." |
+| When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. | https://www.montgomerycountymd.gov/department-permitting-services/homeowners/home-improvements | "Call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton." |
 | Office hours are 7:30 a.m.- 4 p.m. Monday-Friday, and no appointment is necessary. | https://www.montgomerycountymd.gov/department-permitting-services/homeowners/home-improvements | "Office hours are 7:30 a.m.- 4 p.m. Monday-Friday, and no appointment is necessary." |
 | If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. | https://www.montgomerycountymd.gov/department-permitting-services/homeowners/home-improvements | "If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit:" "Interior Alteration" |
 | If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Cabinets - Install, Repair, Replace. | https://www.montgomerycountymd.gov/department-permitting-services/homeowners/home-improvements | "If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit:" "Cabinets - Install, Repair, Replace" |

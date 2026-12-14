@@ -148,12 +148,12 @@ const FAQ_ITEMS = [
 
 const govEntitySchema = {
   '@context': 'https://schema.org',
-  '@type': 'GeneralContractor',
+  '@type': 'WebPage',
   name: BUSINESS.name,
   url: `${BUSINESS.url}/veterans`,
   description:
-    'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. Based in Martinsburg, WV, serving WV, MD, and VA.',
-  areaServed: ['West Virginia', 'Maryland', 'Virginia'],
+    'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. Based in Martinsburg, WV, serving West Virginia, Virginia, Maryland and Pennsylvania.',
+  mainEntity: { '@id': `${BUSINESS.url}/#business` },
 };
 
 export default function VeteransPage() {

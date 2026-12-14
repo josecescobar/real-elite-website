@@ -101,7 +101,7 @@ describe('map push 2026-12-01', () => {
       'utf8'
     );
     expect(source).toContain("'@id': `${BUSINESS.url}/#business`");
-    expect(source).toContain('telephone: BUSINESS.phoneRaw');
+    expect(source).not.toContain("'@type': 'LocalBusiness'");
     expect(source).not.toMatch(/telephone: '\+1/);
   });
 });

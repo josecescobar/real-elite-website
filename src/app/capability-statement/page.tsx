@@ -140,21 +140,12 @@ export default function CapabilityStatementPage() {
       <JsonLd
         schema={{
           '@context': 'https://schema.org',
-          '@type': 'GeneralContractor',
+          '@type': 'WebPage',
           name: BUSINESS.name,
           url: `${BUSINESS.url}/capability-statement`,
           description:
             'Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. Capability statement for Real Elite Contracting in Martinsburg, WV.',
-          areaServed: ['West Virginia', 'Maryland', 'Virginia'],
-          telephone: BUSINESS.phone,
-          email: BUSINESS.email,
-          address: {
-            '@type': 'PostalAddress',
-            addressLocality: BUSINESS.address.city,
-            addressRegion: BUSINESS.address.state,
-            postalCode: BUSINESS.address.zip,
-            addressCountry: 'US',
-          },
+          mainEntity: { '@id': `${BUSINESS.url}/#business` },
         }}
       />
 

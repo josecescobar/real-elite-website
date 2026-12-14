@@ -36,12 +36,7 @@ export default function PavingServiceTemplate({ service }: Props) {
     '@context': 'https://schema.org',
     '@type': 'Service',
     serviceType: service.name,
-    provider: {
-      '@type': 'GeneralContractor',
-      name: BUSINESS.name,
-      url: BUSINESS.url,
-      telephone: BUSINESS.phone,
-    },
+    provider: { '@id': `${BUSINESS.url}/#business` },
     areaServed: ['West Virginia', 'Maryland', 'Virginia'],
     description: service.metaDescription,
   };

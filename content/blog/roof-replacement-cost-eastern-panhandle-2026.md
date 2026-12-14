@@ -70,6 +70,8 @@ We can give you a solid ballpark. Our [Instant Roof Quote](/instant-roof-quote) 
 
 ## Get a straight number for your roof
 
+If you’re comparing bids, ask our [Martinsburg roofing contractor](/services/roofing/martinsburg-wv) or [Charles Town roofers](/services/roofing/charles-town-wv) to walk through the tear-off, decking allowance and material choices with you.
+
 The best way to know where your roof lands in the $9,000–$22,000 range is to have someone actually look at it and put the number in writing. That's exactly what we do — no pressure, no vague round numbers, no invented damage.
 
 Family-run by brothers Jose and Miguel. Miguel is a U.S. military veteran and Purple Heart recipient. Real Elite Contracting is insured and serves WV, VA, MD and PA, including [Martinsburg](/services/roofing/martinsburg-wv), [Charles Town](/services/roofing/charles-town-wv), and the surrounding Berkeley and Jefferson County communities. Review the proposed scope and warranty terms before signing.

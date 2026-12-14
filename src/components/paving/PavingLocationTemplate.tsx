@@ -8,7 +8,7 @@ import AssurancesBand from '@/components/home/AssurancesBand';
 import JsonLd from '@/components/seo/JsonLd';
 import FAQSchema from '@/components/seo/FAQSchema';
 
-import { BUSINESS } from '@/lib/constants';
+import { BUSINESS, STATE_NAMES } from '@/lib/constants';
 import { buildBreadcrumbSchema } from '@/lib/seo';
 import {
   PAVING_ICONS,
@@ -44,15 +44,10 @@ export default function PavingLocationTemplate({ location }: Props) {
     '@context': 'https://schema.org',
     '@type': 'Service',
     serviceType: 'Asphalt Paving',
-    provider: {
-      '@type': 'GeneralContractor',
-      name: BUSINESS.name,
-      url: BUSINESS.url,
-      telephone: BUSINESS.phone,
-    },
+    provider: { '@id': `${BUSINESS.url}/#business` },
     areaServed: {
       '@type': 'City',
-      name: `${location.city}, ${location.state}`,
+      name: `${location.city}, ${STATE_NAMES[location.state]}`,
     },
     description: location.metaDescription,
   };

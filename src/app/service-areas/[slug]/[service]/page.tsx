@@ -6,7 +6,6 @@ import {
   BUSINESS,
   CITY_DATA,
   SERVICES,
-  areaSchemaType,
   formatAreaPlace,
 } from '@/lib/constants';
 import { CONTENT } from '@/lib/service-city-content';
@@ -17,7 +16,7 @@ import {
   consultationTypeFor,
   getTownServicePage,
   serviceFaqsFor,
-  canonicalServicePath,
+  contractorPath,
   townServiceArea,
   townServiceComboKey,
   townServicePath,
@@ -61,7 +60,7 @@ export async function generateMetadata({
   if (!page) return { title: 'Not Found', robots: { index: false } };
 
   return buildMetadata({
-    path: canonicalServicePath(page),
+    path: townServicePath(page),
     title: page.title,
     description: page.description,
   });
@@ -78,14 +77,13 @@ export default async function TownServiceRoute({
 
   const area = townServiceArea(page);
   const town = CITY_DATA[page.townSlug];
-  const combo = CONTENT[townServiceComboKey(page)];
   const serviceData = SERVICE_DATA[page.serviceSlug];
   const serviceNav = SERVICES.find((entry) => entry.slug === page.serviceSlug);
-  if (!town || !combo || !serviceData || !serviceNav) notFound();
+  if (!town || !serviceData || !serviceNav) notFound();
 
   const place = formatAreaPlace(area);
-  const canonicalPath = canonicalServicePath(page);
-  const url = `${BUSINESS.url}${canonicalPath}`;
+  const contractorHref = contractorPath(page);
+  const url = `${BUSINESS.url}${townServicePath(page)}`;
   const townHref = `/service-areas/${page.townSlug}`;
   const serviceHref = `/services/${page.serviceSlug}`;
   const guideHref = `/blog/${page.costGuideSlug}`;
@@ -95,18 +93,13 @@ export default async function TownServiceRoute({
     (other) => other !== page && (other.townSlug === page.townSlug || other.serviceSlug === page.serviceSlug)
   );
 
-  const serviceSchema = {
+  const guideSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Service',
+    '@type': 'WebPage',
     name: page.h1,
-    serviceType: serviceData.serviceType,
     description: page.description,
-    provider: { '@id': `${BUSINESS.url}/#business` },
-    areaServed: {
-      '@type': areaSchemaType(area),
-      name: area.city,
-      containedInPlace: { '@type': 'State', name: area.state },
-    },
+    about: { '@type': 'Service', name: serviceData.serviceType, url: `${BUSINESS.url}${contractorHref}` },
+    publisher: { '@id': `${BUSINESS.url}/#business` },
     url,
   };
 
@@ -114,12 +107,12 @@ export default async function TownServiceRoute({
     { name: 'Home', item: BUSINESS.url },
     { name: 'Service Areas', item: `${BUSINESS.url}/service-areas` },
     { name: place, item: `${BUSINESS.url}${townHref}` },
-    { name: serviceNav.title, item: url },
+    { name: page.h1, item: url },
   ]);
 
   return (
     <>
-      <JsonLd schema={serviceSchema} />
+      <JsonLd schema={guideSchema} />
       <JsonLd schema={breadcrumbSchema} />
       <FAQSchema items={faqs} />
 
@@ -138,7 +131,7 @@ export default async function TownServiceRoute({
               {place}
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-charcoal-500" aria-hidden="true" />
-            <span className="text-white">{serviceNav.title}</span>
+            <span className="text-white">{serviceNav.title} planning guide</span>
           </nav>
 
           <p className="text-brand-red-light text-xs uppercase tracking-[0.18em] font-semibold mb-4 inline-flex items-center gap-2">
@@ -151,7 +144,15 @@ export default async function TownServiceRoute({
             {page.description}
           </p>
 
-          <div className="flex flex-wrap gap-4 mt-10">
+          <Link
+            href={contractorHref}
+            className="mt-6 inline-flex items-center gap-2 font-semibold underline underline-offset-4 hover:text-charcoal-200"
+          >
+            {page.serviceLinkLabel}
+            <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
+
+          <div className="flex flex-wrap gap-4 mt-8">
             <TrackedLink
               href={consultationHref}
               eventName="consultation_cta_click"
@@ -203,19 +204,12 @@ export default async function TownServiceRoute({
                 title={`${serviceNav.title} in ${area.city}.`}
               />
               <div className="mt-7 space-y-5">
-                {(page.planningParagraphs ?? combo.paragraphs).map((paragraph) => (
+                {page.planningParagraphs.map((paragraph) => (
                   <p key={paragraph.slice(0, 48)} className="text-charcoal-700 text-base md:text-lg leading-relaxed">
                     {paragraph}
                   </p>
                 ))}
               </div>
-              {page.serviceLinkLabel && (
-                <p className="mt-6">
-                  <Link href={canonicalPath} className="text-brand-red font-semibold hover:underline">
-                    {page.serviceLinkLabel}
-                  </Link>
-                </p>
-              )}
               <PermitGuideLink areaSlug={page.townSlug} />
             </div>
 
@@ -234,7 +228,7 @@ export default async function TownServiceRoute({
             </div>
 
             <div>
-              <SectionHeader eyebrow="Published ranges" title="What the cost guide already publishes." />
+              <SectionHeader eyebrow="Published ranges" title="How to compare remodeling budgets" />
               <div className="mt-7 space-y-5">
                 {page.costParagraphs.map((paragraph) => (
                   <p key={paragraph.slice(0, 48)} className="text-charcoal-700 text-base md:text-lg leading-relaxed">
@@ -251,7 +245,7 @@ export default async function TownServiceRoute({
 
             <div>
               <h2 className="font-heading text-2xl md:text-3xl font-extrabold text-navy-800 mb-6">
-                Questions already answered on the site
+                Common planning questions
               </h2>
               <div className="space-y-6">
                 {faqs.map((faq) => (

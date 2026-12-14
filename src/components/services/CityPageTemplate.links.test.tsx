@@ -135,29 +135,10 @@ describe('CityPageTemplate links to every combo published for its area', () => {
    * for and could not make: it reads the anchors, so a call site that bypasses
    * `serviceHrefForArea` fails here.
    */
-  it('renders exactly the published combo links on every area page', () => {
-    const offenders: string[] = [];
-
-    for (const area of ALL_SERVICE_AREAS) {
-      // No `continue` here. Skipping a row with no CITY_DATA entry would let
-      // this test go quiet on exactly the row most likely to be new — and such
-      // a row is a link to a 404 anyway, since /service-areas/[slug] calls
-      // notFound() without one. constants.test.ts asserts every active row has
-      // an entry; this asserts it rather than tolerating its absence.
-      expect(CITY_DATA[area.slug], `${area.slug} has no CITY_DATA entry`).toBeDefined();
-      const rendered = renderedComboLinks(area.slug);
-      const published = publishedComboLinks(area.slug);
-
-      const missing = published.filter((href) => !rendered.includes(href));
-      const extra = rendered.filter((href) => !published.includes(href));
-      if (missing.length) offenders.push(`${area.slug} does not link ${missing.join(', ')}`);
-      // An extra link is worse than a missing one: /services/[service]/[city]
-      // sets dynamicParams = false, so it would be a link to a hard 404.
-      if (extra.length) offenders.push(`${area.slug} links unpublished ${extra.join(', ')}`);
-    }
-
-    expect(offenders, offenders.join('; ')).toEqual([]);
-  }, 15_000);
+  it.each(ALL_SERVICE_AREAS)('renders exactly the published combo links for $slug', (area) => {
+    expect(CITY_DATA[area.slug], area.slug).toBeDefined();
+    expect(renderedComboLinks(area.slug)).toEqual(publishedComboLinks(area.slug));
+  });
 });
 
 describe('CityPageTemplate hero lane', () => {

@@ -77,12 +77,7 @@ export default function PavingHubPage() {
           '@context': 'https://schema.org',
           '@type': 'Service',
           serviceType: 'Asphalt Paving',
-          provider: {
-            '@type': 'GeneralContractor',
-            name: BUSINESS.name,
-            url: BUSINESS.url,
-            telephone: BUSINESS.phone,
-          },
+          provider: { '@id': `${BUSINESS.url}/#business` },
           areaServed: ['West Virginia', 'Maryland', 'Virginia'],
           description:
             'Asphalt paving, driveways, parking lots, sealcoating, asphalt repair, and commercial paving across the Eastern Panhandle and Mid-Atlantic.',

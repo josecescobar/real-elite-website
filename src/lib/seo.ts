@@ -122,6 +122,9 @@ export type Breadcrumb = { name: string; item: string };
  * the templates previously inlined by hand.
  */
 export function buildBreadcrumbSchema(items: Breadcrumb[]) {
+  for (const crumb of items) {
+    if (!crumb.name?.trim()) throw new Error(`Missing breadcrumb name for ${crumb.item}`);
+  }
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

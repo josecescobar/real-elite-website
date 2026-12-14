@@ -62,7 +62,7 @@ import CityPageTemplate from '@/components/services/CityPageTemplate';
 import { ALL_SERVICE_AREAS, CITY_DATA, areaAncestors } from '@/lib/constants';
 import { CONTENT, splitComboKey } from '@/lib/service-city-content';
 import { getPermitGuide } from '@/lib/permit-guides';
-import { getTownServicePage, canonicalServicePath } from '@/lib/town-service-pages';
+import { getTownServicePage, contractorPath } from '@/lib/town-service-pages';
 
 function expectLink(container: HTMLElement, href: string) {
   const link = container.querySelector(`a[href="${href}"]`);
@@ -115,16 +115,17 @@ describe('SEO round 21 striking-distance pages', () => {
     }
   });
 
-  it('keeps Ashburn kitchen intents distinct, cross-links both pages, and names the service URL as primary', async () => {
+  it('keeps Ashburn kitchen intents distinct, cross-links both pages, and gives the guide its own canonical', async () => {
     const servicePath = '/services/kitchens/ashburn-va';
     const planningPath = '/service-areas/ashburn-va/kitchens';
     const params = Promise.resolve({ slug: 'ashburn-va', service: 'kitchens' });
     const serviceParams = Promise.resolve({ city: 'ashburn-va', service: 'kitchens' });
     const planningMeta = await townMetadata({ params });
     const serviceMeta = await comboMetadata({ params: serviceParams });
+    expect(planningMeta.alternates?.canonical).toBe(`https://www.realelitecontracting.com${planningPath}`);
     expect(planningMeta.title).not.toEqual(serviceMeta.title);
     expect(planningMeta.description).not.toEqual(serviceMeta.description);
-    expect(canonicalServicePath(getTownServicePage('ashburn-va', 'kitchens')!)).toBe(servicePath);
+    expect(contractorPath(getTownServicePage('ashburn-va', 'kitchens')!)).toBe(servicePath);
     const planning = render(await TownPage({ params }));
     const planningH1 = planning.container.querySelector('h1')?.textContent;
     expect(planningH1).toMatch(/Planning/);

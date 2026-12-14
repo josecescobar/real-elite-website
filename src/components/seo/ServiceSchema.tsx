@@ -1,5 +1,5 @@
 import JsonLd from './JsonLd';
-import { BUSINESS } from '@/lib/constants';
+import { BUSINESS, schemaAreaName } from '@/lib/constants';
 
 type Props = {
   serviceType: string;
@@ -26,20 +26,8 @@ export default function ServiceSchema({
     name: serviceTitle,
     serviceType,
     description,
-    provider: {
-      '@type': 'GeneralContractor',
-      name: BUSINESS.name,
-      url: `${BUSINESS.url}/`,
-      telephone: BUSINESS.phoneRaw,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: BUSINESS.address.city,
-        addressRegion: BUSINESS.address.state,
-        postalCode: BUSINESS.address.zip,
-        addressCountry: 'US',
-      },
-    },
-    areaServed: areaServed.map((a) => ({ '@type': 'Place', name: a })),
+    provider: { '@id': `${BUSINESS.url}/#business` },
+    areaServed: areaServed.map((a) => ({ '@type': 'Place', name: schemaAreaName(a) })),
     url: `${BUSINESS.url}/services/${serviceSlug}`,
   };
 

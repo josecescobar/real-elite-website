@@ -9,6 +9,7 @@ import {
   CITY_DATA,
   formatAreaPlace,
   type AreaKind,
+  type AreaState,
 } from '@/lib/constants';
 import PhoneLink from '@/components/analytics/PhoneLink';
 import { buildMetadata } from '@/lib/seo';
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     path: '/service-areas',
     title: `Service Areas | ${BUSINESS.name}`,
     description:
-      'Premium contracting across the WV–MD–VA region. Family-run. Built with military precision.',
+      'Find remodeling and contracting services by town in West Virginia, Virginia, Maryland and Pennsylvania. Check your ZIP code or request a free site visit.',
     keywords: [
       'service areas',
       'Eastern Panhandle',
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
       'Charles Town WV',
       'Hagerstown MD',
       'Frederick MD',
-      'Hagerstown MD',
+      'Chambersburg PA',
       'Winchester VA',
       'Leesburg VA',
       'Ashburn VA',
@@ -41,10 +42,9 @@ export const metadata: Metadata = {
       'WV contractor',
       'MD contractor',
       'VA contractor',
+      'PA contractor',
     ],
   }),
-  description:
-    'Premium remodeling across the Eastern Panhandle, Frederick, Hagerstown, Winchester, Loudoun, Fairfax, Prince William, Montgomery, and Howard.',
 };
 
 /**
@@ -63,7 +63,7 @@ const KIND_ORDER: Record<AreaKind, number> = {
   town: 2,
 };
 
-const areasIn = (state: 'WV' | 'MD' | 'VA') =>
+const areasIn = (state: AreaState) =>
   // Sorted by kind, not just partitioned by it. Splitting non-localities out
   // kept catalog order among them, and the region row is appended last in the
   // catalog — so Virginia listed Loudoun County above its own parent, which is
@@ -99,6 +99,12 @@ const REGIONS = [
       'Loudoun, Fairfax, and Prince William counties, plus Winchester — premium kitchens, lower levels, and outdoor living.',
     cities: areasIn('VA'),
   },
+  {
+    label: 'Pennsylvania',
+    state: 'PA',
+    blurb: 'Home improvement and remodeling for existing homes in Franklin County.',
+    cities: areasIn('PA'),
+  },
 ];
 
 export default function ServiceAreasPage() {
@@ -114,11 +120,11 @@ export default function ServiceAreasPage() {
             <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.05] tracking-tight">
               Premium contracting across
               <br />
-              <span className="text-brand-red">WV, MD &amp; VA.</span>
+              <span className="text-brand-red">WV, VA, MD &amp; PA.</span>
             </h1>
             <p className="text-charcoal-200 text-lg md:text-xl mt-6 leading-relaxed max-w-2xl">
               Headquartered in Martinsburg. Trusted across the Eastern Panhandle, the
-              Cumberland Valley, the Shenandoah Valley, Frederick, Hagerstown, Loudoun County, Fairfax County, Prince William County, Montgomery County, and Howard County.
+              Cumberland Valley, the Shenandoah Valley, Frederick, Hagerstown, Loudoun County, Fairfax County, Prince William County, Montgomery County, Howard County, and Franklin County.
             </p>
           </div>
         </Container>
@@ -186,7 +192,7 @@ export default function ServiceAreasPage() {
             Don&apos;t see your area?
           </h2>
           <p className="text-charcoal-300 mb-8 max-w-2xl mx-auto">
-            We work across the broader WV–MD–VA region. If your project is nearby, we&apos;ll
+            We work in West Virginia, Virginia, Maryland and Pennsylvania. If your project is nearby, we&apos;ll
             tell you upfront whether we&apos;re the right fit — no high-pressure sales calls.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

@@ -25,7 +25,12 @@ export type InvestmentTier = {
   notes?: string;
 };
 
-export type ServiceFAQ = { question: string; answer: string };
+export type ServiceFAQ = {
+  question: string;
+  answer: string;
+  /** Also suitable for town pages without local FAQs, regardless of jurisdiction. */
+  showOnTownPages?: boolean;
+};
 
 export type ServiceData = {
   slug: string;
@@ -175,6 +180,7 @@ export const SERVICE_DATA: Record<string, ServiceData> = {
         answer: PERMITS_ANSWER,
       },
       {
+        showOnTownPages: true,
         question: 'Will my bathroom be unusable during the project?',
         answer:
           "Yes — for the bathroom under renovation. If it's your only bathroom, we work with you on scheduling to compress the downtime. Most homes have a second bathroom, so we plan demo and rough-in around your daily routine.",
@@ -277,6 +283,7 @@ export const SERVICE_DATA: Record<string, ServiceData> = {
           "Yes. We coordinate appliance delivery, install, and inspection. If you've already purchased appliances we work around your timing; otherwise we'll recommend a mix that matches your budget and finishes.",
       },
       {
+        showOnTownPages: true,
         question: 'What cabinetry brands do you work with?',
         answer:
           "We work across the semi-custom and full-custom range — we don't lock you into one brand. We'll discuss your budget, style, and lead-time tolerance on the estimate and recommend the right tier.",
@@ -355,6 +362,7 @@ export const SERVICE_DATA: Record<string, ServiceData> = {
     ],
     faqs: [
       {
+        showOnTownPages: true,
         question: "Is my basement a candidate for finishing?",
         answer:
           "Most basements are, but moisture history matters. We'll do a no-cost assessment before quoting — looking at the perimeter, sump pump performance, any prior water intrusion, and ceiling height. If something needs to be addressed first (drainage, waterproofing, structural), we'll tell you up front.",
@@ -473,6 +481,7 @@ export const SERVICE_DATA: Record<string, ServiceData> = {
           'Most residential roof replacements complete in 1–3 days. Larger or more complex roofs take longer; we give you the timeline before we tear off the first shingle.',
       },
       {
+        showOnTownPages: true,
         question: 'What roofing materials do you use?',
         answer:
           'Architectural shingles and standing-seam metal are options to discuss during your estimate. Warranty coverage depends on the selected product and installation requirements.',
@@ -551,6 +560,7 @@ export const SERVICE_DATA: Record<string, ServiceData> = {
           'Vinyl typically runs $8k–$18k for a full home, fiber cement (James Hardie) $15k–$30k, and stone veneer accents start around $5k for a porch or partial facade. Larger homes and complex elevations push higher.',
       },
       {
+        showOnTownPages: true,
         question: 'What siding materials do you offer?',
         answer:
           'Vinyl, fiber cement (James Hardie and comparable), stone veneer, and wood. Each material has unique benefits — we help you choose based on budget, style, and maintenance preferences.',
@@ -735,6 +745,7 @@ export const SERVICE_DATA: Record<string, ServiceData> = {
           'A pressure-treated deck typically runs $8k–$18k, composite $15k–$35k, and full outdoor living buildouts with pergolas and lighting $35k–$80k+. Free written estimate after a site walk.',
       },
       {
+        showOnTownPages: true,
         question: 'What deck materials do you recommend?',
         answer:
           'For most homeowners in this region we recommend composite — it holds up better to humidity, UV, and freeze-thaw cycles than pressure-treated and requires almost no maintenance. PT remains the right call for budget-tight builds.',
@@ -987,6 +998,7 @@ export const SERVICE_DATA: Record<string, ServiceData> = {
           'Yes — we handle every permit required by your county or municipality, and coordinate inspections from rough-in through final.',
       },
       {
+        showOnTownPages: true,
         question: 'Can I live in my home during a remodel?',
         answer:
           'Most homeowners do. We contain dust, maintain access to essential rooms, and clean up daily. For kitchen and primary-bath work, we plan around your routine.',
@@ -1070,6 +1082,7 @@ export const SERVICE_DATA: Record<string, ServiceData> = {
           'Yes. We coordinate stamped structural drawings, engineering review, and permitting as part of every addition project. You only sign one contract.',
       },
       {
+        showOnTownPages: true,
         question: 'Will my addition look like part of the original house?',
         answer:
           'That\'s the goal on every project. We match rooflines, siding, trim profiles, and interior finishes carefully. Matching can never be 100% on older homes (material weathering, discontinued products), but we get it as close as the materials allow.',

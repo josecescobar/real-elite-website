@@ -8,9 +8,8 @@ import { CONTENT } from '@/lib/service-city-content';
 import { fitTitle, TITLE_MAX } from '@/lib/seo';
 import {
   TOWN_SERVICE_PAGES,
-  canonicalServicePath,
+  contractorPath,
   collectTownServiceText,
-  includedInSitemap,
   townServiceComboKey,
   townServicePath,
 } from '@/lib/town-service-pages';
@@ -27,23 +26,24 @@ describe('town-by-service pages', () => {
     expect(TOWN_SERVICE_PAGES.map(townServicePath)).toEqual(EXPECTED_PATHS);
   });
 
-  it('keeps one canonical per intent, the existing service URL, and leaves the town URL out of the sitemap', () => {
-    const canonicals = [
+  it('keeps separate contractor destinations and includes planning guides in the sitemap', () => {
+    const contractors = [
       '/services/basements/ashburn-va',
       '/services/kitchens/ashburn-va',
       '/services/basements/leesburg-va',
       '/services/kitchens/leesburg-va',
     ];
-    expect(TOWN_SERVICE_PAGES.map(canonicalServicePath)).toEqual(canonicals);
-    expect(new Set(canonicals).size).toBe(TOWN_SERVICE_PAGES.length);
+    expect(TOWN_SERVICE_PAGES.map(contractorPath)).toEqual(contractors);
+    expect(new Set(contractors).size).toBe(TOWN_SERVICE_PAGES.length);
     for (const page of TOWN_SERVICE_PAGES) {
-      expect(canonicalServicePath(page)).not.toBe(townServicePath(page));
-      expect(includedInSitemap(page)).toBe(false);
+      expect(contractorPath(page)).not.toBe(townServicePath(page));
+      expect(page.title).toMatch(/Budget Guide/);
+      expect(page.h1).toMatch(/Planning/);
     }
 
     const sitemapConfig = fs.readFileSync(path.join(process.cwd(), 'next-sitemap.config.js'), 'utf8');
     for (const townPath of EXPECTED_PATHS) {
-      expect(sitemapConfig, townPath).toContain(`'${townPath}'`);
+      expect(sitemapConfig, townPath).not.toContain(`'${townPath}'`);
     }
   });
 

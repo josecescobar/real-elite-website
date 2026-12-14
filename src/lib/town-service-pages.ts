@@ -7,13 +7,12 @@
  * - cost-guide excerpts (the matching blog post)
  * - which service-page FAQs to repeat
  *
- * The route template reads the town blurb from CITY_DATA, the permit prose
- * from CONTENT, and the scope list from SERVICE_DATA. Do not add prices,
+ * The route template reads the town blurb from CITY_DATA, the scope list from SERVICE_DATA. Do not add prices,
  * timelines, headcount, awards, or years in business here.
  */
 
 import { CITY_DATA, ALL_SERVICE_AREAS, type ServiceArea } from '@/lib/constants';
-import { CONTENT, type FeaturedServiceSlug, type ComboCitySlug } from '@/lib/service-city-content';
+import type { FeaturedServiceSlug, ComboCitySlug } from '@/lib/service-city-content';
 import { SERVICE_DATA, type ServiceFAQ } from '@/lib/services-data';
 import type { ConsultationProjectType } from '@/lib/cta-intent';
 
@@ -43,8 +42,8 @@ export type TownServicePage = {
   costGuideSlug: string;
   costGuideLabel: string;
   /** Local planning copy when this page answers a different intent from the service page. */
-  planningParagraphs?: readonly string[];
-  serviceLinkLabel?: string;
+  planningParagraphs: readonly string[];
+  serviceLinkLabel: string;
 };
 
 const BASEMENT_GUIDE = 'basement-remodeling-cost-ashburn-leesburg-2026';
@@ -88,10 +87,15 @@ export const TOWN_SERVICE_PAGES: readonly TownServicePage[] = [
   {
     townSlug: 'ashburn-va',
     serviceSlug: 'basements',
-    h1: 'Basement Remodeling in Ashburn, VA',
-    title: 'Basement Remodeling in Ashburn, VA | Real Elite',
+    h1: 'Planning a Basement Remodel in Ashburn, VA',
+    title: 'Ashburn, VA Basement Remodel Budget Guide | Real Elite',
     description:
-      'Basement remodeling in Ashburn, VA. LandMARC permits, HOA review when an egress opening is cut, and a finished lower level when the plan allows.',
+      'Plan an Ashburn basement budget around the rooms you want. Compare published ranges and check moisture, window wells and HOA review before requesting bids.',
+    serviceLinkLabel: 'Basement remodeling in Ashburn and free estimates',
+    planningParagraphs: [
+      'Sketch the family room first, then mark any proposed bath or bedroom. Ask for separate estimates for the open space, plumbing and new exterior openings so you can see what each room adds.',
+      'In Ashburn, note any signs of water and measure the height below ducts and beams. If a bedroom needs a new window well, flag that exterior change for your HOA and include it in the plans for Loudoun County.',
+    ],
     serviceFaqQuestions: BASEMENT_SERVICE_FAQS,
     costParagraphs: [BASEMENT_RANGES, BASEMENT_ELECTRICAL],
     guideFaqs: [
@@ -108,9 +112,9 @@ export const TOWN_SERVICE_PAGES: readonly TownServicePage[] = [
     townSlug: 'ashburn-va',
     serviceSlug: 'kitchens',
     h1: 'Planning a Kitchen Remodel in Ashburn, VA',
-    title: 'Ashburn VA Kitchen Remodel Planning & Budget | Real Elite',
+    title: 'Ashburn, VA Kitchen Remodel Budget Guide | Real Elite',
     description:
-      'Plan an Ashburn kitchen remodel with published budget references, LandMARC permit questions, and HOA checks before requesting a measured project scope.',
+      'Budget for an Ashburn kitchen remodel. Compare cabinet and counter choices, see published cost ranges and check LandMARC and HOA steps for layout changes.',
     serviceFaqQuestions: KITCHEN_SERVICE_FAQS,
     costParagraphs: [KITCHEN_RANGES, KITCHEN_PERMITS_ASHBURN],
     guideFaqs: [
@@ -122,7 +126,7 @@ export const TOWN_SERVICE_PAGES: readonly TownServicePage[] = [
     ],
     costGuideSlug: KITCHEN_GUIDE,
     costGuideLabel: 'Kitchen remodel cost in Loudoun County',
-    serviceLinkLabel: 'Kitchen remodeling in Ashburn: scope and free estimate',
+    serviceLinkLabel: 'Kitchen remodeling in Ashburn and free estimates',
     planningParagraphs: [
       'Planning an Ashburn kitchen starts with three lists: what stays, what moves, and what changes outside. Cabinet and counter selections belong on the first pass, alongside any proposed wall opening or sink relocation.',
       'For Brambleton, Broadlands, One Loudoun, Ashburn Farm, or Belmont Greene, identify the association before proposing a window change. Ashburn uses Loudoun County’s LandMARC process, while an association decision remains a separate approval.',
@@ -132,10 +136,15 @@ export const TOWN_SERVICE_PAGES: readonly TownServicePage[] = [
   {
     townSlug: 'leesburg-va',
     serviceSlug: 'basements',
-    h1: 'Basement Remodeling in Leesburg, VA',
-    title: 'Basement Remodeling in Leesburg, VA | Real Elite',
+    h1: 'Planning a Basement Remodel in Leesburg, VA',
+    title: 'Leesburg, VA Basement Remodel Budget Guide | Real Elite',
     description:
-      'Basement remodeling in Leesburg, VA. Inside town limits, town zoning is approved before Loudoun County issues the building permit.',
+      'Build a Leesburg basement budget by comparing an open family room with a bedroom or bath. Check town boundaries and window options before you price the work.',
+    serviceLinkLabel: 'Basement remodeling in Leesburg and free estimates',
+    planningParagraphs: [
+      'Start with the parcel. A Leesburg mailing address can fall outside town limits. Confirm which zoning office handles the property before including application costs in your budget.',
+      'Mark existing windows and plumbing on a sketch. Compare the cost of keeping the space open with adding a bedroom or bath. Ask each bidder to list any window well, drainage and plumbing work separately.',
+    ],
     serviceFaqQuestions: BASEMENT_SERVICE_FAQS,
     costParagraphs: [BASEMENT_RANGES, BASEMENT_ELECTRICAL],
     guideFaqs: [
@@ -156,10 +165,15 @@ export const TOWN_SERVICE_PAGES: readonly TownServicePage[] = [
   {
     townSlug: 'leesburg-va',
     serviceSlug: 'kitchens',
-    h1: 'Kitchen Renovation in Leesburg, VA',
-    title: 'Kitchen Renovation in Leesburg, VA | Real Elite',
+    h1: 'Planning a Kitchen Remodel in Leesburg, VA',
+    title: 'Leesburg, VA Kitchen Remodel Budget Guide | Real Elite',
     description:
-      'Kitchen renovation in Leesburg, VA. Layout, cabinetry, and counters. Inside town limits, town zoning comes before the county building permit.',
+      'Plan a Leesburg kitchen remodel with a cabinet and layout checklist, published budget ranges and local permit questions to ask before comparing estimates.',
+    serviceLinkLabel: 'Kitchen remodeling in Leesburg and free estimates',
+    planningParagraphs: [
+      'Price two layouts on the same cabinet and counter allowance. Keep the sink and walls in place on the first sketch. On the second, mark each moved fixture or wall so the bids show what the new layout costs.',
+      'For a house inside Leesburg town limits, account for town zoning before the county building permit. Ask whether a proposed opening needs structural drawings and whether a window change needs association review.',
+    ],
     serviceFaqQuestions: KITCHEN_SERVICE_FAQS,
     costParagraphs: [KITCHEN_RANGES, KITCHEN_PERMITS_LEESBURG],
     guideFaqs: [
@@ -183,24 +197,11 @@ export function townServicePath(page: Pick<TownServicePage, 'townSlug' | 'servic
   return `/service-areas/${page.townSlug}/${page.serviceSlug}`;
 }
 
-/**
- * The indexed URL for this intent. The town-first page repeats the service-city
- * permit copy, the service scope list, and excerpts from the cost guide, so it
- * is not a separate document. It stays an alternate of the service-by-town page
- * that already exists: no self-canonical, and no sitemap entry. Inbound links
- * from the town page, the service page, and the cost guide still point here.
- */
-export function canonicalServicePath(
+/** Matching contractor page, separate from the planning guide. */
+export function contractorPath(
   page: Pick<TownServicePage, 'townSlug' | 'serviceSlug'>
 ): string {
   return `/services/${page.serviceSlug}/${page.townSlug}`;
-}
-
-/** Town-first URLs stay reachable and are omitted from the sitemap. */
-export function includedInSitemap(
-  _page: Pick<TownServicePage, 'townSlug' | 'serviceSlug'>
-): boolean {
-  return false;
 }
 
 export function townServiceComboKey(
@@ -246,7 +247,6 @@ export function serviceFaqsFor(page: TownServicePage): ServiceFAQ[] {
 
 /** Every sentence this URL adds or repeats, for the claims guard. */
 export function collectTownServiceText(page: TownServicePage): string {
-  const combo = CONTENT[townServiceComboKey(page)];
   const town = CITY_DATA[page.townSlug];
   const service = SERVICE_DATA[page.serviceSlug];
   const faqs = [...serviceFaqsFor(page), ...page.guideFaqs];
@@ -256,7 +256,8 @@ export function collectTownServiceText(page: TownServicePage): string {
     page.description,
     town?.description ?? '',
     ...(town?.neighborhoods ?? []),
-    ...(page.planningParagraphs ?? combo?.paragraphs ?? []),
+    ...page.planningParagraphs,
+    page.serviceLinkLabel,
     service?.scope.title ?? '',
     ...(service?.scope.items ?? []),
     ...page.costParagraphs,

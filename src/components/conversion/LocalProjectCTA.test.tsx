@@ -76,11 +76,18 @@ function expectCta(container: HTMLElement, data: LocalProjectCtaData, label: str
   const cta = blocks[0];
 
   expect(cta.textContent, label).toContain(
-    `Planning this project in ${data.areaLabel}? The first site visit is free.`,
+    `Free site visit in ${data.areaLabel}`,
   );
   expect(cta.querySelector(`a[href="${TEL}"]`), `${label}: tel link`).toBeTruthy();
   expect(cta.querySelector(`a[href="${LOCAL_CTA_FORM_HREF}"]`), `${label}: form link`).toBeTruthy();
 
+  for (const group of data.serviceGroups ?? []) {
+    expect(group.links.length, group.place).toBeGreaterThan(0);
+    for (const { href } of group.links) {
+      expect(KNOWN_ROUTES.has(href), href).toBe(true);
+      expect(cta.querySelector(`details a[href="${href}"]`), href).toBeTruthy();
+    }
+  }
   const context = cta.querySelector('a[data-local-cta-context]');
   const href = context?.getAttribute('href') ?? '';
   expect(KNOWN_ROUTES.has(href), `${label}: contextual link ${href}`).toBe(true);
@@ -148,7 +155,11 @@ describe('LocalProjectCTA on blog posts', () => {
     for (const meta of posts) {
       const post = getPostBySlug(meta.slug)!;
       const { container, unmount } = render(<GuideTemplate post={post} />);
-      expectCta(container, localCtaForPost(post), post.slug);
+      const data = localCtaForPost(post);
+      expectCta(container, data, post.slug);
+      if (post.typeSlug === 'permit-guide') {
+        expect(data.serviceGroups?.length, post.slug).toBeGreaterThan(0);
+      }
 
       // Above the article body, so it is the first CTA a reader meets.
       const cta = container.querySelector('[data-local-project-cta]')!;

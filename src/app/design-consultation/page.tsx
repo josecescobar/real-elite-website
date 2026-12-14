@@ -10,7 +10,7 @@ import {
   Phone,
   ShieldCheck,
 } from 'lucide-react';
-import { BUSINESS } from '@/lib/constants';
+import { BUSINESS, STATE_NAMES } from '@/lib/constants';
 import { CONSULTATION_THRESHOLD_LABEL } from '@/lib/investment-guide';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
@@ -108,13 +108,8 @@ export default function DesignConsultationPage() {
           '@context': 'https://schema.org',
           '@type': 'Service',
           name: 'Design-Build Consultation',
-          provider: {
-            '@type': 'GeneralContractor',
-            name: BUSINESS.name,
-            url: BUSINESS.url,
-            telephone: BUSINESS.phone,
-          },
-          areaServed: ['West Virginia', 'Virginia', 'Maryland', 'Nearby Pennsylvania'],
+          provider: { '@id': `${BUSINESS.url}/#business` },
+          areaServed: Object.values(STATE_NAMES),
           description:
             'Design-build consultation for kitchens, primary suites, lower levels, additions and outdoor living in West Virginia, Virginia, Maryland and nearby Pennsylvania.',
         }}
