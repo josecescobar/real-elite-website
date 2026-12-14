@@ -19,10 +19,11 @@ export default function Header() {
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const megaHovered = useRef(false);
 
   // Close the mobile menu whenever the route changes. The "Design-Build"
-  // parent link deliberately leaves the menu open on tap, so without this the
-  // drawer stayed over the new page. Adjusted during render (not in an
+  // drawer can also remain open during navigation initiated elsewhere.
+  // Adjusted during render (not in an
   // effect) so the closed menu lands in the same commit as the new route.
   const [megaDismissed, setMegaDismissed] = useState(false);
   const [menuPathname, setMenuPathname] = useState(pathname);
@@ -110,13 +111,17 @@ export default function Header() {
                 onBlur={
                   hasMegaMenu
                     ? (e) => {
-                        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                        if (!e.currentTarget.contains(e.relatedTarget as Node | null) && !megaHovered.current) {
                           setMegaDismissed(false);
                         }
                       }
                     : undefined
                 }
-                onMouseLeave={hasMegaMenu ? () => setMegaDismissed(false) : undefined}
+                onMouseEnter={hasMegaMenu ? () => { megaHovered.current = true; } : undefined}
+                onMouseLeave={hasMegaMenu ? (e) => {
+                  megaHovered.current = false;
+                  if (!e.currentTarget.contains(document.activeElement)) setMegaDismissed(false);
+                } : undefined}
               >
                 <Link
                   href={link.href}
@@ -205,9 +210,7 @@ export default function Header() {
                     <Link
                       href={link.href}
                       className="py-3 font-heading text-lg text-navy-800 hover:text-brand-red transition-colors flex-1"
-                      onClick={() => {
-                        if (!hasMegaMenu) setIsMobileMenuOpen(false);
-                      }}
+                      onClick={() => setIsMobileMenuOpen(false)}
                     >
                       {link.label}
                     </Link>

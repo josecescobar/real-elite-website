@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Header from './Header';
 
@@ -31,7 +31,7 @@ vi.mock('@/lib/analytics', () => ({
 }));
 
 vi.mock('./MegaMenu', () => ({
-  default: () => <div data-testid="mega-menu">MegaMenu</div>,
+  default: ({ forceClosed }: { forceClosed: boolean }) => <div data-testid="mega-menu" data-closed={String(forceClosed)}>MegaMenu</div>,
 }));
 
 vi.mock('@/lib/constants', () => ({
@@ -122,6 +122,23 @@ describe('Header', () => {
     expect(document.activeElement).toBe(trigger);
   });
 
+  it('keeps the menu dismissed until both pointer and focus leave', async () => {
+    const user = userEvent.setup();
+    render(<Header />);
+    const trigger = screen.getByRole('navigation', { name: 'Primary' }).querySelector('a')!;
+    const wrapper = trigger.parentElement!;
+    fireEvent.mouseEnter(wrapper);
+    trigger.focus();
+    await user.keyboard('{Escape}');
+    fireEvent.mouseLeave(wrapper);
+    expect(screen.getByTestId('mega-menu')).toHaveAttribute('data-closed', 'true');
+    fireEvent.mouseEnter(wrapper);
+    screen.getByRole('link', { name: /portfolio/i }).focus();
+    expect(screen.getByTestId('mega-menu')).toHaveAttribute('data-closed', 'true');
+    fireEvent.mouseLeave(wrapper);
+    expect(screen.getByTestId('mega-menu')).toHaveAttribute('data-closed', 'false');
+  });
+
   it('renders phone call link', () => {
     render(<Header />);
     const callLinks = screen.getAllByRole('link', { name: /call|534-5515/i });
@@ -192,6 +209,16 @@ describe('Header', () => {
       await user.click(aboutLinks[aboutLinks.length - 1]);
 
       expect(screen.getByTestId('menu-icon')).toBeInTheDocument();
+    });
+
+    it('closes the drawer when the Design-Build link points to the current page', async () => {
+      navigation.pathname = '/services';
+      const user = userEvent.setup();
+      render(<Header />);
+      await user.click(screen.getByLabelText(/open menu/i));
+      const mobileNav = screen.getByRole('navigation', { name: 'Primary (mobile)' });
+      await user.click(mobileNav.querySelector('a[href="/services"]')!);
+      expect(screen.getByLabelText(/open menu/i)).toHaveAttribute('aria-expanded', 'false');
     });
 
     it('expands the design-build submenu in the mobile menu', async () => {
