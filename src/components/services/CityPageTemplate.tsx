@@ -108,7 +108,11 @@ export default function CityPageTemplate({ city, data }: Props) {
   const [heroHead, heroTail] = heroLines(city);
 
   // Shared trust copy uses credentials supplied in REA-55.
-  const trustPoints = [
+  const isFauquierHub = city.slug === 'fauquier-county-va';
+  const trustPoints = isFauquierHub ? [
+    'Design-build planning for kitchens, primary suites, basements, additions and decks.',
+    'Start with a free site visit to discuss your remodel.',
+  ] : [
     'Family-run remodeling and exterior contracting.',
     city.state === 'MD'
       ? mdServingLine(city.city)
@@ -132,7 +136,7 @@ export default function CityPageTemplate({ city, data }: Props) {
   const otherServices = SERVICES.filter(
     (s) => !data.marketEmphasis.includes(s.slug)
   );
-  const orderedServices = [...emphasized, ...otherServices];
+  const orderedServices = isFauquierHub ? emphasized : [...emphasized, ...otherServices];
   const [heroService, ...restServices] = orderedServices;
 
   // Localized guide cross-links: surface this city's own jurisdiction permit
@@ -197,11 +201,15 @@ export default function CityPageTemplate({ city, data }: Props) {
     },
     {
       question: `What services does Real Elite offer in ${city.city}?`,
-      answer: `In ${city.city} we focus on ${data.marketEmphasis.slice(0, 5).map((s) => SERVICES.find((sv) => sv.slug === s)?.title ?? s).join(', ')}, plus general remodeling, additions, and exterior repairs. Our work is family-run and built with military precision.`,
+      answer: isFauquierHub
+        ? 'Fauquier homeowners can plan kitchens, primary suites, finished basements, additions and decks with Real Elite.'
+        : `In ${city.city} we focus on ${data.marketEmphasis.slice(0, 5).map((s) => SERVICES.find((sv) => sv.slug === s)?.title ?? s).join(', ')}, plus general remodeling, additions, and exterior repairs. Our work is family-run and built with military precision.`,
     },
     {
       question: `How fast can I get a quote in ${city.city}?`,
-      answer: `For roofing, our AI Instant Roof Quote returns a ballpark price from your address in about 60 seconds — no ladder, no appointment. For other services, a project lead follows up after reviewing your request with a free written estimate.${quotePromise}`,
+      answer: isFauquierHub
+        ? 'Begin your Fauquier remodel with a free first site visit to discuss the project.'
+        : `For roofing, our AI Instant Roof Quote returns a ballpark price from your address in about 60 seconds — no ladder, no appointment. For other services, a project lead follows up after reviewing your request with a free written estimate.${quotePromise}`,
     },
     {
       question: `Who runs Real Elite Contracting?`,
@@ -426,7 +434,7 @@ export default function CityPageTemplate({ city, data }: Props) {
                   ))}
                 </div>
 
-                <details className="mt-5 group">
+                {!isFauquierHub && <details className="mt-5 group">
                   <summary className="cursor-pointer text-sm font-semibold text-charcoal-700 hover:text-navy-800 list-none flex items-center gap-2">
                     <span className="inline-block w-4 h-4 rounded-full border-2 border-charcoal-400 flex-shrink-0 relative">
                       <span className="absolute inset-0 flex items-center justify-center text-charcoal-600 text-xs group-open:rotate-45 transition-transform">+</span>
@@ -453,7 +461,7 @@ export default function CityPageTemplate({ city, data }: Props) {
                       </Link>
                     ))}
                   </div>
-                </details>
+                </details>}
               </div>
 
               {data.relatedLinks && (

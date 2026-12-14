@@ -479,6 +479,7 @@ export const SERVICE_AREA_CATALOG: readonly ServiceArea[] = [
    * from the 2026-09-29 research, as two separate CDPs.
    */
   { slug: 'fairfax-county-va', city: 'Fairfax County', state: 'VA', kind: 'county', market: 'premium', status: 'active', parent: 'northern-virginia', legacyTiers: [] },
+  { slug: 'fauquier-county-va', city: 'Fauquier County', state: 'VA', kind: 'county', market: 'premium', status: 'active', parent: 'northern-virginia', legacyTiers: [] },
   { slug: 'prince-william-county-va', city: 'Prince William County', state: 'VA', kind: 'county', market: 'premium', status: 'active', parent: 'northern-virginia', legacyTiers: [] },
   { slug: 'oakton-va', city: 'Oakton', state: 'VA', kind: 'town', market: 'premium', status: 'active', parent: 'fairfax-county-va', legacyTiers: [] },
   { slug: 'dunn-loring-va', city: 'Dunn Loring', state: 'VA', kind: 'town', market: 'premium', status: 'active', parent: 'fairfax-county-va', legacyTiers: [] },
@@ -495,7 +496,7 @@ export const SERVICE_AREA_CATALOG: readonly ServiceArea[] = [
    * Jose checked are in the block after Pennsylvania.
    * Berryville, The Plains, Upperville, and Marshall publish as of 2026-10-09.
    * Stephens City and Middletown stay staged until their permit process is verified.
-   * Fauquier and Clarke towns stay unparented: there is no county row yet.
+   * Clarke towns stay unparented; the Fauquier hub now parents its four towns.
    */
   { slug: 'springfield-va', city: 'Springfield', state: 'VA', kind: 'town', market: 'premium', status: 'active', parent: 'fairfax-county-va', legacyTiers: [] },
   // Staged: herndon-va.gov returned 403, so the town permit process is unverified.
@@ -510,11 +511,11 @@ export const SERVICE_AREA_CATALOG: readonly ServiceArea[] = [
   { slug: 'manassas-va', city: 'Manassas', state: 'VA', kind: 'city', market: 'premium', status: 'active', parent: 'northern-virginia', legacyTiers: [] },
   { slug: 'lake-ridge-va', city: 'Lake Ridge', state: 'VA', kind: 'town', market: 'premium', status: 'active', parent: 'prince-william-county-va', legacyTiers: [] },
   { slug: 'woodbridge-va', city: 'Woodbridge', state: 'VA', kind: 'town', market: 'premium', status: 'active', parent: 'prince-william-county-va', legacyTiers: [] },
-  { slug: 'warrenton-va', city: 'Warrenton', state: 'VA', kind: 'town', market: 'premium', status: 'active', legacyTiers: [] },
+  { slug: 'warrenton-va', city: 'Warrenton', state: 'VA', kind: 'town', market: 'premium', status: 'active', parent: 'fauquier-county-va', legacyTiers: [] },
   { slug: 'berryville-va', city: 'Berryville', state: 'VA', kind: 'town', market: 'premium', status: 'active', legacyTiers: [] },
-  { slug: 'the-plains-va', city: 'The Plains', state: 'VA', kind: 'town', market: 'premium', status: 'active', legacyTiers: [] },
-  { slug: 'upperville-va', city: 'Upperville', state: 'VA', kind: 'town', market: 'premium', status: 'active', legacyTiers: [] },
-  { slug: 'marshall-va', city: 'Marshall', state: 'VA', kind: 'town', market: 'premium', status: 'active', legacyTiers: [] },
+  { slug: 'the-plains-va', city: 'The Plains', state: 'VA', kind: 'town', market: 'premium', status: 'active', parent: 'fauquier-county-va', legacyTiers: [] },
+  { slug: 'upperville-va', city: 'Upperville', state: 'VA', kind: 'town', market: 'premium', status: 'active', parent: 'fauquier-county-va', legacyTiers: [] },
+  { slug: 'marshall-va', city: 'Marshall', state: 'VA', kind: 'town', market: 'premium', status: 'active', parent: 'fauquier-county-va', legacyTiers: [] },
   // Staged: town site and Frederick County VA building pages were unread.
   { slug: 'stephens-city-va', city: 'Stephens City', state: 'VA', kind: 'town', market: 'home', status: 'staged', legacyTiers: [] },
   // Staged: the town zoning form is not a verified building-permit process.
@@ -1439,6 +1440,15 @@ export const CITY_DATA: Record<string, CityDataEntry> = {
   },
 
   /* ---------- Prince William County + Fairfax towns added 2026-09-27 ---------- */
+  // Sources: the existing Fauquier permit guide and the four town entries below.
+  'fauquier-county-va': {
+    seoTitle: 'Fauquier County VA Design-Build Remodeling | Real Elite',
+    seoDescription: 'Plan kitchens, primary suites, basements, additions and decks in Fauquier County, VA. Local permit guidance and a free first site visit.',
+    description:
+      'Plan a Fauquier County kitchen, primary suite, finished basement, addition or deck with Real Elite. Explore Warrenton, Marshall, The Plains and Upperville below to understand the setting for your remodel. Before developing the scope, identify the parcel jurisdiction: a mailing address alone does not establish town boundaries. Warrenton operates a town building and zoning process, while county parcels go through Fauquier Community Development. In The Plains, town zoning approval comes before county building review, and improvements within the town historic district require Architectural Review Board approval. Marshall and Upperville use the county permit office. The Fauquier permit guide brings the county and Warrenton paths together for the next planning conversation.',
+    neighborhoods: ['Warrenton', 'Marshall', 'The Plains', 'Upperville'],
+    marketEmphasis: ['kitchens', 'bathrooms', 'basements', 'additions', 'decks'],
+  },
   'prince-william-county-va': {
     description:
       "Western Prince William County runs, along I-66, Route 15, and Route 28. Haymarket, Gainesville, and Bristow are mostly 1990s through 2010s houses in planned communities on public water and sewer. Those communities also require HOA architectural review. A county permit is not HOA approval. Nokesville is more acreage, and many of those lots are on well and septic. Building permits are issued by the Prince William County Department of Development Services. Haymarket is an incorporated town: since January 15, 2018 the county issues the building permit, and the town still requires zoning approval first. A bedroom addition on a well-and-septic lot needs Prince William Health District approval before the building permit. The drive from Martinsburg is Route 9 to Leesburg, then Route 15 south, or Route 7 to Route 28 and I-66 west. We work across 20169 Haymarket, 20155 Gainesville, 20136 Bristow, 20181 Nokesville, and 20143 Catharpin. ZIP 20112 uses a Manassas mailing address on the county side of the independent city.",
@@ -3159,9 +3169,11 @@ export function areaRegionLabel(area: ServiceArea): string {
   if (area.slug === 'prince-william-county-va' || area.parent === 'prince-william-county-va') {
     return 'Prince William County area';
   }
-  // No Fauquier or Clarke county row yet. These towns must not inherit
+  // Fauquier county and its towns must not inherit
   // "Northern Virginia" or the Shenandoah label.
   if (
+    area.slug === 'fauquier-county-va' ||
+    area.parent === 'fauquier-county-va' ||
     area.slug === 'warrenton-va' ||
     area.slug === 'the-plains-va' ||
     area.slug === 'upperville-va' ||

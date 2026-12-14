@@ -144,7 +144,7 @@ describe('SERVICE_AREA_CATALOG derived views', () => {
     ];
     // Fairfax and Prince William rows added 2026-09-27. Empty legacyTiers.
     const FAIRFAX_PWC_2026_09_27 = [
-      'fairfax-county-va', 'prince-william-county-va',
+      'fairfax-county-va', 'fauquier-county-va', 'prince-william-county-va',
       'oakton-va', 'dunn-loring-va', 'fort-hunt-va',
       'haymarket-va', 'gainesville-va', 'bristow-va', 'nokesville-va',
     ];
@@ -291,6 +291,7 @@ describe('SERVICE_AREA_CATALOG derived views', () => {
         'south-riding-va',
         'sterling-va',
         'fairfax-county-va',
+        'fauquier-county-va',
         'prince-william-county-va',
         'oakton-va',
         'dunn-loring-va',
@@ -857,11 +858,12 @@ describe('the Northern Virginia region row', () => {
     expect(formatAreaPlace(getServiceArea('loudoun-county-va')!)).toBe('Loudoun County, VA');
   });
 
-  it('holds Alexandria and the three county hubs directly', () => {
+  it('holds Alexandria and the four county hubs directly', () => {
     expect(childAreasOf('northern-virginia').map((a) => a.slug)).toEqual([
       'alexandria-va',
       'loudoun-county-va',
       'fairfax-county-va',
+      'fauquier-county-va',
       'prince-william-county-va',
       'falls-church-va',
       'fairfax-va',
@@ -1108,5 +1110,17 @@ describe('JSON-LD areaServed lists', () => {
   it('covers all four states on the site-wide GeneralContractor schema', () => {
     const states = new Set(GENERAL_CONTRACTOR_AREA_SERVED.map((label) => label.slice(-2)));
     expect([...states].sort()).toEqual(['MD', 'PA', 'VA', 'WV']);
+  });
+});
+
+describe('Fauquier County hub', () => {
+  it('parents exactly the four requested towns in the premium county', () => {
+    const county = getServiceArea('fauquier-county-va')!;
+    expect(county).toMatchObject({ kind: 'county', market: 'premium', parent: 'northern-virginia' });
+    expect(childAreasOf(county.slug).map((a) => a.slug).sort()).toEqual(
+      ['marshall-va', 'the-plains-va', 'upperville-va', 'warrenton-va'],
+    );
+    expect(areaHeroLane(county)).toBe('consultation');
+    expect(areaRegionLabel(county)).toBe('Fauquier County area');
   });
 });

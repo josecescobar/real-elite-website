@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { DESIGN_BUILD_MENU } from '@/lib/navigation';
+import { usePathname } from 'next/navigation';
+import { designBuildMenuForPath } from '@/lib/navigation';
 
 /**
  * Desktop-only Design-Build mega-menu.
@@ -20,7 +21,7 @@ import { DESIGN_BUILD_MENU } from '@/lib/navigation';
  * descriptions; the exterior/repair and planning columns are compact.
  */
 export default function ServicesMegaMenu() {
-  const [signature, ...secondary] = DESIGN_BUILD_MENU;
+  const [signature, ...secondary] = designBuildMenuForPath(usePathname());
 
   return (
     <nav
