@@ -111,6 +111,7 @@ export async function openBookingModal(target: BookingTarget): Promise<void> {
 type Props = {
   surface?: keyof typeof SURFACE_CLASS;
   caption?: string;
+  onClick?: () => void;
   className?: string;
 };
 
@@ -118,6 +119,7 @@ export default function BookEstimateVisitButton({
   surface = 'light',
   caption,
   className = '',
+  onClick,
 }: Props) {
   const target = parseBookingUrl(bookingUrlFromEnv());
   const [error, setError] = useState<string | null>(null);
@@ -129,6 +131,7 @@ export default function BookEstimateVisitButton({
       type="button"
       aria-haspopup="dialog"
       onClick={() => {
+        onClick?.();
         setError(null);
         void openBookingModal(target).catch(() => {
           setError('The booking calendar did not open. Call or use the estimate form.');

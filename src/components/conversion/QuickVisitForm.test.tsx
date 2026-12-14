@@ -3,13 +3,15 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import QuickVisitForm from './QuickVisitForm';
 import { trackEvent } from '@/lib/analytics';
 
+const { cal } = vi.hoisted(() => ({ cal: vi.fn() }));
+vi.mock('@real-elite/cal-embed', () => ({ getCalApi: vi.fn(async () => cal) }));
 vi.mock('@/lib/analytics', () => ({ trackEvent: vi.fn() }));
 vi.mock('@/lib/attribution', () => ({ attributionPayload: () => ({ landingPath: '/services/kitchens/potomac-md' }) }));
 vi.mock('@/components/shared/TurnstileWidget', () => ({
   default: ({ onToken, resetSignal }: { onToken: (token: string) => void; resetSignal: number }) => <button type="button" onClick={() => onToken('test-token')}>Verify {resetSignal}</button>,
   turnstilePayload: (token: string) => ({ turnstileToken: token }),
 }));
-afterEach(() => { vi.unstubAllGlobals(); vi.clearAllMocks(); });
+afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.clearAllMocks(); });
 
 function fill() {
   fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Test visitor' } });
@@ -18,6 +20,24 @@ function fill() {
 }
 
 describe('QuickVisitForm', () => {
+  it.each([false, true])('preserves the success state and gates booking (enabled=%s)', async (enabled) => {
+    vi.stubEnv('NEXT_PUBLIC_BOOKING_URL', enabled ? 'https://booking.example.com/real-elite/free-estimate-visit' : undefined);
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{}')));
+    const { container } = render(<QuickVisitForm initialService="kitchens" />);
+    fill();
+    fireEvent.submit(container.querySelector('form')!);
+    const status = await screen.findByRole('status');
+    if (!enabled) {
+      expect(status.innerHTML.replace(/tel:[^"<]+/g, 'tel:…5515')).toMatchSnapshot();
+      expect(screen.queryByRole('button', { name: 'Book a free estimate visit' })).toBeNull();
+    } else {
+      vi.mocked(trackEvent).mockClear();
+      fireEvent.click(screen.getByRole('button', { name: 'Book a free estimate visit' }));
+      await waitFor(() => expect(cal).toHaveBeenCalledWith('modal', expect.anything()));
+      expect(trackEvent).toHaveBeenCalledExactlyOnceWith('post_lead_click', { action: 'booking' });
+    }
+    expect(screen.getByRole('link', { name: 'Call Real Elite' })).toHaveAttribute('href', expect.stringMatching(/5515$/));
+  });
   it('submits four fields with verification, unchecked consent and attribution; counts the lead once', async () => {
     let resolve!: (value: Response) => void;
     const fetchMock = vi.fn().mockImplementation(() => new Promise<Response>((done) => { resolve = done; }));
