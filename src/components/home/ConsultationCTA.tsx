@@ -5,6 +5,7 @@ import Reveal from '@/components/shared/Reveal';
 import { BUSINESS } from '@/lib/constants';
 import TrackedLink from '@/components/analytics/TrackedLink';
 import PhoneLink from '@/components/analytics/PhoneLink';
+import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
 
 /**
  * The closing door. One primary action (design consultation) and a quiet
@@ -65,6 +66,11 @@ export default function ConsultationCTA() {
               Request a standard estimate
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
+            <BookEstimateVisitButton
+              surface="navy"
+              caption="Or pick a time for a free site visit."
+              className="mt-6"
+            />
           </Reveal>
         </div>
       </Container>
