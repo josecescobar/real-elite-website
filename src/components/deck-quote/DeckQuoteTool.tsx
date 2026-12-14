@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import QuickVisitForm from '@/components/conversion/QuickVisitForm';
 import { ArrowRight, Phone } from 'lucide-react';
 import {
   DECK_MATERIALS,
@@ -26,6 +26,7 @@ export default function DeckQuoteTool() {
   const [material, setMaterial] = useState<DeckMaterialSlug | ''>('');
   const [sizeError, setSizeError] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  const [visitRequested, setVisitRequested] = useState(false);
 
   const w = parseInt(width, 10);
   const l = parseInt(length, 10);
@@ -36,21 +37,25 @@ export default function DeckQuoteTool() {
     if (!Number.isFinite(w) || !Number.isFinite(l)) {
       setSizeError('Enter the deck width and length in feet.');
       setReady(false);
+      setVisitRequested(false);
       return;
     }
     if (w < DECK_MIN_DIM || w > DECK_MAX_DIM || l < DECK_MIN_DIM || l > DECK_MAX_DIM) {
       setSizeError(`Each side should be between ${DECK_MIN_DIM} and ${DECK_MAX_DIM} feet.`);
       setReady(false);
+      setVisitRequested(false);
       return;
     }
     if (!elevation) {
       setSizeError('Pick how high the deck sits.');
       setReady(false);
+      setVisitRequested(false);
       return;
     }
     if (!material) {
       setSizeError('Pick a material.');
       setReady(false);
+      setVisitRequested(false);
       return;
     }
     setSizeError(null);
@@ -60,14 +65,17 @@ export default function DeckQuoteTool() {
   const elevationLabel = ELEVATION_OPTIONS.find((option) => option.value === elevation)?.label;
   const materialLabel = DECK_MATERIALS.find((option) => option.slug === material)?.label;
 
+  const planMessage = `Deck plan: ${w} × ${l} ft (${area} sq ft). Elevation: ${elevationLabel}. Material: ${materialLabel}.`;
+
   return (
+    <>
     <form onSubmit={handleSubmit} noValidate className="bg-white rounded-lg shadow-card-elevated p-6 sm:p-8 md:p-10">
       <h2 className="font-heading text-2xl md:text-3xl font-extrabold text-navy-800 mb-2">
         Plan the deck.
       </h2>
       <p className="text-charcoal-600 text-sm mb-6">
-        Choose a size and a material. This page does not show a price and does not send your
-        details. The written estimate is free and confirmed on a site visit.
+        Choose a size and a material. This page does not show a price, and nothing is sent until
+        you ask for a visit. The written estimate is free and confirmed on a site visit.
       </p>
 
       <div className="flex flex-wrap gap-2 mb-5">
@@ -81,6 +89,7 @@ export default function DeckQuoteTool() {
                 setWidth(String(size.w));
                 setLength(String(size.l));
                 setReady(false);
+                setVisitRequested(false);
                 if (sizeError) setSizeError(null);
               }}
               aria-pressed={active}
@@ -111,6 +120,7 @@ export default function DeckQuoteTool() {
             onChange={(e) => {
               setWidth(e.target.value.replace(/\D/g, ''));
               setReady(false);
+              setVisitRequested(false);
               if (sizeError) setSizeError(null);
             }}
             className="w-full px-4 py-3 border-2 border-charcoal-200 hover:border-charcoal-300 rounded-md bg-white text-navy-800 focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-navy-400 transition-colors"
@@ -130,6 +140,7 @@ export default function DeckQuoteTool() {
             onChange={(e) => {
               setLength(e.target.value.replace(/\D/g, ''));
               setReady(false);
+              setVisitRequested(false);
               if (sizeError) setSizeError(null);
             }}
             className="w-full px-4 py-3 border-2 border-charcoal-200 hover:border-charcoal-300 rounded-md bg-white text-navy-800 focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-navy-400 transition-colors"
@@ -154,6 +165,7 @@ export default function DeckQuoteTool() {
                 onClick={() => {
                   setElevation(option.value);
                   setReady(false);
+                  setVisitRequested(false);
                   if (sizeError) setSizeError(null);
                 }}
                 aria-pressed={selected}
@@ -183,6 +195,7 @@ export default function DeckQuoteTool() {
                 onClick={() => {
                   setMaterial(option.slug);
                   setReady(false);
+                  setVisitRequested(false);
                   if (sizeError) setSizeError(null);
                 }}
                 aria-pressed={selected}
@@ -222,13 +235,14 @@ export default function DeckQuoteTool() {
             across West Virginia, Virginia, Maryland, and Pennsylvania.
           </p>
           <div className="mt-5 flex flex-col sm:flex-row gap-3">
-            <Link
-              href="/estimate"
+            <button
+              type="button"
+              onClick={() => setVisitRequested(true)}
               className="inline-flex items-center justify-center gap-2 bg-navy-800 text-white px-5 py-3 rounded-md font-bold text-sm hover:bg-navy-900 transition-colors focus-ring"
             >
-              Request the free written estimate
+              Send my deck plan and book a free visit
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+            </button>
             <PhoneLink
               location="deck_planner_summary"
               className="inline-flex items-center justify-center gap-2 border border-navy-800 text-navy-800 px-5 py-3 rounded-md font-bold text-sm hover:bg-navy-50 transition-colors focus-ring"
@@ -240,5 +254,11 @@ export default function DeckQuoteTool() {
         </div>
       )}
     </form>
+    {ready && visitRequested && (
+      <div className="mt-6">
+        <QuickVisitForm key={planMessage} initialService="decks" message={planMessage} />
+      </div>
+    )}
+    </>
   );
 }

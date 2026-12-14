@@ -37,7 +37,7 @@ const STEPS = [
   {
     icon: FileCheck,
     title: 'We confirm it in writing',
-    body: 'Use the existing estimate form, or call. The written estimate is free and confirmed on a site visit.',
+    body: 'Send your deck choices with the quick visit form, or call. The written estimate is free and confirmed on a site visit.',
   },
 ];
 
