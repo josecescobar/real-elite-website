@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import ReviewsIndex from '@/components/reviews/ReviewsIndex';
 import { BUSINESS } from '@/lib/constants';
-import { buildMetadata } from '@/lib/seo';
+import { buildMetadata, buildPageBreadcrumbSchema } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   ...buildMetadata({
@@ -24,5 +25,10 @@ export const metadata: Metadata = {
 // No searchParams: this index prerenders. Filtered queries are rewritten to
 // /reviews/filtered before this static page can match.
 export default function ReviewsPage() {
-  return <ReviewsIndex service={null} />;
+  return (
+    <>
+      <JsonLd schema={buildPageBreadcrumbSchema('Reviews', '/reviews')} />
+      <ReviewsIndex service={null} />
+    </>
+  );
 }

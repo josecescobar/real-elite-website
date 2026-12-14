@@ -6,6 +6,7 @@
  */
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import type { Metadata } from 'next';
 
 /* ------------------------------------------------------------------ */
 /*  Global mocks for Next.js / third-party modules                    */
@@ -103,8 +104,14 @@ vi.mock('@/components/blog/GuideTemplate', () => ({
   default: () => <div data-testid="mock-guide-template" />,
 }));
 
+// Records every JSON-LD node a page emits (rendered as nothing), so the
+// breadcrumb table below can inspect them.
+const jsonLd = vi.hoisted(() => ({ schemas: [] as Record<string, unknown>[] }));
 vi.mock('@/components/seo/JsonLd', () => ({
-  default: () => null,
+  default: ({ schema }: { schema: Record<string, unknown> }) => {
+    jsonLd.schemas.push(schema);
+    return null;
+  },
 }));
 
 vi.mock('@/components/seo/FAQSchema', () => ({
@@ -446,5 +453,52 @@ describe('project system smoke tests', () => {
     // Render the retained draft as a fixture; the public route excludes it.
     const { default: project } = await import('@/lib/projects/data/victorian-roof-replacement-martinsburg-wv');
     expect(() => render(<ProjectPageTemplate project={project!} />)).not.toThrow();
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/*  Breadcrumbs on top-level static pages                             */
+/* ------------------------------------------------------------------ */
+
+describe('top-level static pages emit one Home → page BreadcrumbList', () => {
+  type PageModule = {
+    default: () => React.ReactElement;
+    metadata?: Metadata;
+  };
+  const PAGES: Array<[string, () => Promise<PageModule>]> = [
+    ['/about', () => import('@/app/about/page')],
+    ['/contact', () => import('@/app/contact/page')],
+    ['/faq', () => import('@/app/faq/page')],
+    ['/reviews', () => import('@/app/reviews/page')],
+    ['/projects', () => import('@/app/projects/page')],
+    ['/gallery', () => import('@/app/gallery/page')],
+    ['/services', () => import('@/app/services/page')],
+    ['/service-areas', () => import('@/app/service-areas/page')],
+    ['/resources', () => import('@/app/resources/page')],
+    ['/estimate', () => import('@/app/estimate/page')],
+    ['/design-consultation', () => import('@/app/design-consultation/page')],
+    ['/financing', () => import('@/app/financing/page')],
+    ['/veterans', () => import('@/app/veterans/page')],
+    ['/storm-damage', () => import('@/app/storm-damage/page')],
+  ];
+
+  it.each(PAGES)('%s', async (path, load) => {
+    const mod = await load();
+    const Page = mod.default;
+    jsonLd.schemas.length = 0;
+    render(<Page />);
+
+    const crumbs = jsonLd.schemas.filter((s) => s['@type'] === 'BreadcrumbList');
+    expect(crumbs).toHaveLength(1);
+    const items = crumbs[0].itemListElement as Array<{ name: string; item: string; position: number }>;
+    expect(items[0]).toMatchObject({ name: 'Home', position: 1 });
+    const last = items[items.length - 1];
+    expect(last.item).toBe(mod.metadata?.alternates?.canonical);
+    expect(last.item).toBe(`https://www.realelitecontracting.com${path}`);
+    expect(last.name).toBeTruthy();
+    // Review-schema gates are untouched: no rating or review nodes here.
+    for (const schema of jsonLd.schemas) {
+      expect(JSON.stringify(schema)).not.toMatch(/"AggregateRating"|"@type":"Review"/);
+    }
   });
 });

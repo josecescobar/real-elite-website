@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { buildMetadata, fitTitle } from '@/lib/seo';
+import { buildMetadata, fitTitle, buildPageBreadcrumbSchema } from '@/lib/seo';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import {
@@ -104,6 +104,7 @@ const FAQ_ITEMS = [
 export default function DesignConsultationPage() {
   return (
     <>
+      <JsonLd schema={buildPageBreadcrumbSchema('Consultation', '/design-consultation')} />
       <JsonLd
         schema={{
           '@context': 'https://schema.org',

@@ -11,7 +11,8 @@ import {
   type AreaKind,
 } from '@/lib/constants';
 import PhoneLink from '@/components/analytics/PhoneLink';
-import { buildMetadata } from '@/lib/seo';
+import { buildMetadata, buildPageBreadcrumbSchema } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 import ServiceAreaMap from '@/components/service-area-map/ServiceAreaMap';
 import ServiceAreaFinder from '@/components/service-area-map/ServiceAreaFinder';
 
@@ -104,6 +105,7 @@ const REGIONS = [
 export default function ServiceAreasPage() {
   return (
     <>
+      <JsonLd schema={buildPageBreadcrumbSchema('Service Areas', '/service-areas')} />
       {/* Hero */}
       <section className="bg-navy-900 text-white pt-16 pb-20 md:pt-24 md:pb-28">
         <Container size="wide">

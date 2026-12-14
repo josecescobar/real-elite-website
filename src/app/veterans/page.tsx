@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { FEDERAL_TEAMING } from '@/lib/claims';
-import { buildMetadata, fitTitle } from '@/lib/seo';
+import { buildMetadata, fitTitle, buildPageBreadcrumbSchema } from '@/lib/seo';
 import Link from 'next/link';
 import {
   ShieldCheck,
@@ -159,6 +159,7 @@ const govEntitySchema = {
 export default function VeteransPage() {
   return (
     <>
+      <JsonLd schema={buildPageBreadcrumbSchema('Family-Run', '/veterans')} />
       <JsonLd schema={govEntitySchema} />
       <FAQSchema items={FAQ_ITEMS} />
 

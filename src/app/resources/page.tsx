@@ -4,7 +4,8 @@ import { ArrowUpRight } from 'lucide-react';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
 import { BUSINESS } from '@/lib/constants';
-import { buildMetadata } from '@/lib/seo';
+import { buildMetadata, buildPageBreadcrumbSchema } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 import { GUIDE_CATEGORIES, getAllPosts, getPostsByCategorySlug, formatDate } from '@/lib/blog';
 import { PERMIT_GUIDES, permitGuidePath } from '@/lib/permit-guides';
 
@@ -31,6 +32,7 @@ export default function ResourcesIndexPage() {
 
   return (
     <>
+      <JsonLd schema={buildPageBreadcrumbSchema('Homeowner Guides', '/resources')} />
       {/* Hero */}
       <section className="bg-navy-900 text-white pt-16 pb-20 md:pt-24 md:pb-28">
         <Container size="wide">

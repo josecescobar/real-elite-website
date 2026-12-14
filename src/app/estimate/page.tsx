@@ -3,7 +3,8 @@ import { Zap, ClipboardCheck, Compass, Phone, ArrowRight } from 'lucide-react';
 import Container from '@/components/shared/Container';
 import AssurancesBand from '@/components/home/AssurancesBand';
 import MultiStepEstimateForm from '@/components/shared/MultiStepEstimateForm';
-import { buildMetadata } from '@/lib/seo';
+import { buildMetadata, buildPageBreadcrumbSchema } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 import { BUSINESS } from '@/lib/constants';
 import PhoneLink from '@/components/analytics/PhoneLink';
 
@@ -51,6 +52,7 @@ const PATHS = [
 export default function EstimateHubPage() {
   return (
     <>
+      <JsonLd schema={buildPageBreadcrumbSchema('Request an Estimate', '/estimate')} />
       {/* Hero */}
       <section className="bg-navy-900 text-white pt-16 pb-14 md:pt-24 md:pb-20">
         <Container size="wide">
