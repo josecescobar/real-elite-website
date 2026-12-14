@@ -172,6 +172,7 @@ export default function FullPropertyPerimeterPage() {
           name: 'Full Property Perimeter — Exterior Renovation Bundle',
           provider: {
             '@type': 'GeneralContractor',
+            '@id': `${BUSINESS.url}/#business`,
             name: BUSINESS.name,
             url: BUSINESS.url,
           },

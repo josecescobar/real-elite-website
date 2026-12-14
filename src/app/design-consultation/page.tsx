@@ -112,6 +112,7 @@ export default function DesignConsultationPage() {
           name: 'Design-Build Consultation',
           provider: {
             '@type': 'GeneralContractor',
+            '@id': `${BUSINESS.url}/#business`,
             name: BUSINESS.name,
             url: BUSINESS.url,
             telephone: BUSINESS.phone,

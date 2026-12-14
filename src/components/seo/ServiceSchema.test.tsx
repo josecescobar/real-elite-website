@@ -38,4 +38,38 @@ describe('ServiceSchema', () => {
     const layout = readFileSync('src/app/layout.tsx', 'utf8');
     expect(layout).toContain("'@id': `${BUSINESS.url}/#business`");
   });
+
+  it('gives every inline GeneralContractor provider in src the same business @id', async () => {
+    // Several pages build their Service JSON-LD inline instead of through
+    // this component. Each provider there is this business, so each must
+    // point at the one entity, not declare a second anonymous contractor.
+    const { readFileSync, readdirSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.tsx?$/.test(entry.name) && !/\.test\.tsx?$/.test(entry.name)) files.push(full);
+      }
+    };
+    walk('src');
+
+    const blocks: { file: string; block: string }[] = [];
+    for (const file of files) {
+      const source = readFileSync(file, 'utf8');
+      for (const match of source.matchAll(/provider:\s*\{[\s\S]*?\n\s*\}/g)) {
+        blocks.push({ file, block: match[0] });
+      }
+    }
+    const contractors = blocks.filter(({ block }) => block.includes("'GeneralContractor'"));
+    // design-consultation, storm-damage, paving, full-property-perimeter,
+    // the two paving templates, the service+city route, and this component.
+    expect(contractors.length).toBeGreaterThanOrEqual(8);
+    const anonymous = contractors
+      .filter(({ block }) => !block.includes("'@id': `${BUSINESS.url}/#business`"))
+      .map(({ file }) => file);
+    expect(anonymous).toEqual([]);
+  });
 });
+

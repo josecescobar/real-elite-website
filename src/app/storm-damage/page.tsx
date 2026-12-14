@@ -161,6 +161,7 @@ export default function StormDamagePage() {
           name: 'Free Storm Damage Roof Inspection',
           provider: {
             '@type': 'GeneralContractor',
+            '@id': `${BUSINESS.url}/#business`,
             name: BUSINESS.name,
             url: BUSINESS.url,
           },

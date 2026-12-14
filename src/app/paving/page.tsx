@@ -79,6 +79,7 @@ export default function PavingHubPage() {
           serviceType: 'Asphalt Paving',
           provider: {
             '@type': 'GeneralContractor',
+            '@id': `${BUSINESS.url}/#business`,
             name: BUSINESS.name,
             url: BUSINESS.url,
             telephone: BUSINESS.phone,

@@ -38,6 +38,7 @@ export default function PavingServiceTemplate({ service }: Props) {
     serviceType: service.name,
     provider: {
       '@type': 'GeneralContractor',
+      '@id': `${BUSINESS.url}/#business`,
       name: BUSINESS.name,
       url: BUSINESS.url,
       telephone: BUSINESS.phone,
