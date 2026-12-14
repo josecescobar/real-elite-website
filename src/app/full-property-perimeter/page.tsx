@@ -12,7 +12,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
 } from 'lucide-react';
-import { BUSINESS } from '@/lib/constants';
+import { BUSINESS, STATE_NAMES } from '@/lib/constants';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
 import AssurancesBand from '@/components/home/AssurancesBand';
@@ -170,12 +170,8 @@ export default function FullPropertyPerimeterPage() {
           '@context': 'https://schema.org',
           '@type': 'Service',
           name: 'Full Property Perimeter — Exterior Renovation Bundle',
-          provider: {
-            '@type': 'GeneralContractor',
-            name: BUSINESS.name,
-            url: BUSINESS.url,
-          },
-          areaServed: ['West Virginia', 'Maryland', 'Virginia'],
+          provider: { '@id': `${BUSINESS.url}/#business` },
+          areaServed: Object.values(STATE_NAMES),
           description:
             'Coordinated exterior renovation covering roofing, siding, decks, asphalt driveway paving, and landscaping under one project schedule and one warranty conversation.',
         }}

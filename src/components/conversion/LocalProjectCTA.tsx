@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, Phone, Star } from 'lucide-react';
+import BookEstimateVisitButton from '@/components/booking/BookEstimateVisitButton';
 import PhoneLink from '@/components/analytics/PhoneLink';
 import TrackedLink from '@/components/analytics/TrackedLink';
 import { BUSINESS, SOCIAL_PROOF } from '@/lib/constants';
@@ -28,7 +29,7 @@ type Props = LocalProjectCtaData & {
   location: string;
 };
 
-export default function LocalProjectCTA({ areaLabel, contextLink, review, location }: Props) {
+export default function LocalProjectCTA({ areaLabel, contextLink, serviceGroups, review, location }: Props) {
   return (
     <aside
       data-local-project-cta=""
@@ -36,7 +37,7 @@ export default function LocalProjectCTA({ areaLabel, contextLink, review, locati
       className="not-prose mb-12 rounded-lg border border-charcoal-200 bg-steel-50 p-6 sm:p-8"
     >
       <p className="font-heading text-xl sm:text-2xl font-extrabold leading-snug text-navy-800">
-        Planning this project in {areaLabel}? The first site visit is free.
+        Free site visit in {areaLabel}
       </p>
       <p className="mt-2 text-sm text-charcoal-600">Family-run. One project lead, start to finish.</p>
 
@@ -57,6 +58,7 @@ export default function LocalProjectCTA({ areaLabel, contextLink, review, locati
           Request a free site visit
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </TrackedLink>
+        <BookEstimateVisitButton />
       </div>
 
       <p className="mt-4 text-sm text-charcoal-700">
@@ -69,6 +71,28 @@ export default function LocalProjectCTA({ areaLabel, contextLink, review, locati
           {contextLink.label}
         </Link>
       </p>
+
+      {serviceGroups && serviceGroups.length > 0 && (
+        <details className="mt-4 border-t border-charcoal-200 pt-4 text-sm">
+          <summary className="cursor-pointer font-semibold text-navy-800">
+            Browse services in {areaLabel}
+          </summary>
+          <dl className="mt-4 space-y-4">
+            {serviceGroups.map(({ place, links }) => (
+              <div key={place}>
+                <dt className="font-bold text-navy-800">{place}</dt>
+                <dd className="mt-1 flex flex-wrap gap-x-4 gap-y-2">
+                  {links.map(({ href, label }) => (
+                    <Link key={href} href={href} className="text-brand-red underline underline-offset-4">
+                      {label}
+                    </Link>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      )}
 
       {review && (
         <figure data-review-id={review.id} className="mt-6 border-t border-charcoal-200 pt-5">

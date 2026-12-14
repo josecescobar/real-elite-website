@@ -10,7 +10,7 @@
  */
 
 import { ALL_SERVICE_AREAS, SERVICES, servicePillarHref } from '@/lib/constants';
-import type { CountyPermitGuide } from '@/lib/permit-guides';
+import { getPermitGuide, type CountyPermitGuide } from '@/lib/permit-guides';
 import type { BlogPostMeta } from '@/lib/blog';
 import { getAllReviews, selectReviewsForPage, type Review } from '@/lib/reviews';
 import { CONTENT } from '@/lib/service-city-content';
@@ -21,9 +21,10 @@ export const LOCAL_CTA_FORM_HREF = '/contact#estimate';
 export type LocalCtaLink = { href: string; label: string };
 
 export type LocalProjectCtaData = {
-  /** Completes "Planning this project in ___?" */
+  /** Place or region named in the visit offer. */
   areaLabel: string;
   contextLink: LocalCtaLink;
+  serviceGroups?: { place: string; links: LocalCtaLink[] }[];
   /** A published Google review that matches this page's kind of work, or null. */
   review: Review | null;
 };
@@ -114,6 +115,29 @@ export function googleReviewFor(serviceSlug: string | undefined, areaSlugs: read
 /*  Permit guides                                                             */
 /* -------------------------------------------------------------------------- */
 
+/** County guides own the jurisdiction mapping, including independent cities.
+ * Group local pages by place so a homeowner can find their town first.
+ * If there are no local pages, keep the published service pillars instead. */
+function guideServices(guide: CountyPermitGuide) {
+  const groups = [...new Set([guide.slug, ...guide.areaSlugs])].flatMap((slug) => {
+    const place = placeName(slug);
+    if (!place) return [];
+    const links = SERVICES.flatMap((service) => {
+      const link = comboLink(service.slug, slug);
+      return link ? [{ href: link.href, label: service.title }] : [];
+    });
+    return links.length ? [{ place, links }] : [];
+  });
+  if (groups.length) return groups;
+
+  const services = new Set(guide.jobs.map((job) => job.service));
+  const links = SERVICES.filter((service) => services.has(service.slug)).map((service) => ({
+    href: servicePillarHref(service.slug),
+    label: service.title,
+  }));
+  return [{ place: 'Our services', links }];
+}
+
 export function localCtaForPermitGuide(guide: CountyPermitGuide): LocalProjectCtaData {
   const serviceSlugs = [...new Set(guide.jobs.map((j) => j.service).filter((s): s is string => Boolean(s)))];
   // The county's own page first when it has one, then the guide's towns.
@@ -124,6 +148,7 @@ export function localCtaForPermitGuide(guide: CountyPermitGuide): LocalProjectCt
   const linkedService = contextLink.href.match(/^\/services\/([a-z-]+)/)?.[1];
   return {
     areaLabel: guide.county,
+    serviceGroups: guideServices(guide),
     contextLink,
     review: googleReviewFor(linkedService ?? serviceSlugs[0], areaSlugs),
   };
@@ -133,20 +158,25 @@ export function localCtaForPermitGuide(guide: CountyPermitGuide): LocalProjectCt
 /*  Blog posts                                                                */
 /* -------------------------------------------------------------------------- */
 
-type PostArea = { match: string; label: string; areas: readonly string[] };
+type PostArea = {
+  match: string;
+  label: string;
+  areas: readonly string[];
+  guides?: readonly string[];
+};
 
 /** First match on the post slug wins, so the specific rows sit above `loudoun`. */
 const POST_AREAS: readonly PostArea[] = [
-  { match: 'brambleton-lansdowne-ashburn-farm', label: 'Brambleton, Lansdowne or Ashburn Farm', areas: ['brambleton-va', 'lansdowne-va', 'ashburn-va', 'loudoun-county-va'] },
-  { match: 'ashburn-leesburg', label: 'Ashburn or Leesburg', areas: ['ashburn-va', 'leesburg-va', 'loudoun-county-va'] },
+  { match: 'brambleton-lansdowne-ashburn-farm', guides: ['loudoun-county-va'], label: 'Brambleton, Lansdowne or Ashburn Farm', areas: ['brambleton-va', 'lansdowne-va', 'ashburn-va', 'loudoun-county-va'] },
+  { match: 'ashburn-leesburg', guides: ['loudoun-county-va'], label: 'Ashburn or Leesburg', areas: ['ashburn-va', 'leesburg-va', 'loudoun-county-va'] },
   { match: 'loudoun-northern-virginia', label: 'Loudoun County or Northern Virginia', areas: ['loudoun-county-va', 'northern-virginia'] },
-  { match: 'loudoun', label: 'Loudoun County', areas: ['loudoun-county-va', 'leesburg-va', 'ashburn-va'] },
-  { match: 'fairfax-county', label: 'Fairfax County', areas: ['fairfax-county-va', 'northern-virginia', 'fairfax-va'] },
-  { match: 'montgomery-county', label: 'Montgomery County', areas: ['montgomery-county-md', 'bethesda-md', 'rockville-md'] },
-  { match: 'frederick-md', label: 'Frederick, MD', areas: ['frederick-md'] },
-  { match: 'berkeley-jefferson', label: 'Berkeley or Jefferson County', areas: ['martinsburg-wv', 'charles-town-wv'] },
+  { match: 'loudoun', guides: ['loudoun-county-va'], label: 'Loudoun County', areas: ['loudoun-county-va', 'leesburg-va', 'ashburn-va'] },
+  { match: 'fairfax-county', guides: ['fairfax-county-va'], label: 'Fairfax County', areas: ['fairfax-county-va', 'northern-virginia', 'fairfax-va'] },
+  { match: 'montgomery-county', guides: ['montgomery-county-md'], label: 'Montgomery County', areas: ['montgomery-county-md', 'bethesda-md', 'rockville-md'] },
+  { match: 'frederick-md', guides: ['frederick-county-md'], label: 'Frederick, MD', areas: ['frederick-md'] },
+  { match: 'berkeley-jefferson', guides: ['berkeley-county-wv', 'jefferson-county-wv'], label: 'Berkeley or Jefferson County', areas: ['martinsburg-wv', 'charles-town-wv'] },
   { match: 'eastern-panhandle', label: 'the Eastern Panhandle', areas: ['martinsburg-wv', 'charles-town-wv'] },
-  { match: 'wv-md-va', label: 'West Virginia, Maryland or Virginia', areas: [] },
+  { match: 'wv-md-va', label: 'West Virginia, Virginia, Maryland or nearby Pennsylvania', areas: [] },
   { match: 'west-virginia', label: 'West Virginia', areas: ['martinsburg-wv', 'charles-town-wv'] },
   { match: 'contractor-wv', label: 'West Virginia', areas: ['martinsburg-wv', 'charles-town-wv'] },
 ];
@@ -191,12 +221,16 @@ export function serviceSlugForPost(slug: string): string | undefined {
   return best?.service;
 }
 
-export function localCtaForPost(post: Pick<BlogPostMeta, 'slug'>): LocalProjectCtaData {
+export function localCtaForPost(post: Pick<BlogPostMeta, 'slug'> & Partial<Pick<BlogPostMeta, 'typeSlug'>>): LocalProjectCtaData {
   const area = POST_AREAS.find((row) => post.slug.includes(row.match)) ?? DEFAULT_POST_AREA;
   const areaSlugs = area.areas.filter((slug) => areaBySlug.has(slug));
   const serviceSlug = serviceSlugForPost(post.slug);
+  const isGuide = post.typeSlug === 'permit-guide' || post.typeSlug === 'cost-guide';
+  const guides = (area.guides ?? []).map(getPermitGuide).filter((g) => g !== null);
+  const county = guides.length === 1 ? guides[0].county : undefined;
   return {
-    areaLabel: area.label,
+    areaLabel: isGuide && county ? county : area.label,
+    serviceGroups: post.typeSlug === 'permit-guide' ? guides.flatMap(guideServices) : undefined,
     contextLink: resolveContextLink(serviceSlug ? [serviceSlug] : [], areaSlugs),
     review: googleReviewFor(serviceSlug, areaSlugs),
   };

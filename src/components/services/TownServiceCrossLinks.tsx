@@ -6,11 +6,7 @@ import {
   type TownServicePage,
 } from '@/lib/town-service-pages';
 
-/**
- * Inbound links to the four town-first URLs. Those URLs stay canonicalized to
- * /services/{service}/{town} and out of the sitemap; these links are how a
- * reader reaches them. Do not point the primary service cards here.
- */
+/** Planning guides supplement the primary contractor cards. */
 function LinkRow({ pages }: { pages: readonly TownServicePage[] }) {
   if (pages.length === 0) return null;
   return (

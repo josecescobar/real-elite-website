@@ -25,7 +25,7 @@ const PRIORITY_CITIES = [
  * West Virginia and Maryland towns. The overflow list uses the same href.
  */
 export default function LocalAreasServed({ serviceSlug, serviceTitle, areaScope }: Props) {
-  const regionLabel = areaScope ? areaScope.label : 'the WV–MD–VA region';
+  const regionLabel = areaScope ? areaScope.label : 'WV, VA, MD and PA';
   const priorityCities = areaScope ? areaScope.cities.slice(0, 4) : PRIORITY_CITIES;
   const catalogOthers = areaScope
     ? areaScope.cities.slice(4)
@@ -58,7 +58,7 @@ export default function LocalAreasServed({ serviceSlug, serviceTitle, areaScope 
         {serviceTitle} across {regionLabel}
       </h2>
       <p className="text-charcoal-600 text-sm mb-6">
-        Maryland (Frederick and Hagerstown), Virginia, and West Virginia towns we serve.
+        Choose your town to see local services and project details.
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

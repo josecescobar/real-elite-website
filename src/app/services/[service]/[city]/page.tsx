@@ -5,12 +5,14 @@ import { notFound } from 'next/navigation';
 import { ChevronRight, ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
 import {
   BUSINESS,
+  STATE_NAMES,
   SERVICES,
   ALL_SERVICE_AREAS,
   LUXURY_CITY_SLUGS,
   formatAreaPlace,
   areaSchemaType,
 } from '@/lib/constants';
+import { PROJECT_TRUST_FAQ } from '@/lib/project-trust';
 import { SERVICE_DATA } from '@/lib/services-data';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
@@ -235,6 +237,11 @@ export default async function ServiceCityPage({
   // No per-market LocalBusiness duplication (the global GeneralContractor in
   // layout.tsx already covers areaServed).
   const richServiceData = SERVICE_DATA[serviceData.slug];
+  // Show the same answers we mark up. Avoid importing another market's prices or permit rules.
+  const faqs = content.faqs ?? [
+    ...(richServiceData?.faqs.filter((faq) => faq.showOnTownPages) ?? []),
+    PROJECT_TRUST_FAQ.visit,
+  ];
 
   // The generic investment tiers describe the home market. On a premium page
   // that publishes its own figures they contradict it — basements top out at
@@ -257,16 +264,7 @@ export default async function ServiceCityPage({
         ? `${serviceData.title} services for ${place} homeowners by Real Elite Contracting.`
         : (richServiceData?.metaDescription ??
           `${serviceData.title} services for ${place} homeowners by Real Elite Contracting.`)),
-    // Same @id as the sitewide GeneralContractor node in layout.tsx, so every
-    // Service points at one business entity instead of declaring a second,
-    // anonymous contractor per page. Phone comes from BUSINESS, never a literal.
-    provider: {
-      '@type': 'GeneralContractor',
-      '@id': `${BUSINESS.url}/#business`,
-      name: BUSINESS.name,
-      url: `${BUSINESS.url}/`,
-      telephone: BUSINESS.phoneRaw,
-    },
+    provider: { '@id': `${BUSINESS.url}/#business` },
     // `City` was hardcoded, which is wrong twice over: "Northern Virginia" is
     // not a city, and neither are the CDPs already in this list (Reston,
     // McLean, Great Falls, Burke, Fairfax Station). areaSchemaType emits the
@@ -275,22 +273,10 @@ export default async function ServiceCityPage({
     areaServed: {
       '@type': areaSchemaType(cityData),
       name: cityData.city,
-      containedInPlace: { '@type': 'State', name: cityData.state },
+      containedInPlace: { '@type': 'State', name: STATE_NAMES[cityData.state] },
     },
     url: `${BUSINESS.url}/services/${service}/${city}`,
   };
-
-  const localBusinessSchema = content.includeLocalBusiness
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'LocalBusiness',
-        '@id': `${BUSINESS.url}/#business`,
-        name: BUSINESS.name,
-        url: `${BUSINESS.url}/`,
-        telephone: BUSINESS.phoneRaw,
-        areaServed: serviceSchema.areaServed,
-      }
-    : null;
 
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: 'Home', item: BUSINESS.url },
@@ -314,8 +300,7 @@ export default async function ServiceCityPage({
     <>
       <JsonLd schema={serviceSchema} />
       <JsonLd schema={breadcrumbSchema} />
-      {localBusinessSchema && <JsonLd schema={localBusinessSchema} />}
-      {content.faqs && content.faqs.length > 0 && <FAQSchema items={[...content.faqs]} />}
+      {faqs.length > 0 && <FAQSchema items={faqs} />}
 
       {/* Hero — editorial navy with brand-red eyebrow + breadcrumb */}
       <section className="relative isolate bg-navy-900 text-white">
@@ -496,14 +481,14 @@ export default async function ServiceCityPage({
                 </ul>
               </div>
 
-              {/* Authored FAQs. The schema above only emits when this list does. */}
-              {content.faqs && content.faqs.length > 0 && (
+              {/* Visible questions and answers share the FAQPage data. */}
+              {faqs.length > 0 && (
                 <div>
                   <h2 className="font-heading text-2xl md:text-3xl font-extrabold text-navy-800 mb-6">
                     Questions about {serviceData.title.toLowerCase()} in {cityData.city}
                   </h2>
                   <div className="space-y-3">
-                    {content.faqs.map((item) => (
+                    {faqs.map((item) => (
                       <details
                         key={item.question}
                         className="group bg-steel-50 border border-charcoal-100 rounded-lg p-5"

@@ -18,6 +18,7 @@ import FAQSchema from '@/components/seo/FAQSchema';
 import {
   SERVICES,
   BUSINESS,
+  STATE_NAMES,
   LUXURY_CITY_SLUGS,
   areaRegionLabel,
   areaHeroLane,
@@ -243,7 +244,7 @@ export default function CityPageTemplate({ city, data }: Props) {
     '@context': 'https://schema.org',
     '@type': areaSchemaType(city),
     name: formatAreaPlace(city),
-    containedInPlace: { '@type': 'AdministrativeArea', name: city.state },
+    containedInPlace: { '@type': 'State', name: STATE_NAMES[city.state] },
   };
 
   return (

@@ -208,11 +208,7 @@ type ComboContent = {
   paragraphs: string[];
   /**
    * Optional search-snippet overrides. Omit both and the route falls back to
-   * its generic `{Service} in {City}, {State}` template, which is what every
-   * VA/MD combo still uses. Set them where the query has a specific shape the
-   * template cannot answer — the WV roofing pages target "roof replacement
-   * cost <town> wv", so their snippet leads with the price range instead of
-   * "Expert roofing services".
+   * its generic `{Service} in {City}, {State}` template, unless a more specific search intent applies.
    */
   metaTitle?: string;
   metaDescription?: string;
@@ -235,11 +231,6 @@ type ComboContent = {
   /** Exact on-page H1 when the service title plus city is not the query. */
   h1?: string;
   faqs?: readonly { question: string; answer: string }[];
-  /**
-   * Emit LocalBusiness JSON-LD that reuses the sitewide business @id.
-   * Off by default so other combo pages do not each invent a second business.
-   */
-  includeLocalBusiness?: boolean;
   /**
    * Show only gallery photos tagged to this town. When none exist, the page
    * renders no photo rather than a job from another place.
@@ -311,7 +302,8 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
   // ── ROOFING ──────────────────────────────────────────────────────────────
 
   'roofing-martinsburg-wv': {
-    metaTitle: 'Roof Replacement Cost in Martinsburg, WV | Real Elite',
+    metaTitle: 'Roofing Contractor in Martinsburg, WV | Real Elite',
+    h1: 'Roofing Contractor in Martinsburg, WV',
     relatedGuideSlugs: [
       'roof-replacement-cost-eastern-panhandle-2026',
       'storm-damage-roof-repair-insurance-eastern-panhandle-2026',
@@ -334,7 +326,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       },
     ],
     metaDescription:
-      'What a roof replacement really costs in Martinsburg, WV — the $9,000 to $22,000 range, what moves the number, and a free written estimate for your project.',
+      'Martinsburg, WV roofers for repairs and replacements. See what drives the $9,000 to $22,000 replacement range and book a free site visit.',
     paragraphs: [
       "Martinsburg sits in the Eastern Panhandle along the I-81 corridor, where roofs take a beating from both directions: humid summers with fast-moving thunderstorms and hail, then a winter of freeze-thaw cycles that work water under shingles and into flashing. Most roofs here reach the end of their service life somewhere between year eighteen and year twenty-five, and the first sign is rarely a leak — it is granule loss in the gutters, curling at the edges, or a stain on an upstairs ceiling after a hard rain.",
       "A roof replacement in the Eastern Panhandle typically runs about $9,000 to $22,000. Where your roof lands in that range comes down to four things: square footage and pitch, how many old layers have to come off, whether you choose architectural shingles or standing seam metal, and whether rotted decking turns up once the old roof is stripped. We put all four in writing before the job starts, and we will tell you what the decking allowance is rather than discovering it on invoice day.",
@@ -344,7 +336,8 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
   },
 
   'roofing-charles-town-wv': {
-    metaTitle: 'Roof Replacement Cost in Charles Town, WV | Real Elite',
+    metaTitle: 'Roofing Contractor in Charles Town, WV | Real Elite',
+    h1: 'Roofing Contractor in Charles Town, WV',
     relatedGuideSlugs: [
       'roof-replacement-cost-eastern-panhandle-2026',
       'storm-damage-roof-repair-insurance-eastern-panhandle-2026',
@@ -367,7 +360,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       },
     ],
     metaDescription:
-      'Roof replacement in Charles Town, WV — the real $9,000 to $22,000 range, storm and insurance claims, and a free written estimate for your project.',
+      'Charles Town, WV roofers for storm damage, repairs and new roofs. Compare the $9,000 to $22,000 replacement range and request a free site visit.',
     paragraphs: [
       "Charles Town and the surrounding Jefferson County communities sit at the eastern edge of the Panhandle, close enough to the Blue Ridge to catch the weather that rolls over it. Summer storms arrive fast and hard, winter brings ice and the freeze-thaw cycle that opens seams around chimneys and valleys, and the shade from mature trees keeps north-facing slopes damp long enough to grow moss and algae. All of it shortens the life of a roof that looked fine three years ago.",
       "Expect a roof replacement here to fall in the $9,000 to $22,000 range. Size and pitch set the baseline; tear-off of multiple old layers, the material tier you pick, and any decking that has to be replaced move it from there. You get that broken out as line items on a written estimate, not a single number over the phone. Any contractor who will not itemize is hiding where the money goes.",
@@ -433,7 +426,6 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
   'decks-martinsburg-wv': {
     metaTitle: 'Deck Builders Martinsburg WV | Real Elite Contracting',
     h1: 'Deck Builders Martinsburg WV',
-    includeLocalBusiness: true,
     faqs: [
       {
         question: 'How much does a deck cost in Martinsburg, WV?',
@@ -726,7 +718,6 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     h1: 'Bathroom Remodeling Martinsburg WV',
     metaDescription:
       'Bathroom remodeling in Martinsburg, WV: tub-to-shower conversions, tile, and vanities. City or Berkeley County permit confirmed. Free site visit.',
-    includeLocalBusiness: true,
     relatedGuideSlugs: ['walk-in-shower-cost-wv-md-va-2026'],
     faqs: [
       {
@@ -838,7 +829,6 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     h1: 'Bathroom Remodel Ashburn VA',
     metaDescription:
       'Bathroom remodel Ashburn VA in Brambleton, Broadlands, One Loudoun, Ashburn Farm, and Belmont Greene. Free written estimate for your home.',
-    includeLocalBusiness: true,
     faqs: [
       {
         question: 'Do you remodel bathrooms in Brambleton and Broadlands?',
@@ -928,7 +918,6 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     // remodeling martinsburg wv" was outside the top 40 on 2026-11-30).
     metaTitle: 'Kitchen Remodeling Martinsburg WV | Real Elite Contracting',
     h1: 'Kitchen Remodeling Martinsburg WV',
-    includeLocalBusiness: true,
     relatedGuideSlugs: ['kitchen-remodel-cost-wv-md-va-2026'],
     faqs: [
       {
@@ -991,8 +980,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     metaTitle: 'Kitchen Remodel Ashburn VA | Real Elite Contracting',
     h1: 'Kitchen Remodel Ashburn VA',
     metaDescription:
-      'Kitchen remodel Ashburn VA for Brambleton, Broadlands, One Loudoun, Ashburn Farm, and Belmont Greene. National HomeAdvisor ranges, not an Ashburn quote.',
-    includeLocalBusiness: true,
+      'Make room for cooking and storage in your Ashburn, VA kitchen. Explore layout, cabinet and counter options with Real Elite. Request a free site visit.',
     faqs: [
       {
         question: 'Do you remodel kitchens in Brambleton and Broadlands?',
@@ -1148,7 +1136,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
 
   'basements-ashburn-va': {
     metaDescription:
-      'Finished basements in Ashburn. Typical Loudoun path is 1% plus $65 minimum; a kitchen adds $165. LandMARC plus HOA when egress is cut.',
+      'Turn your Ashburn, VA basement into a family room or guest space. Talk through layout, moisture and window options during a free site visit. Book today.',
     paragraphs: [
       "Real Elite Contracting finishes Ashburn lower levels — family rooms, a bath, or an in-law suite when the floor plan and egress allow it. Ashburn is unincorporated Loudoun County, not a town. Building and zoning run through LandMARC. We work Brambleton, Broadlands, Ashburn Farm, and One Loudoun when the parcel sits in those associations.",
       "Every finished basement needs a Loudoun County building and zoning application, plus trade permits for electrical, plumbing, mechanical, and gas when those systems are in the job. Typical Finished Basement Details can stand in for custom drawings unless the job alters a load-bearing wall, an exterior wall, a beam, or a column. Published Typical fees are 1% of construction cost excluding those trades, with a $65 minimum. Full plans add a published $130 plan review fee. A kitchen in the basement adds a published $165 zoning fee. A bedroom needs an emergency egress window; that opening is exterior work.",
@@ -2848,7 +2836,6 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     metaTitle: 'Kitchen Remodel Middleburg VA | Real Elite',
     metaDescription:
       'Kitchen remodel Middleburg VA. Zoning Location Permit before the county building permit. Historic District exteriors need a Certificate of Appropriateness.',
-    includeLocalBusiness: true,
     townTaggedPhotosOnly: true,
     relatedGuideSlugs: [
       'loudoun-county-permits-hoa-guide-2026',
@@ -3201,7 +3188,6 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     metaTitle: 'Outdoor Living Loudoun County VA | Real Elite',
     metaDescription:
       'Outdoor Living Loudoun County VA. A roof or screen needs full plans, not the Typical Deck Detail. Free written estimate after a site walk.',
-    includeLocalBusiness: true,
     townTaggedPhotosOnly: true,
     relatedGuideSlugs: [
       'covered-patio-outdoor-living-cost-loudoun-county-2026',
@@ -3238,7 +3224,6 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     metaTitle: 'Outdoor Living Leesburg VA | Real Elite',
     metaDescription:
       'Outdoor Living Leesburg VA. Town zoning before the county permit. H-1 exteriors need a Certificate of Appropriateness. Free written estimate after a site walk.',
-    includeLocalBusiness: true,
     townTaggedPhotosOnly: true,
     relatedGuideSlugs: [
       'covered-patio-outdoor-living-cost-loudoun-county-2026',
@@ -3274,7 +3259,6 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     metaTitle: 'Outdoor Living Ashburn VA | Real Elite',
     metaDescription:
       'Outdoor Living Ashburn VA. LandMARC for Broadlands, Ashburn Farm, and One Loudoun. A roof or screen needs full plans. Free written estimate after a site walk.',
-    includeLocalBusiness: true,
     townTaggedPhotosOnly: true,
     relatedGuideSlugs: [
       'covered-patio-outdoor-living-cost-loudoun-county-2026',
@@ -3310,7 +3294,6 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     metaTitle: 'Outdoor Living Purcellville VA | Real Elite',
     metaDescription:
       'Outdoor Living Purcellville VA. Town zoning before the county permit. Wright Farm and Mayfair use LandMARC. Free written estimate after a site walk.',
-    includeLocalBusiness: true,
     townTaggedPhotosOnly: true,
     relatedGuideSlugs: [
       'covered-patio-outdoor-living-cost-loudoun-county-2026',
@@ -3346,7 +3329,6 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     metaTitle: 'Screened Porch & Outdoor Living Middleburg VA | Real Elite',
     metaDescription:
       'Screened Porch & Outdoor Living Middleburg VA. Zoning Location Permit first. Street-visible Historic District changes need a certificate.',
-    includeLocalBusiness: true,
     townTaggedPhotosOnly: true,
     relatedGuideSlugs: [
       'covered-patio-outdoor-living-cost-loudoun-county-2026',
@@ -3382,7 +3364,6 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     metaTitle: 'Outdoor Living Waterford VA | Real Elite',
     metaDescription:
       'Outdoor Living Waterford VA. LandMARC permits. Exterior changes in the county historic district need a certificate. Free written estimate after a site walk.',
-    includeLocalBusiness: true,
     townTaggedPhotosOnly: true,
     relatedGuideSlugs: [
       'covered-patio-outdoor-living-cost-loudoun-county-2026',
@@ -3418,7 +3399,6 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     metaTitle: 'Outdoor Living Martinsburg WV | Real Elite',
     metaDescription:
       'Outdoor Living Martinsburg WV. A Martinsburg address is not always city limits. Free written estimate after a site walk.',
-    includeLocalBusiness: true,
     townTaggedPhotosOnly: true,
     relatedGuideSlugs: [
       'deck-permits-berkeley-jefferson-county-wv-2026',
@@ -3454,7 +3434,6 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     metaTitle: 'Outdoor Living Charles Town WV | Real Elite',
     metaDescription:
       'Outdoor Living Charles Town WV. City permits for porches inside limits. Jefferson County reviews parcels outside. Free written estimate after a site walk.',
-    includeLocalBusiness: true,
     townTaggedPhotosOnly: true,
     relatedGuideSlugs: [
       'deck-permits-berkeley-jefferson-county-wv-2026',
@@ -3491,7 +3470,6 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     metaTitle: 'Stair Remodeling Loudoun County VA | Real Elite',
     metaDescription:
       'Stair Remodeling Loudoun County VA. Treads on a sound stair usually need no permit. New exterior stairs do. We confirm with the county before work starts.',
-    includeLocalBusiness: true,
     townTaggedPhotosOnly: true,
     relatedGuideSlugs: ['loudoun-county-permits-hoa-guide-2026'],
     faqs: [
@@ -3523,7 +3501,6 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     metaTitle: 'Stair Remodeling Martinsburg WV | Real Elite',
     metaDescription:
       'Stair Remodeling Martinsburg WV. Treads on a sound stair usually need no permit. New exterior stairs do. We confirm with the county before work starts.',
-    includeLocalBusiness: true,
     townTaggedPhotosOnly: true,
     relatedGuideSlugs: ['deck-permits-berkeley-jefferson-county-wv-2026'],
     faqs: [
@@ -7966,7 +7943,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Who permits a kitchen remodel in Silver Spring?',
         answer:
-          'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton.',
+          'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton.',
       },
       {
         question: 'Does a Silver Spring cabinet replacement need a permit?',
@@ -7981,7 +7958,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     ],
     paragraphs: [
       'Kitchen remodeling in Silver Spring, MD starts along Georgia Avenue and Colesville Road, where many houses date from the late 1950s.',
-      'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Cabinets - Install, Repair, Replace. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Plumbing - Contact WSSC. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Electrical Work. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
+      'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Cabinets - Install, Repair, Replace. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Plumbing - Contact WSSC. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Electrical Work. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
       'HomeAdvisor national figures are $14,589 to $41,559 typical, an average of $26,945, and a total makeover of $65,000 to $130,000 or more. Those are national figures, not a Silver Spring quote. The price for this house is a free written estimate after a site walk.',
     ],
   },
@@ -7995,7 +7972,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Who permits a bathroom remodel in Silver Spring?',
         answer:
-          'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. We confirm the steps before work starts.',
+          'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. We confirm the steps before work starts.',
       },
       {
         question: 'Does caulking a Silver Spring bath need a permit?',
@@ -8010,7 +7987,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     ],
     paragraphs: [
       'Bathroom remodeling in Silver Spring, MD is a late-1950s bath along Wayne Avenue and Georgia Avenue in the 20901 area.',
-      'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Bathroom Caulking. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Plumbing - Contact WSSC. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
+      'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Bathroom Caulking. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Plumbing - Contact WSSC. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
       'Every Silver Spring bathroom is priced on a free written estimate after a site walk. Waterproofing and slope-to-drain are in the written scope.',
     ],
   },
@@ -8024,7 +8001,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Who permits basement finishing in Silver Spring, MD?',
         answer:
-          'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. We confirm the steps for this house before work starts.',
+          'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. We confirm the steps for this house before work starts.',
       },
       {
         question: 'What is checked before a Silver Spring lower level is finished?',
@@ -8039,7 +8016,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     ],
     paragraphs: [
       'Basement finishing in Silver Spring, MD is a lower level in a late-1950s house along Colesville Road in the 20901 area.',
-      'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
+      'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
       'A Silver Spring lower level can be planned from $55,000. That figure is a planning reference, not a quote for this house. The price is a free written estimate after a site walk.',
     ],
     sections: [
@@ -8055,7 +8032,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
         id: 'permit',
         title: 'Permits',
         paragraphs: [
-          'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration.',
+          'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration.',
         ],
       },
     ],
@@ -8070,7 +8047,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Who permits a kitchen remodel in Aspen Hill?',
         answer:
-          'Aspen Hill is a census designated place in Montgomery County. When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. The two primary ZIP codes comprising Aspen Hill are 20853 and 20906.',
+          'Aspen Hill is a census designated place in Montgomery County. When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. The two primary ZIP codes comprising Aspen Hill are 20853 and 20906.',
       },
       {
         question: 'Does an Aspen Hill cabinet replacement need a permit?',
@@ -8085,7 +8062,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     ],
     paragraphs: [
       'Kitchen remodeling in Aspen Hill, MD starts on Aspen Hill Road and Connecticut Avenue, where many houses date from the mid-1960s. The two primary ZIP codes comprising Aspen Hill are 20853 and 20906.',
-      'Aspen Hill is a census designated place in Montgomery County. When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Cabinets - Install, Repair, Replace. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
+      'Aspen Hill is a census designated place in Montgomery County. When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Cabinets - Install, Repair, Replace. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
       'HomeAdvisor national figures are $14,589 to $41,559 typical, an average of $26,945, and a total makeover of $65,000 to $130,000 or more. Those are national figures, not an Aspen Hill quote. The price for this house is a free written estimate after a site walk.',
     ],
   },
@@ -8099,7 +8076,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Who permits a bathroom remodel in Aspen Hill?',
         answer:
-          'Aspen Hill is a census designated place in Montgomery County. When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton.',
+          'Aspen Hill is a census designated place in Montgomery County. When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton.',
       },
       {
         question: 'What does bathroom remodeling in Aspen Hill, MD cost?',
@@ -8114,7 +8091,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     ],
     paragraphs: [
       'Bathroom remodeling in Aspen Hill, MD is a mid-1960s bath on Aspen Hill Road, kept separate from Fallsgrove and King Farm. The two primary ZIP codes comprising Aspen Hill are 20853 and 20906.',
-      'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. Office hours are 7:30 a.m.- 4 p.m. Monday-Friday, and no appointment is necessary. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Bathroom Caulking. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Plumbing - Contact WSSC. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
+      'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. Office hours are 7:30 a.m.- 4 p.m. Monday-Friday, and no appointment is necessary. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Bathroom Caulking. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Plumbing - Contact WSSC. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
       'Every Aspen Hill bathroom is priced on a free written estimate after a site walk. Waterproofing and slope-to-drain are in the written scope.',
     ],
   },
@@ -8128,7 +8105,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Who permits basement finishing in Aspen Hill, MD?',
         answer:
-          'Aspen Hill is a census designated place in Montgomery County. When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton.',
+          'Aspen Hill is a census designated place in Montgomery County. When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton.',
       },
       {
         question: 'What is checked before an Aspen Hill lower level is finished?',
@@ -8143,7 +8120,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     ],
     paragraphs: [
       'Basement finishing in Aspen Hill, MD is a lower level in a mid-1960s house on Aspen Hill Road. The two primary ZIP codes comprising Aspen Hill are 20853 and 20906.',
-      'Aspen Hill is a census designated place in Montgomery County. When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
+      'Aspen Hill is a census designated place in Montgomery County. When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
       'An Aspen Hill lower level can be planned from $55,000. That figure is a planning reference, not a quote for this house. The price is a free written estimate after a site walk.',
     ],
     sections: [
@@ -8159,7 +8136,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
         id: 'permit',
         title: 'Permits',
         paragraphs: [
-          'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. Aspen Hill is a census designated place in Montgomery County. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration.',
+          'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. Aspen Hill is a census designated place in Montgomery County. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration.',
         ],
       },
     ],
@@ -8524,7 +8501,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Who permits a home addition in Potomac?',
         answer:
-          'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. A permit is required if you extend the area, height or overall footprint of an existing one- or two-family dwelling or their existing accessory structures.',
+          'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. A permit is required if you extend the area, height or overall footprint of an existing one- or two-family dwelling or their existing accessory structures.',
       },
       {
         question: 'Do Potomac covenants replace the county permit?',
@@ -8534,7 +8511,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     ],
     paragraphs: [
       'Home additions in Potomac, MD start on the wooded lots along River Road and Falls Road, where a wing has room beside the existing house.',
-      'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. Office hours are 7:30 a.m.- 4 p.m. Monday-Friday, and no appointment is necessary. A permit is required if you extend the area, height or overall footprint of an existing one- or two-family dwelling or their existing accessory structures. Properties with an individual well and septic system will have additional requirements. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
+      'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. Office hours are 7:30 a.m.- 4 p.m. Monday-Friday, and no appointment is necessary. A permit is required if you extend the area, height or overall footprint of an existing one- or two-family dwelling or their existing accessory structures. Properties with an individual well and septic system will have additional requirements. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
       'The price for a Potomac addition on a wooded lot along River Road or Falls Road is a free written estimate after a site walk.',
     ],
   },
@@ -8558,7 +8535,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     ],
     paragraphs: [
       'Decks in Potomac, MD are built on the wooded lots along Falls Road and Glen Road, where the grade often drops away from the first floor.',
-      'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. A building permit is required for all decks regardless of the height above grade. Properties with an individual well and septic system will have additional requirements. The County does not enforce covenants and deed restrictions. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
+      'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. A building permit is required for all decks regardless of the height above grade. Properties with an individual well and septic system will have additional requirements. The County does not enforce covenants and deed restrictions. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
       'The price for a Potomac deck on a wooded lot along Falls Road or Glen Road, where the grade often drops away from the first floor, is a free written estimate after a site walk.',
     ],
   },
@@ -8577,12 +8554,12 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Who permits a Potomac screened porch?',
         answer:
-          'A permit is required if you extend the area, height or overall footprint of an existing one- or two-family dwelling or their existing accessory structures. Decks built from the Montgomery County Residential Deck Details for single-span, single-level decks cannot be constructed with roofs, screened porches, hot tubs, or other additional loads. When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton.',
+          'A permit is required if you extend the area, height or overall footprint of an existing one- or two-family dwelling or their existing accessory structures. Decks built from the Montgomery County Residential Deck Details for single-span, single-level decks cannot be constructed with roofs, screened porches, hot tubs, or other additional loads. When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton.',
       },
     ],
     paragraphs: [
       'Outdoor living in Potomac, MD is a screened porch or a patio on a wooded lot along River Road, not a finished bedroom.',
-      'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Patios. A permit is required if you extend the area, height or overall footprint of an existing one- or two-family dwelling or their existing accessory structures. You may also need a permit or other permission if you live in a Montgomery County municipality that requires it. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
+      'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Patios. A permit is required if you extend the area, height or overall footprint of an existing one- or two-family dwelling or their existing accessory structures. You may also need a permit or other permission if you live in a Montgomery County municipality that requires it. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
       'The price for a screened porch or patio on a wooded Potomac lot along River Road is a free written estimate after a site walk.',
       ROUND13_POTOMAC_DRAINAGE,
     ],
@@ -8597,7 +8574,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Who permits a home addition in Bethesda?',
         answer:
-          'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. Office hours are 7:30 a.m.- 4 p.m. Monday-Friday, and no appointment is necessary.',
+          'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. Office hours are 7:30 a.m.- 4 p.m. Monday-Friday, and no appointment is necessary.',
       },
       {
         question: 'What inspection timing does a Bethesda addition follow?',
@@ -8607,7 +8584,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     ],
     paragraphs: [
       'Home additions in Bethesda, MD start on the lots in 20816 along Bradley Boulevard and in Kenwood, and on the 20817 side toward the boulevard.',
-      'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. A permit is required if you extend the area, height or overall footprint of an existing one- or two-family dwelling or their existing accessory structures. The County does not enforce covenants and deed restrictions. You may also need a permit or other permission if you live in a Montgomery County municipality that requires it. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
+      'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. A permit is required if you extend the area, height or overall footprint of an existing one- or two-family dwelling or their existing accessory structures. The County does not enforce covenants and deed restrictions. You may also need a permit or other permission if you live in a Montgomery County municipality that requires it. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
       'The price for a Bethesda addition on a 20816 lot along Bradley Boulevard or in Kenwood is a free written estimate after a site walk.',
     ],
   },
@@ -8631,7 +8608,7 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
     ],
     paragraphs: [
       'Decks in Bethesda, MD are framed behind the houses in Kenwood and along Bradley Boulevard, where the yard is tighter than a Potomac lot.',
-      'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. A building permit is required for all decks regardless of the height above grade. The County does not enforce covenants and deed restrictions. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
+      'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. A building permit is required for all decks regardless of the height above grade. The County does not enforce covenants and deed restrictions. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
       'The price for a Bethesda deck behind a Kenwood or Bradley Boulevard house, on a tighter yard than a Potomac lot, is a free written estimate after a site walk.',
     ],
   },
@@ -8650,12 +8627,12 @@ export const CONTENT: Partial<Record<`${FeaturedServiceSlug}-${ComboCitySlug}`, 
       {
         question: 'Who permits a Bethesda screened porch?',
         answer:
-          'A permit is required if you extend the area, height or overall footprint of an existing one- or two-family dwelling or their existing accessory structures. When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton.',
+          'A permit is required if you extend the area, height or overall footprint of an existing one- or two-family dwelling or their existing accessory structures. When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton.',
       },
     ],
     paragraphs: [
       'Outdoor living in Bethesda, MD is a screened porch or a patio behind a Kenwood or Bradley Boulevard house, on a lot tighter than Potomac.',
-      'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Patios. Decks built from the Montgomery County Residential Deck Details for single-span, single-level decks cannot be constructed with roofs, screened porches, hot tubs, or other additional loads. You may also need a permit or other permission if you live in a Montgomery County municipality that requires it. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
+      'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Patios. Decks built from the Montgomery County Residential Deck Details for single-span, single-level decks cannot be constructed with roofs, screened porches, hot tubs, or other additional loads. You may also need a permit or other permission if you live in a Montgomery County municipality that requires it. Real Elite does not take electrical work. We confirm the steps for this house before work starts.',
       'The price for a screened porch or patio behind a Kenwood or Bradley Boulevard house in Bethesda is a free written estimate after a site walk.',
       ROUND13_BETHESDA_PORCH_SIGN,
     ],

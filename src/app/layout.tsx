@@ -13,12 +13,15 @@ import GoogleTagManager from '@/components/analytics/GoogleTagManager';
 import JsonLd from '@/components/seo/JsonLd';
 import {
   BUSINESS,
+  STATE_NAMES,
+  schemaAreaName,
   GENERAL_CONTRACTOR_AREA_SERVED,
   VERIFIED_PROFILE_URLS,
 } from '@/lib/constants';
 import { EARLY_CONTACT_CLICK_SCRIPT } from '@/lib/contact-link-tracking';
 import { env } from '@/lib/env';
 import { aggregateRatingSchema, reviewJsonLdNodes } from '@/lib/social-proof';
+import { CONTRACTOR_LICENSES } from '@/lib/claims';
 import { REVIEWS } from '@/lib/reviews';
 
 // GA4 / Clarity load only in the Vercel production environment so local
@@ -140,7 +143,7 @@ export default function RootLayout({
             '@id': `${BUSINESS.url}/#business`,
             name: BUSINESS.name,
             description:
-              'Family-run design-build remodeler serving Loudoun County, Virginia and the Eastern Panhandle of West Virginia — kitchens, primary suites, lower levels, additions and outdoor living.',
+              'Family-run design-build remodeler serving the Eastern Panhandle of West Virginia, Northern Virginia, Maryland and nearby Pennsylvania. Kitchens, primary suites, lower levels, additions and outdoor living.',
             image: `${BUSINESS.url}/images/logo.png`,
             url: `${BUSINESS.url}/`,
             telephone: BUSINESS.phoneRaw,
@@ -148,11 +151,16 @@ export default function RootLayout({
             address: {
               '@type': 'PostalAddress',
               addressLocality: BUSINESS.address.city,
-              addressRegion: BUSINESS.address.state,
+              addressRegion: STATE_NAMES[BUSINESS.address.state],
               postalCode: BUSINESS.address.zip,
               addressCountry: 'US',
             },
-            areaServed: GENERAL_CONTRACTOR_AREA_SERVED,
+            areaServed: GENERAL_CONTRACTOR_AREA_SERVED.map(schemaAreaName),
+            identifier: [
+              { '@type': 'PropertyValue', name: 'West Virginia Contractor License', value: CONTRACTOR_LICENSES.wv },
+              { '@type': 'PropertyValue', name: 'Virginia Class A Contractor (HIC)', value: CONTRACTOR_LICENSES.va },
+              { '@type': 'PropertyValue', name: 'Pennsylvania Home Improvement Contractor', value: CONTRACTOR_LICENSES.pa },
+            ],
             priceRange: '$$$',
             knowsAbout: [
               'Design-Build Remodeling',

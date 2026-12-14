@@ -13,6 +13,7 @@ import { FREE_FIRST_VISIT_SENTENCE } from '@/lib/project-trust';
 import Container from '@/components/shared/Container';
 import JsonLd from '@/components/seo/JsonLd';
 import PhoneLink from '@/components/analytics/PhoneLink';
+import LocalProjectCTA from '@/components/conversion/LocalProjectCTA';
 import SaveAsPdfButton from '@/components/cost-guide/SaveAsPdfButton';
 import { buildBreadcrumbSchema, buildMetadata } from '@/lib/seo';
 
@@ -73,6 +74,17 @@ export default function CostGuidePage() {
           </p>
         </Container>
       </section>
+
+      <div className="pt-10 print:hidden">
+        <Container size="default">
+          <LocalProjectCTA
+            areaLabel="West Virginia, Virginia, Maryland or nearby Pennsylvania"
+            contextLink={{ href: '/service-areas', label: 'Find your town' }}
+            location="cost_guide_local_cta"
+            review={null}
+          />
+        </Container>
+      </div>
 
       {/* Design-build ranges */}
       <section className="py-14 md:py-20 print:py-6">

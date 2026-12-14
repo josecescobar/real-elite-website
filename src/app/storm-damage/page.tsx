@@ -11,7 +11,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
 } from 'lucide-react';
-import { BUSINESS } from '@/lib/constants';
+import { BUSINESS, STATE_NAMES } from '@/lib/constants';
 import Container from '@/components/shared/Container';
 import SectionHeader from '@/components/shared/SectionHeader';
 import AssurancesBand from '@/components/home/AssurancesBand';
@@ -158,14 +158,10 @@ export default function StormDamagePage() {
           '@context': 'https://schema.org',
           '@type': 'Service',
           name: 'Free Storm Damage Roof Inspection',
-          provider: {
-            '@type': 'GeneralContractor',
-            name: BUSINESS.name,
-            url: BUSINESS.url,
-          },
-          areaServed: ['West Virginia', 'Maryland', 'Virginia'],
+          provider: { '@id': `${BUSINESS.url}/#business` },
+          areaServed: Object.values(STATE_NAMES),
           description:
-            'Free post-storm roof inspection with written damage documentation for insurance carriers. Hail, wind, and ice damage assessment across the tri-state Mid-Atlantic.',
+            'Free post-storm roof inspection with written damage documentation for insurance carriers. Hail, wind, and ice damage assessment across the Mid-Atlantic.',
         }}
       />
 

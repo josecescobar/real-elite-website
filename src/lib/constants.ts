@@ -341,6 +341,18 @@ export type AreaStatus = 'active' | 'consolidated' | 'staged';
 /** Postal abbreviation stored on a catalog row. */
 export type AreaState = 'WV' | 'MD' | 'VA' | 'PA';
 
+export const STATE_NAMES: Record<AreaState, string> = {
+  WV: 'West Virginia',
+  VA: 'Virginia',
+  MD: 'Maryland',
+  PA: 'Pennsylvania',
+};
+
+/** Expand the catalog's short display labels only when emitting structured data. */
+export function schemaAreaName(label: string): string {
+  return label.replace(/, (WV|VA|MD|PA)$/, (_, state: AreaState) => `, ${STATE_NAMES[state]}`);
+}
+
 export type ServiceArea = {
   slug: string;
   /**
@@ -2822,7 +2834,7 @@ export const CITY_DATA: Record<string, CityDataEntry> = {
     seoDescription:
       'Remodeling contractor in Silver Spring, MD, the 20901 area along Georgia Avenue. Many houses date from the late 1950s. Free written estimate after a site walk.',
     description:
-      "Silver Spring remodeling is the 20901 area, along Georgia Avenue, Colesville Road, and Wayne Avenue. Many of the houses date from the late 1950s. The drive from Martinsburg is I-81 north to I-70 east, then I-270 south.\n\nWhen the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. Office hours are 7:30 a.m.- 4 p.m. Monday-Friday, and no appointment is necessary. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Cabinets - Install, Repair, Replace. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Bathroom Caulking.\n\nMontgomery County home-improvement permit information does not include municipality and homeowner association rules and regulations. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Plumbing - Contact WSSC. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Electrical Work. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Septic System. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Well. Real Elite does not take electrical work. We confirm the steps for this house before work starts. The price is a free written estimate after a site walk.",
+      "Silver Spring remodeling is the 20901 area, along Georgia Avenue, Colesville Road, and Wayne Avenue. Many of the houses date from the late 1950s. The drive from Martinsburg is I-81 north to I-70 east, then I-270 south.\n\nWhen the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. Office hours are 7:30 a.m.- 4 p.m. Monday-Friday, and no appointment is necessary. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Cabinets - Install, Repair, Replace. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Bathroom Caulking.\n\nMontgomery County home-improvement permit information does not include municipality and homeowner association rules and regulations. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Plumbing - Contact WSSC. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Electrical Work. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Septic System. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Well. Real Elite does not take electrical work. We confirm the steps for this house before work starts. The price is a free written estimate after a site walk.",
     neighborhoods: ['Georgia Avenue', 'Colesville Road', 'Wayne Avenue', '20901', 'Sligo'],
     marketEmphasis: ['kitchens', 'bathrooms', 'basements', 'remodeling', 'additions'],
     nearbySlugs: ['colesville-md', 'takoma-park-md', 'kensington-md', 'olney-md'],
@@ -2830,7 +2842,7 @@ export const CITY_DATA: Record<string, CityDataEntry> = {
       {
         question: 'Who permits a remodel in Silver Spring, MD?',
         answer:
-          'When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. Office hours are 7:30 a.m.- 4 p.m. Monday-Friday, and no appointment is necessary.',
+          'When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. Office hours are 7:30 a.m.- 4 p.m. Monday-Friday, and no appointment is necessary.',
       },
       {
         question: 'Does a Silver Spring cabinet replacement need a permit?',
@@ -2850,7 +2862,7 @@ export const CITY_DATA: Record<string, CityDataEntry> = {
     seoDescription:
       'Remodeling contractor in Aspen Hill, MD. The two primary ZIP codes comprising Aspen Hill are 20853 and 20906. Free written estimate after a site walk.',
     description:
-      "Aspen Hill remodeling is along Aspen Hill Road, Georgia Avenue, and Connecticut Avenue. The two primary ZIP codes comprising Aspen Hill are 20853 and 20906. Many of the houses date from the mid-1960s. The drive from Martinsburg is I-81 north to I-70 east, then I-270 south. The streets here stay separate from Fallsgrove and King Farm.\n\nAspen Hill is a census designated place in Montgomery County. When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. Office hours are 7:30 a.m.- 4 p.m. Monday-Friday, and no appointment is necessary.\n\nIf you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Cabinets - Install, Repair, Replace. Montgomery County home-improvement permit information does not include municipality and homeowner association rules and regulations. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Plumbing - Contact WSSC. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Electrical Work. Real Elite does not take electrical work. We confirm the steps for this house before work starts. The price is a free written estimate after a site walk.",
+      "Aspen Hill remodeling is along Aspen Hill Road, Georgia Avenue, and Connecticut Avenue. The two primary ZIP codes comprising Aspen Hill are 20853 and 20906. Many of the houses date from the mid-1960s. The drive from Martinsburg is I-81 north to I-70 east, then I-270 south. The streets here stay separate from Fallsgrove and King Farm.\n\nAspen Hill is a census designated place in Montgomery County. When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. Office hours are 7:30 a.m.- 4 p.m. Monday-Friday, and no appointment is necessary.\n\nIf you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Interior Alteration. If you are installing, painting, repairing, or replacing the following on your home or property you most likely will not need a permit: Cabinets - Install, Repair, Replace. Montgomery County home-improvement permit information does not include municipality and homeowner association rules and regulations. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Plumbing - Contact WSSC. If you are constructing, demolishing, adding, installing, altering any of the following you will likely need a permit: Electrical Work. Real Elite does not take electrical work. We confirm the steps for this house before work starts. The price is a free written estimate after a site walk.",
     neighborhoods: ['Aspen Hill Road', 'Georgia Avenue', 'Connecticut Avenue', '20853', '20906'],
     marketEmphasis: ['kitchens', 'bathrooms', 'basements', 'remodeling', 'additions'],
     nearbySlugs: ['rockville-md', 'derwood-md', 'olney-md', 'kensington-md'],
@@ -2858,7 +2870,7 @@ export const CITY_DATA: Record<string, CityDataEntry> = {
       {
         question: 'Who permits a remodel in Aspen Hill, MD?',
         answer:
-          'Aspen Hill is a census designated place in Montgomery County. When the parcel is in Montgomery County, call MC 311 (240-777-0311) or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. The two primary ZIP codes comprising Aspen Hill are 20853 and 20906.',
+          'Aspen Hill is a census designated place in Montgomery County. When the parcel is in Montgomery County, call MC 311 at (240) 777-0311 or visit the Montgomery County Department of Permitting Services (DPS) customer service lobby at 2425 Reedie Drive, 7th Floor, in Wheaton. The two primary ZIP codes comprising Aspen Hill are 20853 and 20906.',
       },
       {
         question: 'Does an Aspen Hill kitchen change need a permit?',
@@ -3319,7 +3331,7 @@ export const formatAreaLabel = (a: { city: string; state: string }): string =>
  *    on the site-wide Organization/GeneralContractor schema, including small
  *    Eastern Panhandle communities, including Kearneysville, Harpers Ferry,
  *    and Bunker Hill.
- *  - SERVICE_PAGE_AREA_SERVED is the curated tri-state highlight used as the
+ *  - SERVICE_PAGE_AREA_SERVED is the curated four-state highlight used as the
  *    default `areaServed` on per-service Service schema when a service has no
  *    narrower `areaScope`.
  * Forcing them into one derived list would change the served-area set each
@@ -3375,6 +3387,7 @@ export const SERVICE_PAGE_AREA_SERVED: string[] = [
   'Arlington, VA',
   'Montgomery County, MD',
   'Howard County, MD',
+  'Chambersburg, PA',
 ];
 
 /**
