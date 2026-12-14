@@ -74,8 +74,8 @@ export default function DeckQuoteTool() {
         Plan the deck.
       </h2>
       <p className="text-charcoal-600 text-sm mb-6">
-        Choose a size and a material. This page does not show a price and does not send your
-        details. The written estimate is free and confirmed on a site visit.
+        Choose a size and a material. This page does not show a price, and nothing is sent until
+        you ask for a visit. The written estimate is free and confirmed on a site visit.
       </p>
 
       <div className="flex flex-wrap gap-2 mb-5">

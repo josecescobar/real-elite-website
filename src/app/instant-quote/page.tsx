@@ -52,8 +52,8 @@ export default function InstantQuotePage() {
             </h1>
             <p className="text-charcoal-200 text-lg md:text-xl mt-6 leading-relaxed max-w-2xl">
               The roof tool still shows its existing ballpark range. The deck planner does not
-              show a price and does not send your details. The written estimate is free and
-              confirmed on a site visit.
+              show a price, and nothing is sent until you ask for a visit. The written estimate
+              is free and confirmed on a site visit.
             </p>
           </div>
         </Container>
