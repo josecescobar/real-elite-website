@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import MultiStepEstimateForm from './MultiStepEstimateForm';
 import { SMS_CONSENT_TEXT_VERSION } from '@/lib/sms-consent';
 import { trackEstimateStep } from '@/lib/analytics';
+import { CONTRACTOR_LICENSES } from '@/lib/claims';
 
 vi.mock('lucide-react', () => ({
   ArrowLeft: () => <span data-testid="arrow-left">←</span>,
@@ -19,9 +20,17 @@ vi.mock('@/lib/analytics', () => ({
   trackLead: vi.fn(),
 }));
 
-vi.mock('@/lib/constants', () => ({
-  BUSINESS: { phone: '(681) 534-5515', phoneRaw: '+16815345515' },
-}));
+vi.mock('@/lib/constants', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/constants')>();
+  return {
+    BUSINESS: {
+      phone: '(681) 534-5515',
+      phoneRaw: '+16815345515',
+      social: { google: actual.BUSINESS.social.google },
+    },
+    SOCIAL_PROOF: actual.SOCIAL_PROOF,
+  };
+});
 
 const fillStep1 = async (user: ReturnType<typeof userEvent.setup>) => {
   await user.selectOptions(screen.getByLabelText(/service/i), 'roofing');
@@ -243,6 +252,24 @@ describe('MultiStepEstimateForm', () => {
       await goToStep3();
       expect(screen.getByRole('button', { name: /get my free estimate/i })).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /continue/i })).not.toBeInTheDocument();
+    });
+
+    it('shows the verified Google rating and license summary above the privacy notice, with no JSON-LD', async () => {
+      await goToStep3();
+      const rating = document.querySelector('[data-google-rating]');
+      expect(rating).not.toBeNull();
+      expect(screen.getByText(CONTRACTOR_LICENSES.summary)).toBeInTheDocument();
+      const form = screen.getByRole('button', { name: /get my free estimate/i }).closest('form')!;
+      expect(form.querySelector('script[type="application/ld+json"]')).toBeNull();
+      expect(document.querySelector('script[type="application/ld+json"]')).toBeNull();
+    });
+
+    it('keeps the trust line off steps 1 and 2', async () => {
+      render(<MultiStepEstimateForm />);
+      expect(screen.queryByText(CONTRACTOR_LICENSES.summary)).toBeNull();
+      await advancePastStep1(user);
+      expect(screen.queryByText(CONTRACTOR_LICENSES.summary)).toBeNull();
+      expect(document.querySelector('[data-google-rating]')).toBeNull();
     });
 
     it('shows error when name is empty', async () => {

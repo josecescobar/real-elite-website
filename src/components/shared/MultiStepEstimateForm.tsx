@@ -7,6 +7,8 @@ import { attributionPayload } from '@/lib/attribution';
 import { BUSINESS } from '@/lib/constants';
 import SuccessNextSteps from '@/components/shared/SuccessNextSteps';
 import PrivacyNotice from '@/components/shared/PrivacyNotice';
+import GoogleRatingLine from '@/components/reviews/GoogleRatingLine';
+import { CONTRACTOR_LICENSES } from '@/lib/claims';
 import SmsConsentField from '@/components/shared/SmsConsentField';
 import TurnstileWidget, { turnstilePayload } from '@/components/shared/TurnstileWidget';
 import { smsConsentPayload } from '@/lib/sms-consent';
@@ -569,6 +571,13 @@ export default function MultiStepEstimateForm({ initialService }: Props) {
           )}
 
           <TurnstileWidget onToken={setTurnstileToken} resetSignal={turnstileReset} />
+          {/* Proof at the decision point, from facts the site already
+              publishes. The rating line renders nothing (and never JSON-LD)
+              unless SOCIAL_PROOF is verified. */}
+          <div className="mt-5">
+            <GoogleRatingLine />
+            <p className="text-xs text-charcoal-500 mt-1">{CONTRACTOR_LICENSES.summary}</p>
+          </div>
           <PrivacyNotice subject="estimate" />
         </fieldset>
       )}
