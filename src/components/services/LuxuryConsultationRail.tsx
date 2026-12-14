@@ -36,7 +36,7 @@ export default function LuxuryConsultationRail({ initialProjectType, initialServ
     <aside aria-label="Design consultation" className="lg:sticky lg:top-24 scroll-mt-24" id="estimate">
       <QuickVisitForm initialService={initialService ?? initialProjectType} />
       <div className="mt-6 bg-navy-900 text-white rounded-lg p-7 lg:p-8 shadow-card-elevated">
-        <p className="text-brand-red text-[0.65rem] uppercase tracking-[0.18em] font-bold mb-3">
+        <p className="text-brand-red-light text-[0.65rem] uppercase tracking-[0.18em] font-bold mb-3">
           For Premium Projects
         </p>
         <h3 className="font-heading text-2xl lg:text-3xl font-extrabold leading-tight mb-3">

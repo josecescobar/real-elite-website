@@ -195,7 +195,19 @@ export default function MultiStepEstimateForm({ initialService }: Props) {
       else if (!EMAIL_RE.test(data.email)) e.email = 'Enter a valid email.';
     }
     setErrors(e);
+    focusFirstError(e);
     return Object.keys(e).length === 0;
+  };
+
+  // On a phone the first error can be off-screen. Field ids match the error
+  // keys, and keys are inserted in DOM order, so the first key is the first
+  // invalid field. A group (property type) focuses its first option.
+  const focusFirstError = (e: Errors) => {
+    const first = Object.keys(e)[0];
+    if (!first) return;
+    const el = document.getElementById(first);
+    const target = el instanceof HTMLFieldSetElement ? el.querySelector<HTMLElement>('button, input, select') : el;
+    target?.focus();
   };
 
   const next = () => {
@@ -394,8 +406,11 @@ export default function MultiStepEstimateForm({ initialService }: Props) {
             This helps us match the right project lead and bring the right notes to the walk-through.
           </p>
 
-          <div>
-            <label className="block text-sm font-semibold text-navy-800 mb-2">Property type</label>
+          <fieldset
+            id="propertyType"
+            aria-describedby={errors.propertyType ? 'propertyType-error' : undefined}
+          >
+            <legend className="block text-sm font-semibold text-navy-800 mb-2">Property type</legend>
             <div className="grid grid-cols-2 gap-2">
               {PROPERTY_OPTIONS.map((opt) => {
                 const selected = data.propertyType === opt.value;
@@ -417,7 +432,7 @@ export default function MultiStepEstimateForm({ initialService }: Props) {
               })}
             </div>
             {errors.propertyType && <p id="propertyType-error" role="alert" className="text-brand-red text-sm mt-2">{errors.propertyType}</p>}
-          </div>
+          </fieldset>
 
           <div className="mt-5">
             <label htmlFor="timeline" className="block text-sm font-semibold text-navy-800 mb-2">
@@ -444,7 +459,7 @@ export default function MultiStepEstimateForm({ initialService }: Props) {
 
           <div className="mt-5">
             <label htmlFor="budgetRange" className="block text-sm font-semibold text-navy-800 mb-2">
-              Budget range <span className="text-charcoal-400 font-normal">(optional, helps us scope)</span>
+              Budget range <span className="text-charcoal-500 font-normal">(optional, helps us scope)</span>
             </label>
             <select
               id="budgetRange"
@@ -462,7 +477,7 @@ export default function MultiStepEstimateForm({ initialService }: Props) {
 
           <div className="mt-5">
             <label htmlFor="scope" className="block text-sm font-semibold text-navy-800 mb-2">
-              Tell us about the project <span className="text-charcoal-400 font-normal">(optional)</span>
+              Tell us about the project <span className="text-charcoal-500 font-normal">(optional)</span>
             </label>
             <textarea
               id="scope"

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import MultiStepEstimateForm from './MultiStepEstimateForm';
 import { SMS_CONSENT_TEXT_VERSION } from '@/lib/sms-consent';
@@ -86,6 +86,19 @@ describe('MultiStepEstimateForm', () => {
       expect(document.getElementById('service-error')).toHaveTextContent(/pick the service/i);
     });
 
+    it('moves focus to the first invalid field when step 1 is empty', async () => {
+      render(<MultiStepEstimateForm />);
+      await user.click(screen.getByRole('button', { name: /continue/i }));
+      expect(document.activeElement).toBe(document.getElementById('service'));
+    });
+
+    it('moves focus to ZIP when only ZIP is invalid', async () => {
+      render(<MultiStepEstimateForm />);
+      await user.selectOptions(screen.getByLabelText(/service/i), 'roofing');
+      await user.click(screen.getByRole('button', { name: /continue/i }));
+      expect(document.activeElement).toBe(document.getElementById('zip'));
+    });
+
     it('shows error when ZIP is empty', async () => {
       render(<MultiStepEstimateForm />);
       await user.selectOptions(screen.getByLabelText(/service/i), 'roofing');
@@ -149,6 +162,23 @@ describe('MultiStepEstimateForm', () => {
       await advancePastStep1(user);
       await user.click(screen.getByRole('button', { name: /continue/i }));
       expect(screen.getByText(/pick a property type/i)).toBeInTheDocument();
+    });
+
+    it('groups the property-type buttons under an accessible name', async () => {
+      render(<MultiStepEstimateForm />);
+      await advancePastStep1(user);
+      const group = screen.getByRole('group', { name: 'Property type' });
+      expect(group).not.toHaveAttribute('aria-describedby');
+      expect(within(group).getByRole('button', { name: /single-family/i })).toBeInTheDocument();
+    });
+
+    it('ties the property-type error to the group and focuses its first option', async () => {
+      render(<MultiStepEstimateForm />);
+      await advancePastStep1(user);
+      await user.click(screen.getByRole('button', { name: /continue/i }));
+      const group = screen.getByRole('group', { name: 'Property type' });
+      expect(group).toHaveAttribute('aria-describedby', 'propertyType-error');
+      expect(document.activeElement).toBe(within(group).getAllByRole('button')[0]);
     });
 
     it('shows error when timeline is not selected', async () => {
@@ -219,6 +249,13 @@ describe('MultiStepEstimateForm', () => {
       await goToStep3();
       fireEvent.submit(screen.getByRole('button', { name: /get my free estimate/i }).closest('form')!);
       expect(screen.getByText(/name is required/i)).toBeInTheDocument();
+    });
+
+    it('moves focus to the first invalid contact field on submit', async () => {
+      await goToStep3();
+      await user.type(screen.getByLabelText(/full name/i), 'John Smith');
+      fireEvent.submit(screen.getByRole('button', { name: /get my free estimate/i }).closest('form')!);
+      expect(document.activeElement).toBe(document.getElementById('phone'));
     });
 
     it('shows error when phone is empty', async () => {

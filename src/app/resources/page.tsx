@@ -112,7 +112,7 @@ export default function ResourcesIndexPage() {
                   <p className="text-charcoal-600 text-xs leading-relaxed mb-2">
                     {cat.description}
                   </p>
-                  <p className="text-[0.65rem] uppercase tracking-[0.15em] font-semibold text-charcoal-400">
+                  <p className="text-[0.65rem] uppercase tracking-[0.15em] font-semibold text-charcoal-500">
                     {count} {count === 1 ? 'guide' : 'guides'}
                   </p>
                 </Link>
