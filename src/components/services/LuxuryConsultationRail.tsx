@@ -33,7 +33,7 @@ export default function LuxuryConsultationRail({ initialProjectType, initialServ
     : '/design-consultation';
 
   return (
-    <aside aria-label="Design consultation" className="lg:sticky lg:top-24" id="estimate">
+    <aside aria-label="Design consultation" className="lg:sticky lg:top-24 scroll-mt-24" id="estimate">
       <QuickVisitForm initialService={initialService ?? initialProjectType} />
       <div className="mt-6 bg-navy-900 text-white rounded-lg p-7 lg:p-8 shadow-card-elevated">
         <p className="text-brand-red text-[0.65rem] uppercase tracking-[0.18em] font-bold mb-3">

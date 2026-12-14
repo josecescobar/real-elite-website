@@ -174,7 +174,7 @@ export default function ContactPage() {
             </div>
 
             {/* Right: multi-step estimate form */}
-            <div className="lg:col-span-7" id="estimate">
+            <div className="lg:col-span-7 scroll-mt-24" id="estimate">
               <MultiStepEstimateForm />
             </div>
           </div>

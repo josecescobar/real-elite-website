@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Header from './Header';
@@ -8,6 +8,10 @@ vi.mock('next/link', () => ({
     <a href={href} onClick={onClick} {...props}>{children}</a>
   ),
 }));
+
+const navigation = vi.hoisted(() => ({ pathname: '/' }));
+
+vi.mock('next/navigation', () => ({ usePathname: () => navigation.pathname }));
 
 vi.mock('next/image', () => ({
   default: ({ src, alt, ...props }: { src: string; alt: string; [key: string]: unknown }) => (
@@ -67,6 +71,10 @@ vi.mock('@/lib/navigation', () => ({
 }));
 
 describe('Header', () => {
+  beforeEach(() => {
+    navigation.pathname = '/';
+  });
+
   it('renders the logo and company name', () => {
     render(<Header />);
     expect(screen.getByAltText('Real Elite Contracting Logo')).toBeInTheDocument();
@@ -194,5 +202,48 @@ describe('Header', () => {
         '/instant-roof-quote'
       );
     });
+
+    it('closes when the route changes (e.g. after tapping the Design-Build parent link)', async () => {
+      const user = userEvent.setup();
+      const { rerender } = render(<Header />);
+
+      await user.click(screen.getByLabelText(/open menu/i));
+      expect(screen.getByLabelText(/close menu/i)).toHaveAttribute('aria-expanded', 'true');
+
+      navigation.pathname = '/services';
+      rerender(<Header />);
+
+      expect(screen.getByLabelText(/open menu/i)).toHaveAttribute('aria-expanded', 'false');
+      expect(document.getElementById('mobile-menu')).toBeNull();
+    });
+
+    it('gives drawer links a 44px tap height', async () => {
+      const user = userEvent.setup();
+      render(<Header />);
+
+      await user.click(screen.getByLabelText(/open menu/i));
+      await user.click(screen.getByLabelText(/toggle design-build menu/i));
+
+      const more = screen.getByRole('navigation', { name: 'More' });
+      for (const link of more.querySelectorAll('a')) expect(link).toHaveClass('min-h-11');
+      expect(screen.getByRole('link', { name: /kitchens/i })).toHaveClass('min-h-11');
+      expect(screen.getByLabelText(/toggle design-build menu/i)).toHaveClass('p-3.5');
+    });
+
+    it('sizes the drawer to the dynamic viewport so iOS toolbars do not clip it', async () => {
+      const user = userEvent.setup();
+      render(<Header />);
+      await user.click(screen.getByLabelText(/open menu/i));
+      expect(document.getElementById('mobile-menu')).toHaveClass('max-h-[calc(100dvh-4.5rem)]');
+    });
+  });
+
+  it('hides the mobile Estimate text link below 360px (the sticky bar carries it)', () => {
+    render(<Header />);
+    const mobileEstimate = screen
+      .getAllByRole('link', { name: /^estimate$/i, hidden: true })
+      .find((a) => a.className.includes('min-[360px]:inline-flex'));
+    expect(mobileEstimate).toBeDefined();
+    expect(mobileEstimate).toHaveClass('hidden');
   });
 });

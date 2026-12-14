@@ -13,11 +13,22 @@ import PhoneLink from '@/components/analytics/PhoneLink';
 import SmsLink from '@/components/analytics/SmsLink';
 
 export default function Header() {
-  const menu = designBuildMenuForPath(usePathname());
+  const pathname = usePathname();
+  const menu = designBuildMenuForPath(pathname);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+
+  // Close the mobile menu whenever the route changes. The "Design-Build"
+  // parent link deliberately leaves the menu open on tap, so without this the
+  // drawer stayed over the new page. Adjusted during render (not in an
+  // effect) so the closed menu lands in the same commit as the new route.
+  const [menuPathname, setMenuPathname] = useState(pathname);
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname);
+    setIsMobileMenuOpen(false);
+  }
 
   // Close the mobile menu on Escape (returning focus to the toggle button)
   // or when tapping/clicking anywhere outside the header.
@@ -148,7 +159,7 @@ export default function Header() {
           </SmsLink>
           <Link
             href="/estimate"
-            className="inline-flex items-center min-h-[44px] text-navy-900 px-1 py-2 text-xs font-semibold underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-navy-400"
+            className="hidden min-[360px]:inline-flex items-center min-h-[44px] text-navy-900 px-1 py-2 text-xs font-semibold underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-navy-400"
           >
             Estimate
           </Link>
@@ -169,7 +180,7 @@ export default function Header() {
       {isMobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="lg:hidden border-t border-steel-200 bg-white max-h-[calc(100vh-4.5rem)] overflow-y-auto"
+          className="lg:hidden border-t border-steel-200 bg-white max-h-[calc(100dvh-4.5rem)] overflow-y-auto"
         >
           <nav className="flex flex-col py-4 max-w-7xl mx-auto px-6" aria-label="Primary (mobile)">
             {PRIMARY_NAV.map((link) => {
@@ -191,7 +202,7 @@ export default function Header() {
                       <button
                         type="button"
                         onClick={() => setExpandedSection(isExpandedHere ? null : link.label)}
-                        className="p-3 -m-1"
+                        className="p-3.5 -m-1"
                         aria-expanded={isExpandedHere}
                         aria-label="Toggle design-build menu"
                       >
@@ -213,7 +224,7 @@ export default function Header() {
                             <Link
                               key={child.href}
                               href={child.href}
-                              className="block px-2 py-2 text-sm text-charcoal-700 hover:text-brand-red transition-colors rounded-sm"
+                              className="min-h-11 flex items-center px-2 py-2 text-sm text-charcoal-700 hover:text-brand-red transition-colors rounded-sm"
                               onClick={() => setIsMobileMenuOpen(false)}
                             >
                               {child.label}
@@ -238,7 +249,7 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="py-2 text-sm text-charcoal-500 hover:text-navy-900 transition-colors"
+                className="min-h-11 flex items-center py-2 text-sm text-charcoal-500 hover:text-navy-900 transition-colors"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.label}
