@@ -1,5 +1,5 @@
-import { lookupServedCounty } from '../county-lookup-served';
-import { classifyGeo, normalizeZip } from './geo';
+import { lookupMultiCountyTown, lookupServedCounty } from '../county-lookup-served';
+import { classifyGeo, normalizeZip, type GeoTier } from './geo';
 import { scoreLead } from './score';
 
 /**
@@ -71,14 +71,32 @@ function urgencyFor(timeline: string | null | undefined): string | undefined {
   return undefined;
 }
 
+/**
+ * Resolve the geography tier the scorer should use. The scorer's own ZIP table
+ * is narrow, so served areas it does not know (Howard and Montgomery MD,
+ * Arlington, Franklin County PA, towns that span counties such as Mount Airy
+ * and Woodbine) would get zero geography points. Anything the site's own
+ * served-area data recognises is lifted to at least "adjacent", the same credit
+ * the scorer already gives Ellicott City 21042.
+ */
+function resolveGeoTier(zip: string | null, town: string | null | undefined): GeoTier {
+  const base = classifyGeo({ zip, city: town }).tier;
+  if (base !== 'out_of_area') return base;
+  const served =
+    lookupServedCounty({ zip: zip ?? undefined, town: town ?? undefined }) !== 'unknown' ||
+    lookupMultiCountyTown({ town: town ?? undefined }) !== null;
+  return served ? 'adjacent' : 'out_of_area';
+}
+
 export function scoreWebLead(input: LeadTierInput): LeadTierResult {
   const floor = budgetLowerBoundDollars(input.budgetRange);
   const zip = normalizeZip(input.zip);
-  const geo = classifyGeo({ zip, city: input.town });
+  const geoTier = resolveGeoTier(zip, input.town);
 
   const { score } = scoreLead({
     zip,
     city: input.town,
+    geoTier,
     projectType: input.service,
     message: input.message,
     // "Under" bands carry a floor of 0; give the scorer a small positive value
@@ -87,12 +105,8 @@ export function scoreWebLead(input: LeadTierInput): LeadTierResult {
     urgency: urgencyFor(input.timeline),
   });
 
+  const inArea = geoTier !== 'out_of_area';
   let tier = tierForScore(score);
-  // In area when the site's own served-area data (the "Do you serve my area?"
-  // checker) knows the ZIP or town, or the scorer's geography does.
-  const inArea =
-    lookupServedCounty({ zip: zip ?? undefined, town: input.town ?? undefined }) !== 'unknown' ||
-    geo.tier !== 'out_of_area';
   if (inArea && floor !== null) {
     if (floor >= TIER_A_BUDGET_FLOOR) tier = 'A';
     else if (floor >= TIER_B_BUDGET_FLOOR && tier === 'C') tier = 'B';

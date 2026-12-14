@@ -1,5 +1,5 @@
 import { PREFERRED_WORK, SMALL_JOB_WORK } from './company';
-import { classifyGeo } from './geo';
+import { classifyGeo, type GeoTier } from './geo';
 import type { ConversationFacts, InboundLead, ScoreBreakdown } from './types';
 
 export type ScoreInput = {
@@ -12,6 +12,8 @@ export type ScoreInput = {
   urgency?: string | null;
   facts?: ConversationFacts;
   message?: string | null;
+  /** Pre-resolved service-area tier; skips classifyGeo when the caller knows better. */
+  geoTier?: GeoTier;
 };
 
 const GEO_POINTS: Record<string, number> = {
@@ -92,7 +94,9 @@ function travelPoints(tier: string): number {
 }
 
 export function scoreLead(input: ScoreInput): { score: number; breakdown: ScoreBreakdown } {
-  const geo = classifyGeo({ zip: input.zip, city: input.city, state: input.state });
+  const geo = input.geoTier
+    ? { tier: input.geoTier }
+    : classifyGeo({ zip: input.zip, city: input.city, state: input.state });
   const text = [input.projectType, input.projectSummary, input.message, input.facts?.projectDetails]
     .filter(Boolean)
     .join(' ');

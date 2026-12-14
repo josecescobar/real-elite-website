@@ -47,22 +47,22 @@ describe('tiers by score alone', () => {
     const r = scoreWebLead({ service: 'Kitchen Remodeling', zip: '25401', budgetRange: '$25k – $50k', timeline: '1–3 months' });
     expect(r).toMatchObject({ tier: 'A', score: 85 });
   });
-  it('B: score 52, no budget help', () => {
+  it('B: score 61, no budget help', () => {
     const r = scoreWebLead({ service: 'Bathroom Remodeling', zip: '22205', budgetRange: '$25k – $50k', timeline: 'Just exploring' });
-    expect(r).toMatchObject({ tier: 'B', score: 52 });
+    expect(r).toMatchObject({ tier: 'B', score: 61 });
   });
-  it('C: score 40 with a $50K-$100K budget (below both floors)', () => {
+  it('C: score 49 with a $50K-$100K budget (below both floors)', () => {
     const r = scoreWebLead({ ...LOW, budgetRange: '$50k – $100k' });
-    expect(r).toMatchObject({ tier: 'C', score: 40 });
+    expect(r).toMatchObject({ tier: 'C', score: 49 });
   });
 });
 
-describe('budget floors (score is 40 in every case)', () => {
+describe('budget floors (score is 49 in every case)', () => {
   it('$200K+ in area lifts C to A', () => {
-    expect(scoreWebLead({ ...LOW, budgetRange: '$200K – $400K' })).toMatchObject({ tier: 'A', score: 40 });
+    expect(scoreWebLead({ ...LOW, budgetRange: '$200K – $400K' })).toMatchObject({ tier: 'A', score: 49 });
   });
   it('$100K-$200K in area lifts C to B, not A', () => {
-    expect(scoreWebLead({ ...LOW, budgetRange: '$100K – $200K' })).toMatchObject({ tier: 'B', score: 40 });
+    expect(scoreWebLead({ ...LOW, budgetRange: '$100K – $200K' })).toMatchObject({ tier: 'B', score: 49 });
   });
   it('the $100K floor never lowers an A', () => {
     expect(
@@ -121,5 +121,25 @@ describe('safeScoreWebLead', () => {
   });
   it('returns a result normally', () => {
     expect(safeScoreWebLead({ service: 'Kitchen', zip: '20777', budgetRange: '$400K+' })?.tier).toBe('A');
+  });
+});
+
+describe('geography credit is equal across served areas (below the budget floors)', () => {
+  const ask = { service: 'Kitchen Remodeling', budgetRange: '$50k – $100k', timeline: 'As soon as possible' } as const;
+  it('20777, 21104, 22205, 17201 and Ellicott City 21042 score identically; 90210 scores lower', () => {
+    const scores = ['20777', '21104', '22205', '17201', '21042'].map((zip) => scoreWebLead({ ...ask, zip }).score);
+    expect(new Set(scores).size).toBe(1);
+    const far = scoreWebLead({ ...ask, zip: '90210' }).score;
+    expect(far).toBeLessThan(scores[0]);
+    expect(scores[0] - far).toBe(9); // adjacent: 8 geography + 1 travel
+  });
+  it('town-only Mount Airy and Woodbine MD count as served', () => {
+    const served = scoreWebLead({ ...ask, zip: '21042' }).score;
+    for (const town of ['Mount Airy', 'Woodbine', 'Mount Airy, MD', 'woodbine md']) {
+      const r = scoreWebLead({ ...ask, zip: undefined, town });
+      expect(r.score).toBe(served);
+      expect(r.reason).not.toMatch(/outside/);
+    }
+    expect(scoreWebLead({ ...ask, zip: undefined, town: 'Beverly Hills' }).score).toBeLessThan(served);
   });
 });
